@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comunidade · Carol Gamer</title>
+<link rel="icon" href="assets/carol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--dc:#5865f2}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.kick{font:700 14px "Chakra Petch",sans-serif;color:#8b95ff;text-transform:uppercase;letter-spacing:1.5px}
+.lead{font-size:19px;color:var(--mute)}
+.invite{position:relative;background:#1e1f3a;border:1px solid #3b3f78;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 80px rgba(88,101,242,.25)}
+.ban{height:170px;position:relative;overflow:hidden}
+.ban img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1e1f3a,transparent 70%)}
+.ib{padding:0 24px 24px;position:relative;margin-top:-46px}
+.ib .av{width:92px;height:92px;border-radius:26px;border:6px solid #1e1f3a;background:#1e1f3a;overflow:hidden}
+.ib .av img{width:100%;height:100%;object-fit:cover;display:block}
+.ib small{display:block;margin-top:14px;font:600 12px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:1px;color:#a9b0ff}
+.ib h3{font-size:26px;margin:4px 0 6px}
+.ib p{margin:0 0 18px;color:#c9ccf5}
+.join{width:100%;justify-content:center;background:var(--dc);border:0;min-height:54px;font-size:15px}
+.join:hover{background:#6d78ff}
+.code{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;background:#15162b;font:600 14px "Chakra Petch",sans-serif;color:#a9b0ff}
+.code button{all:unset;cursor:pointer;color:#fff;padding:6px 8px}
+.code button:focus-visible{outline:3px solid var(--pink)}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:64px}
+.perk{padding:22px;background:var(--card);border:1px solid var(--line);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);transition:.25s}
+.perk:hover{border-color:var(--dc);transform:translateY(-4px)}
+.perk .n{font:400 34px "Russo One",sans-serif;color:transparent;-webkit-text-stroke:1px #8b95ff}
+.perk h3{margin:6px 0 6px}
+.perk p{margin:0;color:var(--mute);font-size:15px}
+.steps{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:16px 22px;align-items:center;max-width:760px}
+.steps b{width:44px;height:44px;display:grid;place-items:center;background:var(--dc);font:700 18px "Chakra Petch",sans-serif;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.steps span{font-size:17px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.perks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <section>
+      <span class="kick">Comunidade · Discord</span>
+      <h1>Bora jogar junto?</h1>
+      <p class="lead">O Discord é o ponto de encontro da comunidade da Carol: é lá que a galera se junta pra marcar partidas, conversar e ficar por dentro das lives.</p>
+      <div class="row"><a class="btn main" data-link="discord" data-icon="discord">Entrar no Discord</a><a class="btn" href="canais.html">Ver plataformas de live</a></div>
+    </section>
+    <div class="invite hud-f">
+      <div class="ban"><img src="assets/img/mar.jpg" alt=""></div>
+      <div class="ib">
+        <div class="av"><img src="assets/carol.png" alt="Avatar da Carol Gamer"></div>
+        <small>Você foi convidado para entrar</small>
+        <h3>Comunidade Carol Gamer</h3>
+        <p>Partidas, resenha e aviso das lives num lugar só.</p>
+        <a class="btn join" data-link="discord" data-icon="discord">Aceitar convite</a>
+        <div class="code"><span>discord.gg/5VgxCuqSqU</span><button id="copy">Copiar</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="perks">
+    <div class="perk reveal"><span class="n">01</span><h3>Jogar junto</h3><p>Chame a galera e monte o time pra jogar com a Carol e com a comunidade.</p></div>
+    <div class="perk reveal"><span class="n">02</span><h3>Saber da live</h3><p>Fique por dentro de quando a transmissão começa, sem perder nada.</p></div>
+    <div class="perk reveal"><span class="n">03</span><h3>Resenha o dia todo</h3><p>A conversa continua mesmo quando a live acaba.</p></div>
+  </div>
+  <div class="steps reveal">
+    <b>1</b><span>Clique em <strong>Entrar no Discord</strong>.</span>
+    <b>2</b><span>Aceite o convite (crie uma conta grátis se ainda não tiver).</span>
+    <b>3</b><span>Leia as regras do servidor e chega mais!</span>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+{
+const b=document.getElementById("copy");
+b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window.CG.LINKS.discord);b.textContent="Copiado!"}catch(_){b.textContent="Selecione o link"}setTimeout(()=>b.textContent="Copiar",2000)});
+}
+</script>
+</body>
+</html>
