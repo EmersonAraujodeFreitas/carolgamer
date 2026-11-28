@@ -21,7 +21,7 @@ const PHOTOS=[
   {k:"praia",t:"Fim de tarde",d:"Uma pausa entre uma ocorrência e outra."}
 ];
 window.CG={LINKS,ICON,PHOTOS};
-const pages=[["index.html","Início","01"],["canais.html","Canais","02"],["setup.html","Setup","03"],["galeria.html","Galeria","04"],["comunidade.html","Comunidade","05"],["sobre.html","Sobre","06"],["parcerias.html","Parcerias","07"]];
+const pages=[["index.html","Início","01"],["canais.html","Canais","02"],["setup.html","Setup","03"],["comunidade.html","Comunidade","05"],["sobre.html","Sobre","06"],["parcerias.html","Parcerias","07"]];
 const here=(location.pathname.split("/").pop()||"index.html");
 const nav=document.createElement("header");
 nav.className="nav";
@@ -105,6 +105,6 @@ function render(){
 }
 const start=()=>{check();setInterval(check,60000)};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else setTimeout(start,0);
-/* teclas 1-7 trocam de página, como atalhos de jogo */
+/* teclas 1-6 trocam de página, como atalhos de jogo */
 addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;const n=+e.key;if(n>=1&&n<=pages.length)location.href=pages[n-1][0]});
 }
