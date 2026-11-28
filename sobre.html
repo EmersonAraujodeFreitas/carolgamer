@@ -76,7 +76,7 @@
       </div>
       <div class="quests">
         <h3>Missões para entrar na guilda</h3>
-        <div class="prog"><span>Progresso</span><span id="pct">0 / 5</span></div>
+        <div class="prog"><span>Progresso</span><span id="pct">0 / 6</span></div>
         <div class="bar"><i id="bar"></i></div>
         <div id="qs" style="margin-top:14px"></div>
       </div>
@@ -92,7 +92,8 @@ const Q=[
   ["q2","Seguir na Kick","Mais um lugar pra acompanhar ao vivo.","kick","+50 XP"],
   ["q3","Inscrever-se no YouTube","Os melhores momentos ficam salvos lá.","youtube","+30 XP"],
   ["q4","Seguir no TikTok","Cortes rápidos pra ver no intervalo.","tiktok","+20 XP"],
-  ["q5","Entrar no Discord","O lugar pra marcar partida e jogar junto.","discord","+100 XP"]
+  ["q5","Entrar no Discord","O lugar pra marcar partida e jogar junto.","discord","+100 XP"],
+  ["q6","Mandar um LivePix","Sua mensagem aparece pra Carol durante a live.","livepix","+150 XP"]
 ];
 let done={};try{done=JSON.parse(localStorage.getItem("cg-quests")||"{}")}catch(e){}
 const box=document.getElementById("qs");
