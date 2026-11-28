@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel | Carol Gamer</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Allura&family=Great+Vibes&family=Dancing+Script:wght@600&family=Pacifico&family=Sacramento&family=Satisfy&family=Russo+One&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body::after{display:none}
+.wrap{position:relative;z-index:1;min-height:100vh;overflow-x:clip}
+/* login */
+.login{max-width:520px;margin:8vh auto;padding:32px;border:1px solid var(--line);background:rgba(20,12,38,.92);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.login .lk{width:64px;height:64px;display:grid;place-items:center;margin-bottom:14px;color:var(--blue2);background:rgba(47,123,255,.12);border:1px solid var(--line);border-radius:50%}
+.login .lk svg{width:30px;height:30px}
+.login h1{font-size:30px;margin:0 0 6px}
+.login ol{color:var(--mute);font-size:14px;padding-left:20px;margin:14px 0}
+.login ol li{margin:4px 0}
+.login a{color:var(--blue2)}
+/* layout */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(3vw,14px);background:rgba(11,6,20,.96);border-bottom:1px solid var(--line)}
+.top .brand{font:700 18px "Chakra Petch",sans-serif;display:flex;align-items:center;gap:10px;text-decoration:none}
+.top .brand img{width:34px;height:34px;border-radius:50%;border:2px solid var(--blue)}
+.top .sp{flex:1}
+.dirty{font:600 13px "Chakra Petch",sans-serif;color:#ffb020;display:none}
+.dirty.on{display:inline}
+.lay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;max-width:1280px;margin:0 auto;padding:24px max(3vw,14px) 80px}
+.side{position:sticky;top:76px;align-self:start;display:grid;gap:4px}
+.side button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px;min-height:22px;font:600 15px "Chakra Petch",sans-serif;color:var(--mute);border:1px solid transparent;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.side button svg{width:18px;height:18px}
+.side button:hover{color:var(--ink);background:var(--card)}
+.side button[aria-current]{color:#fff;background:linear-gradient(135deg,var(--blue),var(--vio))}
+.side button:focus-visible{outline:3px solid var(--pink)}
+.pane h2{margin:0 0 4px;font-size:30px}
+.pane>p.mute{margin:0 0 20px}
+.card2{padding:20px;border:1px solid var(--line);background:rgba(20,12,38,.85);margin-bottom:16px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.card2 h3{font:700 17px "Chakra Petch",sans-serif;margin:0 0 12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
+.fld{display:grid;gap:5px}
+.fld label{font:600 13px "Chakra Petch",sans-serif;color:var(--mute)}
+.fld small{color:var(--mute);font-size:12px}
+.fld input[type=text],.fld input[type=url],.fld input[type=email],.fld input[type=password],.fld textarea,.fld select{font:15px "Outfit",sans-serif;color:var(--ink);background:#0d0819;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:2px solid var(--blue);outline-offset:0}
+.fld input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:#0d0819;padding:4px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.span2{grid-column:1/-1}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sb{all:unset;cursor:pointer;display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 10px;border:1px solid var(--line);background:#120a22;font:600 13px "Chakra Petch",sans-serif;color:var(--ink);border-radius:8px}
+.sb:hover{border-color:var(--blue)}
+.sb.del:hover{border-color:#ff2d55;color:#ff6b86}
+.sb:focus-visible{outline:3px solid var(--pink)}
+.sb[disabled]{opacity:.35;cursor:default}
+.li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:start;padding:14px;border:1px solid var(--line);background:#0f0920;margin-bottom:10px;border-radius:10px}
+.li .im{width:120px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#05030a;position:relative}
+.li .im img{width:100%;height:100%;object-fit:cover}
+.li .im .nw{position:absolute;left:6px;top:6px;font:700 10px "Chakra Petch";background:#ffb020;color:#1a0a20;padding:2px 6px;border-radius:4px}
+.li .ctl{display:grid;gap:6px}
+.av{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.av img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--blue)}
+.sigprev{font-size:56px;line-height:1.2;margin-top:8px}
+.swatch{display:flex;gap:6px;margin-top:10px}
+.swatch i{flex:1;height:26px;border-radius:6px}
+.note{padding:12px 14px;border-left:3px solid var(--blue);background:rgba(47,123,255,.08);color:#cfd9ff;font-size:14px;margin:0 0 16px}
+.note.warn{border-color:#ffb020;background:rgba(255,176,32,.08);color:#ffe2a8}
+.note.ok{border-color:#3ba55d;background:rgba(59,165,93,.1);color:#c3f0cf}
+.vl{display:grid;gap:8px;margin-top:10px}
+.vl div{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:#0f0920;font-size:14px}
+.vl img{width:80px;aspect-ratio:16/9;object-fit:cover;border-radius:4px;flex:none}
+.vl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);z-index:50;padding:12px 18px;border-radius:10px;background:#1a1030;border:1px solid var(--line);font:600 14px "Chakra Petch",sans-serif;transition:transform .3s;max-width:90vw}
+.toast.on{transform:translateX(-50%)}
+.toast.err{border-color:#ff2d55}
+.ogc{width:100%;max-width:600px;border:1px solid var(--line);border-radius:8px;display:block;margin-top:10px}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto}.side button{flex:none}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.li{grid-template-columns:1fr}.li .im{width:100%;max-width:200px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const OWNER="EmersonAraujodeFreitas",REPO="carolgamer",BRANCH="main",API="https://api.github.com";
+const root=document.getElementById("root");
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const SVG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={lock:SVG('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),brand:SVG('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'),theme:SVG('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/>'),text:SVG('<path d="M4 6h16M4 12h10M4 18h13"/>'),link:SVG('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),img:SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>'),chip:SVG('<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'),city:SVG('<path d="M3 21h18M5 21V9h5v12M10 21V4h7v17M17 21v-8h3v8"/>'),tv:SVG('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/>'),up:SVG('<path d="M12 19V5M5 12l7-7 7 7"/>'),pub:SVG('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>')};
+let TOKEN="",D=null,ORIG="",SHA_SITE="",PEND={},PREVIEW={},DIRTY=false,TAB="marca",CITYDATA=null;
+try{TOKEN=localStorage.getItem("cg-token")||sessionStorage.getItem("cg-token")||""}catch(e){}
+function toast(m,err){const t=document.getElementById("toast");t.textContent=m;t.className="toast on"+(err?" err":"");clearTimeout(t._t);t._t=setTimeout(()=>t.className="toast",err?6000:3200)}
+async function gh(path,opt={}){const r=await fetch(API+path,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+TOKEN,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},opt.body?{"Content-Type":"application/json"}:{},opt.headers||{})}));
+  if(r.status===204)return null;const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.message||("Erro "+r.status));e.status=r.status;throw e}return j}
+const b64u=s=>btoa(unescape(encodeURIComponent(s)));
+const ub64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+const parseJs=(t,name)=>JSON.parse(t.trim().replace(new RegExp("^window\\."+name+"\\s*=\\s*"),"").replace(/;\s*$/,""));
+/* ---------- login ---------- */
+function loginView(msg){
+  root.innerHTML=`<div class="login hud-f"><div class="lk">${I.lock}</div><h1>Área administrativa</h1>
+  <p class="mute">Entre com uma chave de acesso do GitHub. Só quem tem a chave do repositório consegue editar o site.</p>
+  ${msg?`<div class="note warn">${esc(msg)}</div>`:""}
+  <form id="lf"><div class="fld"><label for="tk">Chave de acesso (token do GitHub)</label><input type="password" id="tk" autocomplete="off" placeholder="github_pat_..." required></div>
+  <label class="chk"><input type="checkbox" id="rm" checked> Lembrar neste aparelho</label>
+  <button class="btn main" type="submit" style="width:100%;justify-content:center">${I.lock} Entrar</button></form>
+  <details style="margin-top:18px"><summary style="cursor:pointer;color:var(--blue2);font-weight:600">Como criar a chave (uma vez só)</summary><ol>
+  <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+  <li>Dê um nome (ex.: Painel Carol Gamer) e escolha a validade.</li>
+  <li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha <b>carolgamer</b>.</li>
+  <li>Em <b>Permissions → Repository permissions</b>: <b>Contents: Read and write</b> e <b>Actions: Read and write</b>.</li>
+  <li>Clique em <b>Generate token</b>, copie e cole aqui.</li></ol></details></div>`;
+  document.getElementById("lf").addEventListener("submit",async e=>{e.preventDefault();TOKEN=document.getElementById("tk").value.trim();
+    try{const r=await gh(`/repos/${OWNER}/${REPO}`);if(!r.permissions||!r.permissions.push)throw new Error("Essa chave não tem permissão de escrita no repositório.");
+      try{(document.getElementById("rm").checked?localStorage:sessionStorage).setItem("cg-token",TOKEN)}catch(_){}
+      await load()}catch(err){TOKEN="";loginView(err.status===401?"Chave inválida ou expirada.":err.message)}})}
+async function load(){
+  root.innerHTML=`<div class="login"><p>Carregando o conteúdo do site…</p></div>`;
+  const f=await gh(`/repos/${OWNER}/${REPO}/contents/content/site.js?ref=${BRANCH}`);
+  SHA_SITE=f.sha;ORIG=ub64(f.content);D=parseJs(ORIG,"SITE");
+  D.city=Object.assign({active:false,name:"",discord:"",description:"",cover:"",keywords:[],manual:[]},D.city||{});
+  try{const c=await gh(`/repos/${OWNER}/${REPO}/contents/content/city-data.js?ref=${BRANCH}`);CITYDATA=parseJs(ub64(c.content),"CITY_DATA")}catch(e){CITYDATA=null}
+  PEND={};PREVIEW={};DIRTY=false;shell();
+}
+/* ---------- estrutura ---------- */
+const TABS=[["marca","Marca",I.brand],["tema","Tema",I.theme],["textos","Textos",I.text],["links","Links",I.link],["fotos","Fotos",I.img],["canais","Canais",I.tv],["setup","Setup",I.chip],["cidade","Cidade atual",I.city],["publicar","Publicar",I.pub]];
+function shell(){
+  root.innerHTML=`<div class="top"><a class="brand" href="index.html" target="_blank" rel="noopener"><img id="tav" src="${esc(src(D.brand.avatar))}" alt="">Painel · ${esc(D.brand.name)}</a><span class="sp"></span>
+  <span class="dirty" id="dirty">Alterações não publicadas</span>
+  <button class="btn" id="pv">Pré-visualizar</button><button class="btn main" id="pb">${I.pub} Publicar</button><button class="btn" id="out">Sair</button></div>
+  <div class="lay"><nav class="side" id="side">${TABS.map(([k,n,ic])=>`<button data-k="${k}"${k===TAB?' aria-current="page"':""}>${ic}${n}</button>`).join("")}</nav><section class="pane" id="pane"></section></div>`;
+  document.getElementById("side").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;TAB=b.dataset.k;document.querySelectorAll("#side button").forEach(x=>x.toggleAttribute("aria-current",x===b));render()});
+  document.getElementById("pv").addEventListener("click",()=>{saveDraft();window.open("index.html?preview=1","_blank")});
+  document.getElementById("pb").addEventListener("click",()=>{TAB="publicar";document.querySelectorAll("#side button").forEach(x=>x.toggleAttribute("aria-current",x.dataset.k==="publicar"));render()});
+  document.getElementById("out").addEventListener("click",()=>{if(DIRTY&&!confirmBox())return;try{localStorage.removeItem("cg-token");sessionStorage.removeItem("cg-token")}catch(_){}TOKEN="";loginView()});
+  render();markDirty(DIRTY);
+}
+function confirmBox(){return window.confirm?confirm("Existem alterações não publicadas. Sair mesmo assim?"):true}
+const src=p=>PREVIEW[p]||p;
+function markDirty(v=true){DIRTY=v;const d=document.getElementById("dirty");if(d)d.classList.toggle("on",v);if(v)saveDraft()}
+function saveDraft(){try{localStorage.setItem("cg-draft",JSON.stringify(D))}catch(e){}}
+addEventListener("beforeunload",e=>{if(DIRTY){e.preventDefault();e.returnValue=""}});
+/* ---------- campos ---------- */
+const getP=p=>p.split(".").reduce((a,k)=>a==null?a:a[k],D);
+function setP(p,v){const ks=p.split(".");let o=D;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks.at(-1)]=v;markDirty()}
+let UID=0;
+function F(p,label,o={}){const id="f"+(++UID),v=getP(p);
+  if(o.type==="check")return`<label class="chk${o.cls?" "+o.cls:""}"><input type="checkbox" data-p="${p}" data-ty="check"${v!==false?" checked":""}> ${esc(label)}</label>`;
+  let inp;
+  if(o.type==="area")inp=`<textarea id="${id}" data-p="${p}">${esc(v)}</textarea>`;
+  else if(o.type==="select")inp=`<select id="${id}" data-p="${p}">${o.opts.map(([k,n])=>`<option value="${esc(k)}"${String(v)===String(k)?" selected":""}>${esc(n)}</option>`).join("")}</select>`;
+  else if(o.type==="color")inp=`<input type="color" id="${id}" data-p="${p}" value="${esc(v||"#000000")}">`;
+  else if(o.type==="list")inp=`<input type="text" id="${id}" data-p="${p}" data-ty="list" value="${esc((v||[]).join(", "))}">`;
+  else inp=`<input type="${o.type||"text"}" id="${id}" data-p="${p}" value="${esc(v)}"${o.ph?` placeholder="${esc(o.ph)}"`:""}>`;
+  return`<div class="fld${o.cls?" "+o.cls:""}"><label for="${id}">${esc(label)}</label>${inp}${o.help?`<small>${esc(o.help)}</small>`:""}</div>`}
+function bindFields(el){el.addEventListener("input",e=>{const t=e.target;if(!t.dataset.p)return;
+  let v=t.dataset.ty==="check"?t.checked:t.dataset.ty==="list"?t.value.split(",").map(x=>x.trim()).filter(Boolean):t.value;
+  if(t.tagName==="SELECT"&&/^\d+$/.test(v)&&t.dataset.num)v=+v;setP(t.dataset.p,v);if(t.dataset.p==="theme.sigFont"){const s=document.getElementById("sigp");if(s)s.style.fontFamily=`"${v}"`}
+  if(t.dataset.p.startsWith("theme."))swatch()});
+  el.addEventListener("change",e=>{if(e.target.type==="checkbox"&&e.target.dataset.p)setP(e.target.dataset.p,e.target.checked)})}
+/* ---------- imagens ---------- */
+function pickFile(){return new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=()=>res(i.files[0]||null);i.click()})}
+function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=u})}
+function draw(im,max,{square=false,type="image/webp",q=.82,bg=null}={}){let w=im.naturalWidth,h=im.naturalHeight,sx=0,sy=0,sw=w,sh=h;
+  if(square){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;sw=sh=m;w=h=m}
+  const k=Math.min(1,max/Math.max(w,h));const c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext("2d");
+  if(bg){x.fillStyle=bg;x.fillRect(0,0,c.width,c.height)}x.drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);return c.toDataURL(type,q)}
+function ringIcon(im,size,bg){const c=document.createElement("canvas");c.width=c.height=size;const x=c.getContext("2d");
+  if(bg){x.fillStyle=bg;x.fillRect(0,0,size,size)}const g=x.createConicGradient?x.createConicGradient(0,size/2,size/2):null;
+  if(g){g.addColorStop(0,D.theme.blue||"#2f7bff");g.addColorStop(.33,D.theme.vio||"#7b3cff");g.addColorStop(.66,D.theme.pink||"#ff4fa3");g.addColorStop(1,D.theme.blue||"#2f7bff");x.fillStyle=g}else x.fillStyle=D.theme.vio||"#7b3cff";
+  x.beginPath();x.arc(size/2,size/2,size/2,0,7);x.fill();x.fillStyle=D.theme.bg||"#0b0614";x.beginPath();x.arc(size/2,size/2,size*.43,0,7);x.fill();
+  const m=Math.min(im.naturalWidth,im.naturalHeight);x.save();x.beginPath();x.arc(size/2,size/2,size*.41,0,7);x.clip();x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,size*.09,size*.09,size*.82,size*.82);x.restore();return c.toDataURL("image/png")}
+const stamp=()=>Date.now().toString(36);
+function addFile(path,dataUrl){PEND[path]=dataUrl.split(",")[1];PREVIEW[path]=dataUrl;markDirty()}
+async function uploadPhoto(){const f=await pickFile();if(!f)return null;const im=await loadImg(f);const id=stamp();
+  const a=`assets/uploads/foto-${id}.webp`,t=`assets/uploads/foto-${id}-t.webp`;addFile(a,draw(im,1600));addFile(t,draw(im,520));return{src:a,thumb:t}}
+/* ---------- abas ---------- */
+const ICONS=[["cpu","Processador"],["gpu","Placa de vídeo"],["ram","Memória"],["mb","Placa-mãe"],["cool","Cooler"],["psu","Fonte"],["case","Gabinete"],["mon","Monitor"],["mic","Microfone"],["cam","Webcam"]];
+const UIICONS=[["head","Fone"],["wave","Transmissão"],["play","Play"],["chip","Chip"],["shield","Escudo"],["star","Estrela"],["pad","Controle"],["users","Pessoas"],["city","Cidade"],["bell","Sino"]];
+const FONTS=[["Allura","Allura"],["Great Vibes","Great Vibes"],["Dancing Script","Dancing Script"],["Pacifico","Pacifico"],["Sacramento","Sacramento"],["Satisfy","Satisfy"]];
+function swatch(){const s=document.getElementById("sw");if(s)s.innerHTML=["bg","blue","vio","pink"].map(k=>`<i style="background:${esc(D.theme[k])}"></i>`).join("")}
+function render(){const P=document.getElementById("pane");UID=0;
+  const V={
+  marca:()=>`<h2>Marca</h2><p class="mute">Nome, foto e logomarca que aparecem no site todo.</p>
+   <div class="card2"><h3>Foto / logomarca</h3><div class="av"><img id="avp" src="${esc(src(D.brand.avatar))}" alt="">
+   <div><button class="btn" id="avb">${I.img} Trocar foto</button><p class="mute" style="font-size:13px;margin:8px 0 0">Também gera o ícone da aba do navegador e do celular. Use uma imagem quadrada.</p></div></div></div>
+   <div class="card2"><h3>Identidade</h3><div class="g2">${F("brand.name","Nome")}${F("brand.handle","@ usuário")}${F("brand.role","Função")}</div></div>
+   <div class="card2"><h3>Imagem de divulgação <small class="mute" style="font:400 13px Outfit">aparece quando o link é compartilhado</small></h3>
+   <button class="btn" id="ogb">${I.img} Gerar nova imagem com os dados atuais</button><img class="ogc" id="ogi" src="${esc(src("assets/og.jpg"))}" alt="Prévia da imagem de divulgação"></div>`,
+  tema:()=>`<h2>Tema</h2><p class="mute">Cores, letra da assinatura e efeitos.</p>
+   <div class="card2"><h3>Cores</h3><div class="g3">${F("theme.bg","Fundo",{type:"color"})}${F("theme.blue","Cor principal",{type:"color"})}${F("theme.blue2","Cor clara",{type:"color"})}${F("theme.vio","Cor secundária",{type:"color"})}${F("theme.pink","Destaque",{type:"color"})}</div><div class="swatch" id="sw"></div>
+   <div class="row2" style="margin-top:12px"><button class="sb" data-preset="0">Neon azul/rosa (padrão)</button><button class="sb" data-preset="1">Vermelho</button><button class="sb" data-preset="2">Verde Kick</button><button class="sb" data-preset="3">Dourado</button></div></div>
+   <div class="card2"><h3>Letra da assinatura</h3>${F("theme.sigFont","Fonte",{type:"select",opts:FONTS})}<div class="sigprev sig" id="sigp" style="font-family:'${esc(D.theme.sigFont||"Allura")}'">${esc(D.brand.name)}</div></div>
+   <div class="card2"><h3>Efeitos</h3>${F("theme.particles","Partículas no fundo",{type:"check"})}${F("theme.grid","Chão quadriculado neon",{type:"check"})}${F("theme.boot","Tela de carregamento na primeira visita",{type:"check"})}
+   <div class="row2" style="margin-top:10px"><button class="btn" id="bgb">${I.img} Trocar imagem de fundo</button><small class="mute">Fica quase transparente atrás do site.</small></div></div>`,
+  textos:()=>{const t=k=>"texts."+k;return`<h2>Textos</h2><p class="mute">Tudo que está escrito nas páginas.</p>
+   <div class="card2"><h3>Início</h3><div class="g2">${F(t("heroTag"),"Etiqueta do topo",{cls:"span2"})}${F(t("heroTitle"),"Título (antes do nome)")}${F(t("heroMainLabel"),"Texto do botão principal")}${F(t("heroMain"),"Botão principal leva para",{type:"select",opts:[["tiktok","TikTok"],["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"]]})}${F(t("heroLead"),"Texto de apresentação",{type:"area",cls:"span2"})}${F(t("wideTitle"),"Faixa grande: título")}${F(t("photosTitle"),"Título das fotos")}${F(t("wideText"),"Faixa grande: texto",{type:"area",cls:"span2"})}</div>
+   <div class="row2" style="margin-top:10px"><img src="${esc(src(D.texts.wideImage))}" style="width:120px;border-radius:8px" alt=""><button class="sb" data-img="texts.wideImage">Trocar foto da faixa</button></div></div>
+   <div class="card2"><h3>LivePix</h3><div class="g2">${F(t("pixTitle"),"Título")}${F(t("pixText"),"Texto",{type:"area"})}</div></div>
+   <div class="card2"><h3>Canais e Setup</h3><div class="g2">${F(t("channelsTitle"),"Canais: título")}${F(t("channelsText"),"Canais: subtítulo")}${F(t("setupKicker"),"Setup: etiqueta")}${F(t("setupTitle"),"Setup: título")}</div></div>
+   <div class="card2"><h3>Comunidade</h3><div class="g2">${F(t("communityKicker"),"Etiqueta")}${F(t("communityTitle"),"Título")}${F(t("communityText"),"Texto",{type:"area",cls:"span2"})}${F(t("communityInvite"),"Texto do convite",{cls:"span2"})}</div></div>
+   <div class="card2"><h3>Sobre</h3><div class="g2">${F(t("aboutTitle"),"Título",{cls:"span2"})}${F(t("aboutText"),"Parágrafo 1",{type:"area",cls:"span2"})}${F(t("aboutText2"),"Parágrafo 2",{type:"area",cls:"span2"})}</div>
+   <h3 style="margin-top:16px">Ficha (atributos) <button class="sb" data-add="about">+ Adicionar</button></h3>${(D.about||[]).map((a,i)=>`<div class="g3" style="margin-bottom:8px">${F(`about.${i}.0`,"Ícone",{type:"select",opts:UIICONS})}${F(`about.${i}.1`,"Nome")}<div class="fld"><label>Valor</label><div class="row2"><input type="text" data-p="about.${i}.2" value="${esc(a[2])}" style="flex:1;font:15px Outfit;color:var(--ink);background:#0d0819;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px"><button class="sb del" data-del="about.${i}" aria-label="Remover">✕</button></div></div></div>`).join("")}</div>
+   <div class="card2"><h3>Parcerias</h3><div class="g2">${F(t("partnersTitle"),"Título")}${F(t("partnersText"),"Subtítulo")}${F(t("partnersIntro"),"Texto da escolha de missão",{type:"area",cls:"span2"})}</div>
+   <div class="row2" style="margin-top:10px"><img src="${esc(src(D.texts.partnersImage))}" style="width:120px;border-radius:8px" alt=""><button class="sb" data-img="texts.partnersImage">Trocar foto</button></div></div>`},
+  links:()=>`<h2>Links</h2><p class="mute">Redes, contato e detecção automática de live. Deixe vazio para esconder.</p>
+   <div class="card2"><h3>Plataformas</h3><div class="g2">${F("links.tiktok","TikTok",{type:"url"})}${F("links.twitch","Twitch",{type:"url"})}${F("links.kick","Kick",{type:"url"})}${F("links.youtube","YouTube",{type:"url"})}${F("links.discord","Discord da comunidade",{type:"url"})}${F("links.livepix","LivePix",{type:"url"})}</div></div>
+   <div class="card2"><h3>Aviso automático de live</h3><div class="g2">${F("live.twitch","Usuário da Twitch",{help:"Só o nome, sem o link."})}${F("live.kick","Usuário da Kick")}</div></div>
+   <div class="card2"><h3>Contato e crédito</h3><div class="g2">${F("contact.email","E-mail que recebe as propostas",{type:"email",help:"Se trocar, o novo e-mail recebe um pedido de ativação na primeira proposta."})}${F("credit.name","Site produzido por")}${F("credit.url","Link do crédito",{type:"url"})}</div></div>`,
+  fotos:()=>`<h2>Fotos</h2><p class="mute">Aparecem no Início, no Sobre, no fundo dos canais e no convite do Discord. A ordem importa: as primeiras aparecem mais.</p>
+   <div class="row2" style="margin-bottom:14px"><button class="btn main" id="addph">${I.img} Adicionar foto</button></div>
+   ${(D.photos||[]).map((p,i)=>`<div class="li"><div class="im"><img src="${esc(src(p.thumb||p.src))}" alt="">${PREVIEW[p.src]?'<span class="nw">NOVA</span>':""}</div><div class="g2">${F(`photos.${i}.t`,"Título")}${F(`photos.${i}.d`,"Legenda")}</div>
+   <div class="ctl"><button class="sb" data-mv="photos.${i}.-1" ${i?"":"disabled"} aria-label="Subir">↑</button><button class="sb" data-mv="photos.${i}.1" ${i<D.photos.length-1?"":"disabled"} aria-label="Descer">↓</button><button class="sb" data-rep="${i}">Trocar</button><button class="sb del" data-del="photos.${i}">Remover</button></div></div>`).join("")}`,
+  canais:()=>`<h2>Canais</h2><p class="mute">Textos de cada plataforma na página Canais.</p>${(D.channels||[]).map((c,i)=>`<div class="card2"><h3>${esc(({tiktok:"TikTok",twitch:"Twitch",kick:"Kick",youtube:"YouTube"})[c.k]||c.k)}<span class="row2"><button class="sb" data-mv="channels.${i}.-1" ${i?"":"disabled"}>↑</button><button class="sb" data-mv="channels.${i}.1" ${i<D.channels.length-1?"":"disabled"}>↓</button></span></h3><div class="g2">${F(`channels.${i}.s`,"Subtítulo")}${F(`channels.${i}.tag`,"Etiqueta")}${F(`channels.${i}.d`,"Descrição",{type:"area",cls:"span2"})}${F(`channels.${i}.go`,"Texto do botão")}${F(`channels.${i}.img`,"Foto de fundo",{type:"select",opts:(D.photos||[]).map((p,j)=>[j,p.t])})}</div></div>`).join("")}`,
+  setup:()=>`<h2>Setup</h2><p class="mute">Peças do computador e periféricos. A primeira metade fica à esquerda e a segunda à direita.</p>
+   <div class="card2"><h3>Destaques <small class="mute" style="font:400 13px Outfit">os 4 números embaixo</small></h3><div class="g2">${(D.setup.stats||[]).map((s,i)=>`${F(`setup.stats.${i}.0`,`Número ${i+1}`)}${F(`setup.stats.${i}.1`,`Legenda ${i+1}`)}`).join("")}</div></div>
+   <div class="row2" style="margin-bottom:14px"><button class="btn main" data-add="item">+ Adicionar peça</button></div>
+   ${(D.setup.items||[]).map((x,i)=>`<div class="card2"><h3>${esc(x.n||"Nova peça")}<span class="row2"><button class="sb" data-mv="setup.items.${i}.-1" ${i?"":"disabled"}>↑</button><button class="sb" data-mv="setup.items.${i}.1" ${i<D.setup.items.length-1?"":"disabled"}>↓</button><button class="sb del" data-del="setup.items.${i}">Remover</button></span></h3>
+   <div class="g3">${F(`setup.items.${i}.t`,"Tipo")}${F(`setup.items.${i}.n`,"Nome / modelo")}${F(`setup.items.${i}.r`,"Raridade",{type:"select",opts:[["L","Lendário"],["E","Épico"],["R","Raro"]]})}${F(`setup.items.${i}.i`,"Ícone",{type:"select",opts:ICONS})}${F(`setup.items.${i}.s`,"Especificações",{type:"list",help:"Separe por vírgula",cls:"span2"})}${F(`setup.items.${i}.d`,"Descrição",{type:"area",cls:"span2"})}</div></div>`).join("")}`,
+  cidade:()=>{const C=D.city,CD=CITYDATA;return`<h2>Cidade atual</h2><p class="mute">A cidade de RP em que a Carol está jogando. Aparece na aba Cidade e em destaque no Início.</p>
+   <div class="card2"><h3>Apresentação</h3>${F("city.active","Mostrar a cidade no site",{type:"check"})}<div class="g2">${F("city.name","Nome da cidade",{ph:"Ex.: Cidade Alta RP"})}${F("city.discord","Convite do Discord da cidade",{type:"url",ph:"https://discord.gg/..."})}${F("city.description","Descrição (opcional)",{type:"area",cls:"span2",help:"Se ficar vazio, usa a descrição do servidor no Discord."})}${F("city.keywords","Outras palavras para achar os vídeos",{type:"list",cls:"span2",help:"O nome da cidade já é usado. Ex.: apelido, sigla. Separe por vírgula."})}</div>
+   <div class="row2" style="margin-top:10px">${C.cover?`<img src="${esc(src(C.cover))}" style="width:140px;border-radius:8px" alt="">`:""}<button class="sb" data-img="city.cover">${C.cover?"Trocar":"Escolher"} imagem de capa</button><small class="mute">Opcional: se o Discord tiver banner, ele é usado.</small></div></div>
+   <div class="card2"><h3>Vídeos encontrados automaticamente <button class="btn" id="srch">Buscar vídeos agora</button></h3>
+   <div class="note">A busca roda sozinha a cada 6 horas e sempre que você publica. Ela procura no YouTube (todo o canal) e na Twitch (se configurada) vídeos com o nome da cidade ou as palavras acima no título ou na descrição. O TikTok não permite busca automática: cole os links abaixo.</div>
+   <div id="runst"></div>
+   ${CD&&CD.updated?`<p class="mute" style="margin:0">Última busca: ${esc(new Date(CD.updated).toLocaleString("pt-BR"))} · cidade “${esc(CD.city||"-")}” · ${CD.videos.length} vídeo(s)${CD.guild?` · Discord: ${esc(CD.guild.name)}`:""}</p>${(CD.notes||[]).map(n=>`<div class="note warn" style="margin:8px 0 0">${esc(n)}</div>`).join("")}<div class="vl">${CD.videos.slice(0,12).map(v=>`<div>${v.thumb?`<img src="${esc(v.thumb)}" alt="">`:""}<span>${esc(v.title)}</span><small class="mute">${esc(v.platform)}</small></div>`).join("")}</div>`:`<p class="mute">Ainda não houve busca.</p>`}</div>
+   <div class="card2"><h3>Vídeos escolhidos à mão <button class="sb" data-add="manual">+ Adicionar link</button></h3><p class="mute" style="margin-top:0">Cole links do TikTok, YouTube, Twitch ou Kick. Eles aparecem primeiro.</p>
+   ${(C.manual||[]).map((m,i)=>`<div class="g2" style="margin-bottom:8px">${F(`city.manual.${i}.url`,"Link do vídeo",{type:"url"})}<div class="fld"><label>Título (opcional)</label><div class="row2"><input type="text" data-p="city.manual.${i}.title" value="${esc(m.title)}" style="flex:1;font:15px Outfit;color:var(--ink);background:#0d0819;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px"><button class="sb del" data-del="city.manual.${i}" aria-label="Remover">✕</button></div></div></div>`).join("")}</div>`},
+  publicar:()=>{const files=Object.keys(PEND);return`<h2>Publicar</h2><p class="mute">Envia as alterações para o site. Ele atualiza sozinho em 1 a 2 minutos.</p>
+   ${DIRTY?`<div class="note warn">Há alterações não publicadas${files.length?` e ${files.length} imagem(ns) nova(s)`:""}.</div>`:`<div class="note ok">Tudo publicado. Nenhuma alteração pendente.</div>`}
+   <div class="card2"><div class="fld"><label for="msg">Descrição da alteração (opcional)</label><input type="text" id="msg" placeholder="Ex.: troquei a cidade e as fotos"></div>
+   <div class="row2" style="margin-top:14px"><button class="btn main" id="go"${DIRTY?"":" disabled"}>${I.pub} Publicar agora</button><button class="btn" id="pv2">Pré-visualizar antes</button><button class="btn" id="rs"${DIRTY?"":" disabled"}>Descartar alterações</button></div><div id="pst" style="margin-top:14px"></div></div>`}
+  };
+  P.innerHTML=V[TAB]();bindFields(P);swatch();
+  P.onclick=async e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.del){const [arr,i]=splitIdx(b.dataset.del);getP(arr).splice(i,1);markDirty();render()}
+    else if(b.dataset.mv){const ks=b.dataset.mv.split(".");const d=+ks.pop(),i=+ks.pop(),a=getP(ks.join("."));const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];markDirty();render()}
+    else if(b.dataset.rep){const r=await uploadPhoto();if(r){Object.assign(D.photos[+b.dataset.rep],r);render()}}
+    else if(b.dataset.img){const f=await pickFile();if(!f)return;const im=await loadImg(f);const pth=`assets/uploads/img-${stamp()}.webp`;addFile(pth,draw(im,1600));setP(b.dataset.img,pth);render()}
+    else if(b.dataset.add==="about"){(D.about=D.about||[]).push(["star","Novo",""]);markDirty();render()}
+    else if(b.dataset.add==="item"){D.setup.items.push({i:"cpu",t:"Peça",n:"",r:"R",d:"",s:[]});markDirty();render()}
+    else if(b.dataset.add==="manual"){(D.city.manual=D.city.manual||[]).push({url:"",title:""});markDirty();render()}
+    else if(b.dataset.preset){const PR=[["#0b0614","#2f7bff","#7fb2ff","#7b3cff","#ff4fa3"],["#0e0507","#ff2d55","#ff8aa0","#b3123a","#ffb020"],["#050b06","#1fd65f","#8dffb0","#0a8f3c","#53fc18"],["#0c0905","#ffb020","#ffe08a","#c46a00","#ff4fa3"]][+b.dataset.preset];["bg","blue","blue2","vio","pink"].forEach((k,i)=>D.theme[k]=PR[i]);markDirty();render()}
+    else if(b.id==="avb")changeAvatar();
+    else if(b.id==="ogb")makeOg();
+    else if(b.id==="bgb"){const f=await pickFile();if(!f)return;const im=await loadImg(f);const pth=`assets/uploads/bg-${stamp()}.webp`;addFile(pth,draw(im,1600,{q:.6}));D.theme.bgImage=pth;markDirty();toast("Imagem de fundo trocada")}
+    else if(b.id==="addph"){const r=await uploadPhoto();if(r){D.photos.push({src:r.src,thumb:r.thumb,t:"Nova foto",d:""});render()}}
+    else if(b.id==="srch")dispatch();
+    else if(b.id==="go")publish();
+    else if(b.id==="pv2"){saveDraft();window.open("index.html?preview=1","_blank")}
+    else if(b.id==="rs"){D=parseJs(ORIG,"SITE");PEND={};PREVIEW={};markDirty(false);try{localStorage.removeItem("cg-draft")}catch(_){}render();toast("Alterações descartadas")}
+  };
+  if(TAB==="cidade")runStatus();
+}
+function splitIdx(p){const ks=p.split(".");const i=+ks.pop();return[ks.join("."),i]}
+/* foto principal + ícones */
+async function changeAvatar(){const f=await pickFile();if(!f)return;const im=await loadImg(f);const id=stamp();
+  const a=`assets/uploads/avatar-${id}.webp`,s=`assets/uploads/avatar-${id}-sm.webp`;
+  addFile(a,draw(im,600,{square:true}));addFile(s,draw(im,96,{square:true}));
+  addFile("assets/favicon-32.png",ringIcon(im,32));addFile("assets/apple-touch-icon.png",ringIcon(im,180,D.theme.bg||"#0b0614"));addFile("assets/icon-192.png",ringIcon(im,192));addFile("assets/icon-512.png",ringIcon(im,512));
+  D.brand.avatar=a;D.brand.avatarSm=s;markDirty();render();document.getElementById("tav").src=src(a);toast("Foto trocada. Gere a imagem de divulgação de novo se quiser.")}
+/* imagem de divulgação (1200x630) */
+async function makeOg(){const W=1200,H=630,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),T=D.theme;
+  const ld=p=>new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src(p)});
+  try{await document.fonts.load(`120px "${T.sigFont||"Allura"}"`);await document.fonts.load('700 26px "Chakra Petch"')}catch(_){}
+  x.fillStyle=T.bg||"#0b0614";x.fillRect(0,0,W,H);
+  const rg=(cx,cy,r,col)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,col);g.addColorStop(1,"transparent");x.fillStyle=g;x.fillRect(0,0,W,H)};
+  rg(980,60,520,(T.blue||"#2f7bff")+"66");rg(0,630,520,(T.vio||"#7b3cff")+"77");rg(700,700,380,(T.pink||"#ff4fa3")+"44");
+  x.strokeStyle=(T.vio||"#7b3cff")+"44";x.lineWidth=1;for(let i=0;i<14;i++){const y=H-i*i*2.4;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+  const ph=await Promise.all((D.photos||[]).slice(0,3).map(p=>ld(p.src)));
+  const pos=[[760,150,-9,250,330],[960,215,8,250,330],[860,40,-1,270,340]];
+  [0,2,1].forEach(k=>{const im=ph[k];if(!im)return;const [px,py,rot,w,h]=pos[k];x.save();x.translate(px+w/2,py+h/2);x.rotate(rot*Math.PI/180);x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=40;x.fillStyle="#2a1a4c";x.fillRect(-w/2-4,-h/2-4,w+8,h+8);x.shadowBlur=0;
+    const s=Math.max(w/im.naturalWidth,h/im.naturalHeight);const sw=w/s,sh=h/s;x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,-w/2,-h/2,w,h);x.restore()});
+  const av=await ld(D.brand.avatar);
+  if(av){const g=x.createLinearGradient(70,60,200,190);g.addColorStop(0,T.blue);g.addColorStop(.5,T.vio);g.addColorStop(1,T.pink);x.fillStyle=g;x.beginPath();x.arc(135,125,66,0,7);x.fill();x.save();x.beginPath();x.arc(135,125,58,0,7);x.clip();x.drawImage(av,77,67,116,116);x.restore()}
+  x.font='700 18px "Chakra Petch"';x.fillStyle="#b4a7d6";x.fillText((D.brand.role||"STREAMER").toUpperCase(),230,132);
+  const g2=x.createLinearGradient(70,0,620,0);g2.addColorStop(0,T.blue2||"#7fb2ff");g2.addColorStop(.5,T.blue);g2.addColorStop(1,T.pink);x.fillStyle=g2;x.shadowColor=T.blue;x.shadowBlur=24;
+  let fs=118;x.font=`${fs}px "${T.sigFont||"Allura"}"`;while(x.measureText(D.brand.name).width>640&&fs>60){fs-=6;x.font=`${fs}px "${T.sigFont||"Allura"}"`}x.fillText(D.brand.name,66,330);x.shadowBlur=0;
+  x.font='600 26px "Outfit"';x.fillStyle="#d9d0f3";x.fillText("Lives, gameplay e resenha com a comunidade",70,385);
+  const P=[["tiktok","TIKTOK","#25f4ee","#0b0614"],["twitch","TWITCH","#9146ff","#fff"],["kick","KICK","#53fc18","#0b0614"],["youtube","YOUTUBE","#ff3b3b","#fff"]].filter(p=>D.links[p[0]]);
+  let px=70;x.font='700 17px "Chakra Petch"';for(const [,n,bg,fg] of P){const w=x.measureText(n).width+34;x.fillStyle=bg;x.fillRect(px,420,w,42);x.fillStyle=fg;x.fillText(n,px+17,448);px+=w+12}
+  x.font='700 20px "Chakra Petch"';x.fillStyle=T.blue2||"#7fb2ff";x.fillText((D.brand.handle||"").toUpperCase(),70,590);
+  let url;try{url=c.toDataURL("image/jpeg",.86)}catch(e){toast("Não foi possível gerar a imagem.",true);return}
+  addFile("assets/og.jpg",url);document.getElementById("ogi").src=url;toast("Imagem de divulgação gerada")}
+/* busca de vídeos (GitHub Actions) */
+async function dispatch(){try{await gh(`/repos/${OWNER}/${REPO}/actions/workflows/cidade.yml/dispatches`,{method:"POST",body:JSON.stringify({ref:BRANCH})});toast("Busca iniciada. Leva cerca de 1 minuto.");setTimeout(runStatus,4000)}
+  catch(e){toast(e.status===403||e.status===404?"Sem permissão de Actions na chave (ou o workflow ainda não existe).":e.message,true)}}
+async function runStatus(){const el=document.getElementById("runst");if(!el)return;
+  try{const r=await gh(`/repos/${OWNER}/${REPO}/actions/workflows/cidade.yml/runs?per_page=1`);const w=r.workflow_runs&&r.workflow_runs[0];if(!w){el.innerHTML="";return}
+    const st=w.status!=="completed"?"em andamento…":w.conclusion==="success"?"concluída":"falhou ("+w.conclusion+")";
+    el.innerHTML=`<div class="note${w.conclusion==="failure"?" warn":""}" style="margin:0 0 10px">Última execução da busca: ${esc(st)} · ${esc(new Date(w.created_at).toLocaleString("pt-BR"))}</div>`;
+    if(w.status!=="completed")setTimeout(async()=>{await runStatus();if(TAB==="cidade"){try{const c=await gh(`/repos/${OWNER}/${REPO}/contents/content/city-data.js?ref=${BRANCH}`);CITYDATA=parseJs(ub64(c.content),"CITY_DATA");}catch(_){} }},8000);
+  }catch(e){el.innerHTML=""}}
+/* publicar em um único commit */
+async function publish(){const st=document.getElementById("pst"),btn=document.getElementById("go");btn.disabled=true;
+  const say=m=>st.innerHTML=`<div class="note">${esc(m)}</div>`;
+  try{say("Preparando…");
+    const ref=await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);const base=await gh(`/repos/${OWNER}/${REPO}/git/commits/${ref.object.sha}`);
+    const files=Object.assign({},PEND,{"content/site.js":b64u("window.SITE="+JSON.stringify(D,null,1)+";\n")});
+    const tree=[];let n=0;for(const [path,b64] of Object.entries(files)){say(`Enviando arquivos… (${++n}/${Object.keys(files).length})`);
+      const bl=await gh(`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",body:JSON.stringify({content:b64,encoding:"base64"})});tree.push({path,mode:"100644",type:"blob",sha:bl.sha})}
+    const tr=await gh(`/repos/${OWNER}/${REPO}/git/trees`,{method:"POST",body:JSON.stringify({base_tree:base.tree.sha,tree})});
+    const msg=(document.getElementById("msg").value.trim()||"Atualização pelo painel");
+    const cm=await gh(`/repos/${OWNER}/${REPO}/git/commits`,{method:"POST",body:JSON.stringify({message:msg,tree:tr.sha,parents:[ref.object.sha]})});
+    await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`,{method:"PATCH",body:JSON.stringify({sha:cm.sha})});
+    ORIG="window.SITE="+JSON.stringify(D,null,1)+";\n";PEND={};markDirty(false);try{localStorage.removeItem("cg-draft")}catch(_){}
+    st.innerHTML=`<div class="note ok">Publicado! O site atualiza em 1 a 2 minutos. <a href="index.html?v=${cm.sha.slice(0,7)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Abrir o site</a></div>`;toast("Publicado!");
+  }catch(e){st.innerHTML=`<div class="note warn">Não foi possível publicar: ${esc(e.message)}</div>`;btn.disabled=false}}
+if(TOKEN)load().catch(e=>loginView(e.status===401?"Sua chave expirou. Entre de novo.":e.message));else loginView();
+}
+</script>
+</body>
+</html>

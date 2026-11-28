@@ -1,0 +1,35 @@
+name: Vídeos da cidade
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths: ["content/site.js"]
+permissions:
+  contents: write
+concurrency:
+  group: cidade
+  cancel-in-progress: true
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar dados da cidade e vídeos
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: python scripts/update_city.py
+      - name: Salvar se mudou
+        run: |
+          if git diff --quiet content/city-data.js; then echo "Sem mudanças"; exit 0; fi
+          git config user.name "Painel Carol Gamer"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/city-data.js
+          git commit -m "Atualiza vídeos da cidade"
+          git pull --rebase -q origin main || true
+          git push

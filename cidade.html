@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cidade | Carol Gamer</title>
+<meta name="description" content="A cidade de RP onde a Carol Gamer está jogando agora: entre no Discord da cidade e veja os vídeos das lives por lá.">
+<meta name="theme-color" content="#7b3cff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Carol Gamer">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Cidade | Carol Gamer">
+<meta property="og:description" content="A cidade de RP onde a Carol Gamer está jogando agora.">
+<meta property="og:image" content="https://emersonaraujodefreitas.github.io/carolgamer/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Allura&family=Russo+One&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--cy:#25c7f4}
+.hero{position:relative;min-height:520px;display:flex;align-items:end;overflow:hidden;border:1px solid var(--line);clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1.14)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,4,14,.97) 8%,rgba(7,4,14,.55) 55%,rgba(7,4,14,.25)),linear-gradient(90deg,rgba(7,4,14,.85),transparent 70%)}
+.hin{position:relative;z-index:1;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:end;width:100%}
+.gi{width:clamp(84px,11vw,128px);aspect-ratio:1;border-radius:28px;overflow:hidden;border:4px solid var(--cy);box-shadow:0 0 40px rgba(37,199,244,.5);background:#120a22;display:grid;place-items:center;font:400 40px "Russo One",sans-serif;color:var(--cy)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.kick{display:inline-flex;align-items:center;gap:8px;font:700 14px "Chakra Petch",sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--cy)}
+.kick svg{width:20px;height:20px}
+.hin h1{font-size:clamp(36px,6vw,72px);margin:6px 0 8px;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+.hin p{margin:0 0 14px;color:#dcd4f5;font-size:17px;max-width:62ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;font:600 14px "Chakra Petch",sans-serif;background:rgba(11,6,20,.7);border:1px solid var(--line)}
+.chip i{width:9px;height:9px;border-radius:50%;background:#3ba55d;box-shadow:0 0 8px #3ba55d}
+.chip i.m{background:#8a7fb0;box-shadow:none}
+.btn.cy{background:#5865f2;border:0}
+/* vídeos */
+.vh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:56px 0 18px}
+.vh h2{margin:0}
+.flt{display:flex;gap:6px;flex-wrap:wrap}
+.flt button{all:unset;cursor:pointer;padding:9px 14px;min-height:26px;font:700 13px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);border:1px solid var(--line);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.flt button[aria-pressed=true]{color:#fff;background:linear-gradient(135deg,var(--blue),var(--vio));border-color:transparent}
+.flt button:focus-visible{outline:3px solid var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.vc{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:.25s;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.vc:hover{border-color:var(--c);transform:translateY(-4px)}
+.vc:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+.th{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,#120a22),#0b0614);display:grid;place-items:center;overflow:hidden}
+.th.v{aspect-ratio:9/12}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vc:hover .th img{transform:scale(1.06)}
+.th .pl{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(11,6,20,.65);border:2px solid #fff;color:#fff;transition:.25s}
+.vc:hover .pl{background:var(--c);transform:scale(1.1)}
+.th .pl svg{width:24px;height:24px;margin-left:3px}
+.th .pf{position:absolute;left:10px;top:10px;z-index:1;display:flex;align-items:center;gap:6px;padding:4px 9px;background:var(--c);color:#0b0614;font:700 11px "Chakra Petch",sans-serif;text-transform:uppercase}
+.th .pf svg{width:14px;height:14px}
+.vc .tx{padding:12px 14px 14px}
+.vc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 15px "Chakra Petch",sans-serif;line-height:1.3}
+.vc small{color:var(--mute);font-size:13px}
+.empty{padding:34px;text-align:center;border:1px dashed var(--line);color:var(--mute)}
+.empty svg{width:42px;height:42px;color:var(--cy);display:block;margin:0 auto 10px}
+.cta{margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 26px;border:1px solid var(--line);background:rgba(26,16,48,.7);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.cta h3{font:400 24px "Russo One",sans-serif;margin:0 0 4px}
+.cta p{margin:0;color:var(--mute)}
+/* player */
+.md{position:fixed;inset:0;z-index:60;background:rgba(5,3,10,.94);display:none;place-items:center;padding:20px}
+.md.open{display:grid}
+.md .box{width:min(1100px,100%);position:relative}
+.md .fr{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.md .fr.v{aspect-ratio:9/16;max-height:82vh;width:auto;margin:0 auto}
+.md iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.md .bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.md .bar2 b{font:600 16px "Chakra Petch",sans-serif}
+@media(max-width:600px){.hin{grid-template-columns:1fr}.hero{min-height:520px}}
+</style>
+</head>
+<body>
+<main>
+  <div id="app"></div>
+</main>
+<div class="md" id="md" role="dialog" aria-modal="true" aria-label="Vídeo"><div class="box"><div class="fr" id="fr"></div><div class="bar2"><b id="mdT"></b><div class="row"><a class="btn" id="mdO" target="_blank" rel="noopener">Abrir na plataforma</a><button class="btn" id="mdX">Fechar</button></div></div></div></div>
+<script src="content/site.js"></script>
+<script src="content/city-data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+const {S,ICON,UI,LINKS,esc}=window.CG,C=S.city||{},D=window.CITY_DATA||{};
+const app=document.getElementById("app");
+const PC={youtube:"#ff3b3b",twitch:"#9146ff",tiktok:"#25f4ee",kick:"#53fc18"};
+const PN={youtube:"YouTube",twitch:"Twitch",tiktok:"TikTok",kick:"Kick"};
+/* identifica plataforma e id a partir de um link */
+function parse(u){u=String(u||"").trim();let m;
+  if(m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/))return{platform:"youtube",id:m[1],vertical:/shorts\//.test(u)};
+  if(m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/))return{platform:"tiktok",id:m[1],vertical:true};
+  if(m=u.match(/twitch\.tv\/videos\/(\d+)/))return{platform:"twitch",id:m[1]};
+  if(m=u.match(/(?:clips\.twitch\.tv\/|twitch\.tv\/[^/]+\/clip\/)([\w-]+)/))return{platform:"twitch",clip:m[1],id:m[1]};
+  if(m=u.match(/kick\.com\/[^/]+\/(?:videos|clips)\/([\w-]+)/))return{platform:"kick",id:m[1]};
+  return null}
+const seen=new Set(),V=[];
+for(const m of (C.manual||[])){const p=parse(m.url);if(!p)continue;const k=p.platform+p.id;if(seen.has(k))continue;seen.add(k);
+  const auto=(D.videos||[]).find(v=>v.platform===p.platform&&v.id===p.id)||{};
+  V.push(Object.assign({url:m.url,title:m.title||auto.title||"Vídeo na cidade",thumb:auto.thumb||(p.platform==="youtube"?`https://i.ytimg.com/vi/${p.id}/hqdefault.jpg`:""),date:auto.date||""},p))}
+if(D.city&&C.name&&D.city===C.name)for(const v of (D.videos||[])){const k=v.platform+v.id;if(seen.has(k))continue;seen.add(k);V.push(v)}
+V.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+const G=(D.city===C.name&&D.guild)||null;
+if(!C.active||!C.name){
+  app.innerHTML=`<div class="empty" style="margin-top:20px">${UI.city}<h2 style="color:var(--ink)">A Carol não está em nenhuma cidade no momento</h2><p>Quando ela entrar numa cidade de RP, a apresentação e os vídeos aparecem aqui.</p><a class="btn main" href="parcerias.html">Quer a Carol na sua cidade?</a></div>`;
+}else{
+  const ban=(G&&(G.banner||G.splash))||C.cover||((S.photos||[])[0]||{}).src||"";
+  const desc=C.description||(G&&G.description)||"";
+  const ini=C.name.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+  app.innerHTML=`<section class="hero hud-f">${ban?`<img src="${esc(ban)}" alt="">`:""}
+  <div class="hin"><div class="gi">${G&&G.icon?`<img src="${esc(G.icon)}" alt="Ícone da cidade">`:esc(ini)}</div>
+  <div><span class="kick">${UI.pin} Jogando agora em</span><h1>${esc(C.name)}</h1>${desc?`<p>${esc(desc)}</p>`:""}
+  <div class="chips" id="chips">${G&&G.online!=null?`<span class="chip"><i></i>${G.online.toLocaleString("pt-BR")} online</span>`:""}${G&&G.members!=null?`<span class="chip"><i class="m"></i>${G.members.toLocaleString("pt-BR")} membros</span>`:""}</div>
+  <div class="row">${C.discord?`<a class="btn cy" href="${esc(C.discord)}" target="_blank" rel="noopener">${ICON.discord}Entrar no Discord da cidade</a>`:""}<a class="btn main" href="${esc(LINKS[(S.texts||{}).heroMain||"tiktok"]||LINKS.tiktok||"#")}" target="_blank" rel="noopener">${ICON[(S.texts||{}).heroMain||"tiktok"]||""}Assistir a Carol</a></div></div></div></section>
+  <div class="vh"><div><h2>Vídeos na cidade</h2><p class="mute" style="margin:4px 0 0">Lives e cortes da ${esc(S.brand.name)} em ${esc(C.name)}.</p></div><div class="flt" id="flt"></div></div>
+  <div id="vids"></div>`;
+  const plats=[...new Set(V.map(v=>v.platform))];
+  const flt=document.getElementById("flt");let cur="all";
+  flt.innerHTML=plats.length>1?[["all","Todos"],...plats.map(p=>[p,PN[p]])].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==="all"}">${n}</button>`).join(""):"";
+  function draw(){const L=V.filter(v=>cur==="all"||v.platform===cur);
+    document.getElementById("vids").innerHTML=L.length?`<div class="grid">${L.map((v,i)=>`<button class="vc" data-i="${V.indexOf(v)}" style="--c:${PC[v.platform]}"><div class="th">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy">`:""}<span class="pf">${ICON[v.platform]||""}${PN[v.platform]}</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span></div><div class="tx"><b>${esc(v.title)}</b>${v.date?`<small>${esc(new Date(v.date).toLocaleDateString("pt-BR"))}</small>`:""}</div></button>`).join("")}</div>`
+    :`<div class="empty">${UI.play}<b style="color:var(--ink)">Os vídeos aparecem aqui automaticamente</b><br>Lives e vídeos com o nome da cidade no título entram nesta lista sozinhos.</div>`}
+  flt.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;flt.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+  draw();
+  /* player */
+  const md=document.getElementById("md"),fr=document.getElementById("fr"),host=location.hostname||"localhost";
+  function open(v){let src="";
+    if(v.platform==="youtube")src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;
+    else if(v.platform==="tiktok")src=`https://www.tiktok.com/embed/v2/${v.id}`;
+    else if(v.platform==="twitch")src=v.clip?`https://clips.twitch.tv/embed?clip=${encodeURIComponent(v.clip)}&parent=${host}&autoplay=true`:`https://player.twitch.tv/?video=${encodeURIComponent(v.id)}&parent=${host}&autoplay=true`;
+    if(!src){window.open(v.url,"_blank","noopener");return}
+    fr.className="fr"+(v.vertical?" v":"");fr.innerHTML="";const f=document.createElement("iframe");f.src=src;f.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.title=v.title;fr.append(f);
+    document.getElementById("mdT").textContent=v.title;const o=document.getElementById("mdO");o.href=v.url;o.textContent="Abrir no "+PN[v.platform];
+    md.classList.add("open");document.getElementById("mdX").focus()}
+  const close=()=>{md.classList.remove("open");fr.innerHTML=""};
+  document.getElementById("vids").addEventListener("click",e=>{const b=e.target.closest(".vc");if(b)open(V[+b.dataset.i])});
+  document.getElementById("mdX").addEventListener("click",close);
+  md.addEventListener("click",e=>{if(e.target===md)close()});
+  addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  /* contagem ao vivo do Discord, se o navegador permitir */
+  const code=(C.discord||"").match(/(?:discord\.gg|discord\.com\/invite)\/([\w-]+)/);
+  if(code)fetch(`https://discord.com/api/v10/invites/${code[1]}?with_counts=true`).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.approximate_member_count)return;
+    document.getElementById("chips").innerHTML=`<span class="chip"><i></i>${j.approximate_presence_count.toLocaleString("pt-BR")} online</span><span class="chip"><i class="m"></i>${j.approximate_member_count.toLocaleString("pt-BR")} membros</span>`}).catch(()=>{});
+}
+app.insertAdjacentHTML("beforeend",`<div class="cta"><div><h3>Quer a Carol na sua cidade?</h3><p>Convide a Carol pra jogar ao vivo no seu servidor de RP.</p></div><a class="btn main" href="parcerias.html">${UI.send}Enviar proposta</a></div>`);
+}
+</script>
+</body>
+</html>

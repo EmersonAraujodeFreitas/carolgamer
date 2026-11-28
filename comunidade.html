@@ -63,20 +63,20 @@
 <main>
   <div class="wrap">
     <section>
-      <span class="kick">Comunidade · Discord</span>
-      <h1>Bora jogar junto?</h1>
-      <p class="lead">O Discord é o ponto de encontro da comunidade da Carol: é lá que a galera se junta pra marcar partidas, conversar e ficar por dentro das lives.</p>
+      <span class="kick" data-t="texts.communityKicker">Comunidade · Discord</span>
+      <h1 data-t="texts.communityTitle">Bora jogar junto?</h1>
+      <p class="lead" data-t="texts.communityText">O Discord é o ponto de encontro da comunidade da Carol: é lá que a galera se junta pra marcar partidas, conversar e ficar por dentro das lives.</p>
       <div class="row"><a class="btn main" data-link="discord" data-icon="discord">Entrar no Discord</a><a class="btn" href="canais.html">Ver plataformas de live</a></div>
     </section>
     <div class="invite hud-f">
-      <div class="ban"><img src="assets/img/mar.webp" alt=""></div>
+      <div class="ban"><img src="assets/img/mar.webp" data-src="photos.2.src" alt=""></div>
       <div class="ib">
-        <div class="av"><img src="assets/carol.webp" alt="Avatar da Carol Gamer"></div>
+        <div class="av"><img src="assets/carol.webp" data-avatar alt="Avatar"></div>
         <small>Você foi convidado para entrar</small>
-        <h3>Comunidade <span class="sig" style="font-size:40px">Carol Gamer</span></h3>
-        <p>Partidas, resenha e aviso das lives num lugar só.</p>
+        <h3>Comunidade <span class="sig" style="font-size:40px" data-name>Carol Gamer</span></h3>
+        <p data-t="texts.communityInvite">Partidas, resenha e aviso das lives num lugar só.</p>
         <a class="btn join" data-link="discord" data-icon="discord">Aceitar convite</a>
-        <div class="code"><span>discord.gg/5VgxCuqSqU</span><button id="copy">Copiar</button></div>
+        <div class="code"><span id="dcode">discord.gg/5VgxCuqSqU</span><button id="copy">Copiar</button></div>
       </div>
     </div>
   </div>
@@ -90,11 +90,14 @@
     <b>2</b><span>Aceite o convite (crie uma conta grátis se ainda não tiver).</span>
     <b>3</b><span>Leia as regras do servidor e chega mais!</span>
   </div>
-<div class="pix-card reveal"><span class="pi" data-icon="livepix"></span><div><h3>Mande sua mensagem na live</h3><p>Pelo LivePix você envia uma mensagem com um PIX e ela aparece pra Carol durante a transmissão.</p></div><a class="btn pix" data-link="livepix" data-icon="livepix">Enviar pelo LivePix</a></div>
+<div class="pix-card reveal"><span class="pi" data-icon="livepix"></span><div><h3 data-t="texts.pixTitle">Mande sua mensagem na live</h3><p data-t="texts.pixText">Pelo LivePix você envia uma mensagem com um PIX e ela aparece pra Carol durante a transmissão.</p></div><a class="btn pix" data-link="livepix" data-icon="livepix">Enviar pelo LivePix</a></div>
 </main>
+<script src="content/site.js"></script>
+<script src="content/city-data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 {
+document.getElementById("dcode").textContent=(window.CG.LINKS.discord||"").replace(/^https?:\/\//,"");
 const b=document.getElementById("copy");
 b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window.CG.LINKS.discord);b.textContent="Copiado!"}catch(_){b.textContent="Selecione o link"}setTimeout(()=>b.textContent="Copiar",2000)});
 }

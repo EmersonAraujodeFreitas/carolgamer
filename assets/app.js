@@ -1,12 +1,17 @@
 {
-const LINKS={
-  twitch:"https://www.twitch.tv/carolgamerof",
-  youtube:"https://www.youtube.com/@CarolGamerof",
-  tiktok:"https://www.tiktok.com/@carolgamerof",
-  kick:"https://kick.com/carolgamerzk",
-  discord:"https://discord.gg/5VgxCuqSqU",
-  livepix:"https://livepix.gg/carolgamerof"
-};
+/* ===== conteúdo editável (content/site.js) + pré-visualização do painel ===== */
+let S=window.SITE||{};
+try{if(/[?&]preview=1/.test(location.search)){const d=JSON.parse(localStorage.getItem("cg-draft")||"null");if(d)S=window.SITE=d;document.documentElement.setAttribute("data-preview","")}}catch(e){}
+const get=(p,o=S)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+const LINKS=Object.assign({},S.links||{});
+const LIVEU=S.live||{};
+const BR=S.brand||{name:"Carol Gamer"};
+/* tema */
+{const T=S.theme||{},r=document.documentElement.style;
+ for(const k of["bg","blue","blue2","vio","pink"])if(T[k])r.setProperty("--"+k,T[k]);
+ if(T.sigFont){r.setProperty("--sigf",`"${T.sigFont}"`);if(T.sigFont!=="Allura"){const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+encodeURIComponent(T.sigFont)+"&display=swap";document.head.append(l)}}
+ if(T.bgImage)document.body.style.backgroundImage=`radial-gradient(900px 600px at 85% -10%,rgba(47,123,255,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(123,60,255,.25),transparent 60%),url("${T.bgImage}")`;
+ if(T.grid===false)document.documentElement.classList.add("nogrid");}
 const ICON={
   twitch:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2 2.5 6v14h5v3h3l3-3h4l4.5-4.5V2H4Zm15 12.5L16.5 17H12l-3 3v-3H5V4h14v10.5ZM15 7h2v6h-2V7Zm-5 0h2v6h-2V7Z"/></svg>',
   youtube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7.2a3 3 0 0 0-2.1-2.1C18 4.6 12 4.6 12 4.6s-6 0-7.9.5A3 3 0 0 0 2 7.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 16.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.1V8.9l5.2 3.1L10 15.1Z"/></svg>',
@@ -15,13 +20,7 @@ const ICON={
   livepix:'<svg class="ani" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M12 14.2s-3.6-2.2-3.6-4.6a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.4-3.6 4.6-3.6 4.6z" fill="currentColor" stroke="none"><animateTransform attributeName="transform" type="scale" values="1;1.18;1;1.1;1" additive="sum" dur="1.3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;-2.2 -1.8;0 0;-1.2 -1;0 0" additive="sum" dur="1.3s" repeatCount="indefinite"/></path></svg>',
   kick:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v5h2V5h2V3h6v6h-2v2h-2v2h2v2h2v6h-6v-2h-2v-3H9v5H3V3Z"/></svg>'
 };
-const PHOTOS=[
-  {k:"civil",t:"Polícia Civil",d:"Plantão na delegacia, viatura pronta e cara de quem não perdoa infração."},
-  {k:"cientifica",t:"Polícia Científica",d:"Perícia em campo: olhar atento a cada detalhe da cena."},
-  {k:"mar",t:"Alto-mar",d:"Braços abertos, vento no rosto e o oceano inteiro pela frente."},
-  {k:"cidade",t:"Dia na cidade",d:"Óculos redondos, tatuagens e estilo próprio pelas ruas."},
-  {k:"praia",t:"Fim de tarde",d:"Uma pausa entre uma ocorrência e outra."}
-];
+const PHOTOS=(S.photos||[]);
 const UI={
   arrow:'<svg class="ui ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
   left:'<svg class="ui ui-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -29,7 +28,7 @@ const UI={
   gem:'<svg class="ui ui-gem" viewBox="0 0 24 24"><path d="M12 2l8 10-8 10-8-10z" fill="currentColor"/><path d="M12 2l3 10-3 10-3-10z" fill="#fff" opacity=".35"/></svg>',
   check:'<svg class="ui ui-check" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
-window.CG={LINKS,ICON,PHOTOS,UI};
+window.CG={LINKS,ICON,PHOTOS,UI,S,get};
 const A=(d,extra="")=>`<svg class="ui ani" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${extra}>${d}</svg>`;
 const OP=(v,dur,b="0s")=>`<animate attributeName="opacity" values="${v}" dur="${dur}" begin="${b}" repeatCount="indefinite"/>`;
 Object.assign(UI,{
@@ -55,21 +54,37 @@ Object.assign(UI,{
   head:A(`<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M10 16v2"><animate attributeName="d" values="M10 16v2;M10 14v6;M10 16v2" dur=".8s" repeatCount="indefinite"/></path><path d="M14 16v2"><animate attributeName="d" values="M14 15v4;M14 16.5v1;M14 15v4" dur=".8s" repeatCount="indefinite"/></path>`)
 });
 
-const pages=[["index.html","Início","home"],["canais.html","Canais","tv"],["setup.html","Setup","chip"],["comunidade.html","Comunidade","users"],["sobre.html","Sobre","user"],["parcerias.html","Parcerias","deal"]];
+const pages=[["index.html","Início","home"],["canais.html","Canais","tv"],["cidade.html","Cidade","city"],["setup.html","Setup","chip"],["comunidade.html","Comunidade","users"],["sobre.html","Sobre","user"],["parcerias.html","Parcerias","deal"]];
 const here=(location.pathname.split("/").pop()||"index.html");
+const esc=v=>String(v==null?"":v).replace(/[&<>"\x27]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\x27":"&#39;"})[c]);
+window.CG.esc=esc;
 const nav=document.createElement("header");
 nav.className="nav";
-nav.innerHTML=`<a class="brand" href="index.html"><img src="assets/carol-sm.webp" alt="" width="38" height="38"><span class="sig">Carol Gamer</span></a>
+nav.innerHTML=`<a class="brand" href="index.html"><img src="${esc(BR.avatarSm||BR.avatar)}" alt="" width="38" height="38"><span class="sig">${esc(BR.name)}</span></a>
 <nav class="tabs" aria-label="Páginas">${pages.map(([h,t,i])=>`<a href="${h}" aria-label="${t}" title="${t}"${h===here?' aria-current="page"':''}>${UI[i]}<span>${t}</span></a>`).join("")}</nav>`;
 document.body.prepend(nav);
 const ft=document.createElement("footer");
-ft.innerHTML=`<span>© ${new Date().getFullYear()} <span class="sig sm">Carol Gamer</span> — todos os direitos reservados.<br>Site produzido por <a class="dlm" href="https://delmondesstore.squareweb.app/" target="_blank" rel="noopener">Delmondes Store</a></span>
-<span class="row">${Object.keys(LINKS).map(k=>`<a href="${LINKS[k]}" target="_blank" rel="noopener">${({twitch:"Twitch",youtube:"YouTube",tiktok:"TikTok",kick:"Kick",discord:"Discord",livepix:"LivePix"})[k]}</a>`).join(" · ")}</span>`;
+const NM={twitch:"Twitch",youtube:"YouTube",tiktok:"TikTok",kick:"Kick",discord:"Discord",livepix:"LivePix"};
+const CR=S.credit||{};
+ft.innerHTML=`<span>© ${new Date().getFullYear()} <span class="sig sm">${esc(BR.name)}</span> — todos os direitos reservados.${CR.name?`<br>Site produzido por <a class="dlm" href="${esc(CR.url)}" target="_blank" rel="noopener">${esc(CR.name)}</a>`:""}</span>
+<span class="row">${Object.keys(LINKS).filter(k=>LINKS[k]).map(k=>`<a href="${esc(LINKS[k])}" target="_blank" rel="noopener">${NM[k]||k}</a>`).join(" · ")}</span>`;
 document.body.append(ft);
-const dc=document.createElement("a");dc.className="dc-fab";dc.href=LINKS.discord;dc.target="_blank";dc.rel="noopener";dc.innerHTML=ICON.discord+"<span>Jogar junto no Discord</span>";dc.setAttribute("aria-label","Entrar no Discord da comunidade");document.body.append(dc);
+const dc=document.createElement("a");dc.className="dc-fab";dc.href=LINKS.discord||"comunidade.html";dc.target="_blank";dc.rel="noopener";dc.innerHTML=ICON.discord+"<span>Jogar junto no Discord</span>";dc.setAttribute("aria-label","Entrar no Discord da comunidade");document.body.append(dc);
+/* esconde o botão do Discord quando o rodapé aparece, pra não cobrir os links */
+new IntersectionObserver(es=>es.forEach(x=>dc.classList.toggle("away",x.isIntersecting))).observe(ft);
+const lk=document.createElement("a");lk.className="lock";lk.href="admin.html";lk.setAttribute("aria-label","Área administrativa");lk.title="Área administrativa";
+lk.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg>';document.body.append(lk);
+if(document.documentElement.hasAttribute("data-preview")){const pv=document.createElement("div");pv.className="pvbar";pv.textContent="Pré-visualização do painel — ainda não publicado";document.body.append(pv)}
+/* textos, imagens e links vindos do painel */
+document.querySelectorAll("[data-t]").forEach(el=>{const v=get(el.dataset.t);if(v!=null&&v!=="")el.textContent=v});
+document.querySelectorAll("[data-src]").forEach(el=>{const v=get(el.dataset.src);if(v)el.src=v});
+document.querySelectorAll("[data-name]").forEach(el=>{el.textContent=BR.name});
+document.querySelectorAll("[data-handle]").forEach(el=>{el.textContent=BR.handle||""});
+document.querySelectorAll("[data-avatar]").forEach(el=>{el.src=BR.avatar});
+document.querySelectorAll("[data-email]").forEach(el=>{el.textContent=(S.contact||{}).email||""});
 document.querySelectorAll("[data-icon]").forEach(el=>{el.insertAdjacentHTML("afterbegin",ICON[el.dataset.icon]||"")});
 document.querySelectorAll("[data-ui]").forEach(el=>{el.innerHTML=UI[el.dataset.ui]||""});
-document.querySelectorAll("[data-link]").forEach(el=>{el.href=LINKS[el.dataset.link];el.target="_blank";el.rel="noopener"});
+document.querySelectorAll("[data-link]").forEach(el=>{const u=LINKS[el.dataset.link];if(!u){el.hidden=true;return}el.href=u;el.target="_blank";el.rel="noopener"});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
@@ -80,9 +95,9 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(RM)setTimeout(()=>document.querySelectorAll("svg").forEach(v=>v.pauseAnimations&&v.pauseAnimations()),50);
 document.querySelectorAll("h1,h2").forEach(h=>{if(h.querySelector(".sig"))return;h.classList.add("gl");h.dataset.text=h.textContent});
 /* tela de boot na primeira visita da sessão */
-try{if(!sessionStorage.getItem("cg-boot")&&!RM){sessionStorage.setItem("cg-boot","1");
+try{if((S.theme||{}).boot!==false&&!sessionStorage.getItem("cg-boot")&&!RM){sessionStorage.setItem("cg-boot","1");
   const b=document.createElement("div");b.className="boot";
-  b.innerHTML=`<div class="boot-in"><img src="assets/carol.webp" alt=""><b class="sig">Carol Gamer</b><div class="boot-bar"><i></i></div><small>Carregando a resenha...</small></div>`;
+  b.innerHTML=`<div class="boot-in"><img src="${esc(BR.avatar)}" alt=""><b class="sig">${esc(BR.name)}</b><div class="boot-bar"><i></i></div><small>Carregando a resenha...</small></div>`;
   document.body.append(b);b.addEventListener("click",()=>b.remove());setTimeout(()=>b.classList.add("out"),650);setTimeout(()=>b.remove(),1000)}}catch(e){}
 /* transição entre páginas */
 const wipe=document.createElement("div");wipe.className="wipe";document.body.append(wipe);
@@ -99,7 +114,7 @@ setTimeout(()=>{
     a.addEventListener("mouseenter",()=>v.unpauseAnimations());a.addEventListener("mouseleave",()=>v.pauseAnimations())});
 },60);
 /* partículas leves */
-if(!RM&&innerWidth>700){const cv=document.createElement("canvas");cv.className="fx";document.body.prepend(cv);const x=cv.getContext("2d");let W,H,P=[],last=0;
+if(!RM&&innerWidth>700&&(S.theme||{}).particles!==false){const cv=document.createElement("canvas");cv.className="fx";document.body.prepend(cv);const x=cv.getContext("2d");let W,H,P=[],last=0;
   const C=["rgba(47,123,255,.7)","rgba(123,60,255,.7)","rgba(255,79,163,.7)"];
   const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:28},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.6,v:Math.random()*.5+.2,c:C[Math.random()*3|0]}))};
   rs();addEventListener("resize",rs);
@@ -116,12 +131,12 @@ async function check(){
   try{const c=JSON.parse(sessionStorage.getItem("cg-live")||"null");if(c&&Date.now()-c.t<55000)st=c}catch(e){}
   if(!st){
     st={t:Date.now(),twitch:false,kick:false,title:"",game:""};
-    const tw=txt("https://decapi.me/twitch/uptime/carolgamerof").then(async t=>{
+    const tw=!LIVEU.twitch?Promise.resolve():txt("https://decapi.me/twitch/uptime/"+encodeURIComponent(LIVEU.twitch||"")).then(async t=>{
       if(t&&!/offline|error|not found|could not/i.test(t)){st.twitch=true;st.up=t;
-        const [ti,ga]=await Promise.allSettled([txt("https://decapi.me/twitch/title/carolgamerof"),txt("https://decapi.me/twitch/game/carolgamerof")]);
+        const [ti,ga]=await Promise.allSettled([txt("https://decapi.me/twitch/title/"+encodeURIComponent(LIVEU.twitch)),txt("https://decapi.me/twitch/game/"+encodeURIComponent(LIVEU.twitch))]);
         if(ti.status==="fulfilled")st.title=ti.value;if(ga.status==="fulfilled")st.game=ga.value}
     }).catch(()=>{});
-    const kk=fetch("https://kick.com/api/v2/channels/carolgamerzk",{headers:{Accept:"application/json"}}).then(r=>r.ok?r.json():null).then(j=>{
+    const kk=!LIVEU.kick?Promise.resolve():fetch("https://kick.com/api/v2/channels/"+encodeURIComponent(LIVEU.kick),{headers:{Accept:"application/json"}}).then(r=>r.ok?r.json():null).then(j=>{
       const l=j&&j.livestream;if(l&&l.is_live!==false){st.kick=true;if(!st.title)st.title=l.session_title||"";if(!st.game&&l.categories&&l.categories[0])st.game=l.categories[0].name||""}
     }).catch(()=>{});
     await Promise.all([tw,kk]);
@@ -139,9 +154,9 @@ function render(){
   bar.hidden=!on;bar.style.top=(innerWidth>700?nav.offsetHeight:0)+"px";
   if(!on){bar.innerHTML="";return}
   const where=[LIVE.twitch&&"Twitch",LIVE.kick&&"Kick"].filter(Boolean).join(" e ");
-  bar.innerHTML=`<div class="lb-in"><span class="lb-av"><img src="assets/carol.webp" alt=""></span>
-  <div class="lb-tx"><b><span class="lb-dot"></span>Carol Gamer está ao vivo agora na ${where}</b><small></small></div>
-  <div class="row">${LIVE.twitch?`<a class="btn lb-go" href="${LINKS.twitch}" target="_blank" rel="noopener">${ICON.twitch}Assistir na Twitch</a>`:""}${LIVE.kick?`<a class="btn lb-go k" href="${LINKS.kick}" target="_blank" rel="noopener">${ICON.kick}Assistir na Kick</a>`:""}<a class="btn lb-go px" href="${LINKS.livepix}" target="_blank" rel="noopener">${ICON.livepix}Mandar mensagem</a></div></div>`;
+  bar.innerHTML=`<div class="lb-in"><span class="lb-av"><img src="${esc(BR.avatar)}" alt=""></span>
+  <div class="lb-tx"><b><span class="lb-dot"></span>${esc(BR.name)} está ao vivo agora na ${where}</b><small></small></div>
+  <div class="row">${LIVE.twitch?`<a class="btn lb-go" href="${esc(LINKS.twitch)}" target="_blank" rel="noopener">${ICON.twitch}Assistir na Twitch</a>`:""}${LIVE.kick?`<a class="btn lb-go k" href="${esc(LINKS.kick)}" target="_blank" rel="noopener">${ICON.kick}Assistir na Kick</a>`:""}${LINKS.livepix?`<a class="btn lb-go px" href="${esc(LINKS.livepix)}" target="_blank" rel="noopener">${ICON.livepix}Mandar mensagem</a>`:""}</div></div>`;
   bar.querySelector("small").textContent=[LIVE.game,LIVE.title].filter(Boolean).join(" · ");
 }
 function favLive(on){const l=document.querySelector("link[rel=icon][sizes='32x32']")||document.querySelector("link[rel=icon]");if(!l)return;
@@ -149,9 +164,9 @@ function favLive(on){const l=document.querySelector("link[rel=icon][sizes='32x32
   const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");
     x.save();x.beginPath();x.arc(32,32,30,0,7);x.clip();x.drawImage(im,0,0,64,64);x.restore();
     x.beginPath();x.arc(50,14,12,0,7);x.fillStyle="#ff2d55";x.fill();x.lineWidth=4;x.strokeStyle="#0b0614";x.stroke();
-    try{l.href=c.toDataURL()}catch(e){}};im.src="assets/carol.webp"}
+    try{l.href=c.toDataURL()}catch(e){}};im.src=BR.avatar}
 const start=()=>{check();setInterval(check,60000)};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else setTimeout(start,0);
-/* teclas 1-6 trocam de página, como atalhos de jogo */
+/* teclas 1-7 trocam de página, como atalhos de jogo */
 addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;const n=+e.key;if(n>=1&&n<=pages.length)location.href=pages[n-1][0]});
 }

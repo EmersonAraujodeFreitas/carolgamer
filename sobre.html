@@ -74,40 +74,32 @@
 <main>
   <div class="sheet">
     <aside class="id hud-f">
-      <div class="ring"><img src="assets/carol.webp" alt="Avatar da Carol Gamer"></div>
-      <h3 class="sig" style="font-size:46px">Carol Gamer</h3>
-      <p class="at">@carolgamerof</p>
-      <div class="attr">
-        <div><span><i data-ui="head"></i>Classe</span><b>Streamer</b></div>
-        <div><span><i data-ui="wave"></i>Base ao vivo</span><b>Twitch · Kick · TikTok</b></div>
-        <div><span><i data-ui="play"></i>Clipes</span><b>YouTube · TikTok</b></div>
-        <div><span><i data-ui="chip"></i>Arma principal</span><b>Ryzen 9 + RTX 4060 Ti</b></div>
-        <div><span><i data-ui="shield"></i>Guilda</span><b>Discord da comunidade</b></div>
-      </div>
+      <div class="ring"><img src="assets/carol.webp" data-avatar alt="Avatar"></div>
+      <h3 class="sig" style="font-size:46px" data-name>Carol Gamer</h3>
+      <p class="at" data-handle>@carolgamerof</p>
+      <div class="attr" id="attr"></div>
     </aside>
     <section class="bio">
-      <h2>Ficha da jogadora</h2>
-      <p>A Carol Gamer faz lives com gameplay, conversa e muita interação com quem está no chat. A ideia é simples: um lugar leve pra jogar junto, dar risada e fazer parte de uma comunidade que se diverte.</p>
-      <p class="mute">Nas lives, o chat manda junto. Fora delas, os melhores momentos viram vídeos no YouTube e cortes no TikTok.</p>
-      <div class="pol reveal" aria-label="Fotos dos personagens">
-        <figure><img src="assets/img/civil-t.webp" alt="Policial civil" loading="lazy"><figcaption>Polícia Civil</figcaption></figure>
-        <figure><img src="assets/img/mar-t.webp" alt="Personagem no barco" loading="lazy" style="object-position:40% 50%"><figcaption>Alto-mar</figcaption></figure>
-        <figure><img src="assets/img/praia-t.webp" alt="Personagem na praia" loading="lazy"><figcaption>Fim de tarde</figcaption></figure>
-      </div>
+      <h2 data-t="texts.aboutTitle">Ficha da jogadora</h2>
+      <p data-t="texts.aboutText">A Carol Gamer faz lives com gameplay, conversa e muita interação com quem está no chat. A ideia é simples: um lugar leve pra jogar junto, dar risada e fazer parte de uma comunidade que se diverte.</p>
+      <p class="mute" data-t="texts.aboutText2">Nas lives, o chat manda junto. Fora delas, os melhores momentos viram vídeos no YouTube e cortes no TikTok.</p>
+      <div class="pol reveal" id="pol" aria-label="Fotos dos personagens"></div>
       <div class="quests">
         <h3>Missões para entrar na guilda</h3>
-        <div class="prog"><span>Progresso</span><span id="pct">0 / 6</span></div>
+        <div class="prog"><span>Progresso</span><span id="pct"></span></div>
         <div class="bar"><i id="bar"></i></div>
         <div id="qs" style="margin-top:14px"></div>
       </div>
     </section>
   </div>
 </main>
+<script src="content/site.js"></script>
+<script src="content/city-data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 {
 const {LINKS}=window.CG;
-const Q=[
+const Q0=[
   ["q1","Seguir na Twitch","Ative as notificações pra saber quando a live começar.","twitch","+50 XP"],
   ["q2","Seguir na Kick","Mais um lugar pra acompanhar ao vivo.","kick","+50 XP"],
   ["q3","Inscrever-se no YouTube","Os melhores momentos ficam salvos lá.","youtube","+30 XP"],
@@ -115,6 +107,12 @@ const Q=[
   ["q5","Entrar no Discord","O lugar pra marcar partida e jogar junto.","discord","+100 XP"],
   ["q6","Mandar um LivePix","Sua mensagem aparece pra Carol durante a live.","livepix","+150 XP"]
 ];
+{const {S,UI,esc}=window.CG;
+document.getElementById("attr").innerHTML=(S.about||[]).map(a=>`<div><span><i>${UI[a[0]]||UI.star}</i>${esc(a[1])}</span><b>${esc(a[2])}</b></div>`).join("");
+const pos=["40% 50%","50% 50%","50% 30%"];
+document.getElementById("pol").innerHTML=(S.photos||[]).slice(0,3).map((p,i)=>`<figure><img src="${esc(p.thumb||p.src)}" alt="${esc(p.t)}" loading="lazy"><figcaption>${esc(p.t)}</figcaption></figure>`).join("");}
+const LK=window.CG.LINKS;
+const Q=Q0.filter(q=>LK[q[3]]);
 let done={};try{done=JSON.parse(localStorage.getItem("cg-quests")||"{}")}catch(e){}
 const box=document.getElementById("qs");
 box.innerHTML=Q.map(([id,t,d,k,xp])=>`<div class="q"><input type="checkbox" id="${id}"${done[id]?" checked":""}><span class="ck">${window.CG.UI.check}</span><label for="${id}"><b>${t}</b><small>${d} <a href="${LINKS[k]}" target="_blank" rel="noopener">Abrir</a></small></label><span class="xp">${window.CG.UI.star}${xp}</span></div>`).join("");

@@ -59,11 +59,11 @@ textarea{min-height:110px;resize:vertical}
 </head>
 <body>
 <main>
-  <div class="hero-p"><img src="assets/img/cientifica.webp" alt=""><div><h1>Sua marca na live</h1><p>Uma comunidade engajada que acompanha a Carol na Twitch, Kick, YouTube e TikTok.</p></div></div>
+  <div class="hero-p"><img src="assets/img/cientifica.webp" data-src="texts.partnersImage" alt=""><div><h1 data-t="texts.partnersTitle">Sua marca na live</h1><p data-t="texts.partnersText">Uma comunidade engajada que acompanha a Carol na Twitch, Kick, YouTube e TikTok.</p></div></div>
   <div class="brief">
     <section>
       <h2>Escolha a missão</h2>
-      <p class="mute">Marcas, lojas, servidores e eventos que querem aparecer pra comunidade da Carol. Escolha o tipo de missão e monte sua proposta ao lado.</p>
+      <p class="mute" data-t="texts.partnersIntro">Marcas, lojas, servidores e eventos que querem aparecer pra comunidade da Carol. Escolha o tipo de missão e monte sua proposta ao lado.</p>
       <div class="modes" id="modes">
         <label class="mode" style="--c:#2f7bff"><input type="radio" name="tipo" value="Visita na cidade de RP" checked><span class="d" data-ui="pin"></span><b>Visita na cidade</b><span>Convide a Carol pra jogar ao vivo no seu servidor de RP.</span></label>
         <label class="mode" style="--c:#25c7f4"><input type="radio" name="tipo" value="Divulgação de cidade de RP"><span class="d" data-ui="city"></span><b>Divulgação de cidade</b><span>Seu servidor apresentado pra comunidade nas lives e vídeos.</span></label>
@@ -82,14 +82,16 @@ textarea{min-height:110px;resize:vertical}
       <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <button class="btn main" type="submit" id="send"><span data-ui="send"></span><span id="sendT">Enviar proposta</span></button>
       <div class="out" id="out" role="status"><span data-ui="shield" style="color:#53fc18;font-size:28px;float:left;margin-right:12px"></span><b id="okT" style="font:700 20px 'Chakra Petch',sans-serif"></b><p id="okD" class="mute" style="margin:6px 0 0"></p></div>
-      <p class="mute" style="font-size:14px;margin:14px 0 0">Sua proposta chega direto no e-mail da Carol: <span style="color:var(--ink)">caro.lgamer23@gmail.com</span></p>
+      <p class="mute" style="font-size:14px;margin:14px 0 0">Sua proposta chega direto no e-mail da Carol: <span style="color:var(--ink)" data-email>caro.lgamer23@gmail.com</span></p>
     </form>
   </div>
 </main>
+<script src="content/site.js"></script>
+<script src="content/city-data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 {
-const MAIL="caro.lgamer23@gmail.com";
+const MAIL=(window.CG.S.contact||{}).email||"caro.lgamer23@gmail.com";
 const $=id=>document.getElementById(id);
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();

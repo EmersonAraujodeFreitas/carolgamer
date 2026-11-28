@@ -112,7 +112,7 @@
 <body>
 <main>
   <div class="top">
-    <div><span class="sub">Loadout</span><h2>Equipamento da jogadora</h2></div>
+    <div><span class="sub" data-t="texts.setupKicker">Loadout</span><h2 data-t="texts.setupTitle">Equipamento da jogadora</h2></div>
     <div class="count" id="count"></div>
   </div>
   <div class="arena" id="arena">
@@ -120,8 +120,8 @@
     <div class="col l" id="colL"></div>
     <div class="core" id="core">
       <span class="ring a"></span><span class="ring b"></span><span class="ring c"></span>
-      <div class="hex"><img src="assets/carol.webp" alt="Avatar da Carol Gamer"></div>
-      <span class="tag"><span class="sig">Carol Gamer</span></span>
+      <div class="hex"><img src="assets/carol.webp" data-avatar alt="Avatar"></div>
+      <span class="tag"><span class="sig" data-name>Carol Gamer</span></span>
     </div>
     <div class="col r" id="colR"></div>
   </div>
@@ -131,12 +131,10 @@
     <div class="nav2"><button id="pv" aria-label="Item anterior" data-ui="left"></button><button id="nx" aria-label="Próximo item" data-ui="right"></button></div>
   </div>
   <div class="stats" id="stats">
-    <div class="st"><b>16 núcleos</b><span>32 threads · até 4.8 GHz</span><div class="meter"><i style="--w:100%"></i></div></div>
-    <div class="st"><b>64GB</b><span>de memória RAM</span><div class="meter"><i style="--w:100%"></i></div></div>
-    <div class="st"><b>144Hz</b><span>no monitor</span><div class="meter"><i style="--w:100%"></i></div></div>
-    <div class="st"><b>850W</b><span>fonte 80 Plus Gold</span><div class="meter"><i style="--w:100%"></i></div></div>
-  </div>
+</div>
 </main>
+<script src="content/site.js"></script>
+<script src="content/city-data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 {
@@ -154,22 +152,12 @@ const IC={
  cam:S+'<circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="3"/><path d="M8 21h8M12 17v4"/></svg>'
 };
 const RAR={L:["Lendário","var(--L)"],E:["Épico","var(--E)"],R:["Raro","var(--R)"]};
-const ITEMS=[
- {i:"cpu",t:"Processador",n:"AMD Ryzen 9 5900XT",r:"L",d:"O cérebro do setup: segura jogo, OBS e chat abertos ao mesmo tempo.",s:["16 núcleos","32 threads","Até 4.8 GHz","64MB de cache L3"],side:"l"},
- {i:"gpu",t:"Placa de vídeo",n:"RTX 4060 Ti Eagle 8GB",r:"L",d:"Gráficos do jogo e codificação de vídeo das lives.",s:["8GB de memória","DLSS 3","Encoder NVENC"],side:"l"},
- {i:"ram",t:"Memória RAM",n:"Corsair Vengeance LPX 64GB",r:"L",d:"Memória de sobra pra tudo aberto sem engasgar.",s:["64GB","4 x 16GB","DDR4"],side:"l"},
- {i:"mb",t:"Placa-mãe",n:"MSI MPG B550 Gaming Plus",r:"E",d:"A base que conecta todas as peças do PC.",s:["Chipset B550","Soquete AM4","PCIe 4.0"],side:"l"},
- {i:"cool",t:"Water cooler",n:"Segotep Beiced",r:"R",d:"Mantém o processador frio nas lives mais longas.",s:["Refrigeração líquida"],side:"l"},
- {i:"psu",t:"Fonte",n:"XPG Kyber 850W",r:"E",d:"Energia estável pro setup inteiro.",s:["850W","80 Plus Gold"],side:"r"},
- {i:"case",t:"Gabinete",n:"Rise Mode Galaxy Glass",r:"R",d:"Vidro lateral pra deixar o setup à mostra.",s:["Lateral de vidro"],side:"r"},
- {i:"mon",t:"Monitor",n:"Samsung Odyssey G30",r:"E",d:"Imagem fluida pra reagir rápido no jogo.",s:["144Hz","Full HD"],side:"r"},
- {i:"mic",t:"Microfone",n:"Fifine AM8",r:"E",d:"A voz que chega limpa no chat.",s:["XLR e USB","Dinâmico"],side:"r"},
- {i:"cam",t:"Webcam",n:"Logitech C920e",r:"R",d:"A câmera da live, em Full HD.",s:["1080p"],side:"r"}
-];
+const ITEMS=((window.CG.S.setup||{}).items||[]).map((x,j,all)=>Object.assign({s:[]},x,{r:["L","E","R"].includes(x.r)?x.r:"R",side:j<Math.ceil(all.length/2)?"l":"r"}));
 const $=id=>document.getElementById(id);
+$("stats").innerHTML=((window.CG.S.setup||{}).stats||[]).map(x=>`<div class="st"><b>${window.CG.esc(x[0])}</b><span>${window.CG.esc(x[1])}</span><div class="meter"><i style="--w:100%"></i></div></div>`).join("");
 const cnt={L:0,E:0,R:0};ITEMS.forEach(x=>cnt[x.r]++);
 $("count").innerHTML=Object.keys(RAR).map(k=>`<span style="--c:${RAR[k][1]}"><b>${cnt[k]}</b>${RAR[k][0]}${cnt[k]>1?"s":""}</span>`).join("");
-const slot=(x,j)=>`<button class="slot" data-j="${j}" aria-pressed="false" style="--c:${RAR[x.r][1]}"><span class="ic" data-a="${x.i}">${IC[x.i]}</span><span><small>${x.t}</small><b>${x.n}</b></span></button>`;
+const slot=(x,j)=>`<button class="slot" data-j="${j}" aria-pressed="false" style="--c:${(RAR[x.r]||RAR.R)[1]}"><span class="ic" data-a="${x.i}">${IC[x.i]||IC.cpu}</span><span><small>${window.CG.esc(x.t)}</small><b>${window.CG.esc(x.n)}</b></span></button>`;
 $("colL").innerHTML=ITEMS.map((x,j)=>x.side==="l"?slot(x,j):"").join("");
 $("colR").innerHTML=ITEMS.map((x,j)=>x.side==="r"?slot(x,j):"").join("");
 const slots=[...document.querySelectorAll(".slot")].sort((a,b)=>a.dataset.j-b.dataset.j);
@@ -190,7 +178,7 @@ function pick(j,user){
   document.querySelectorAll("#links path").forEach(p=>p.classList.toggle("on",+p.dataset.j===cur));
   $("core").style.setProperty("--sel",c);
   const tip=$("tip");tip.style.setProperty("--c",c);
-  $("tBig").innerHTML=IC[x.i];$("tBig").dataset.a=x.i;$("tR").textContent=x.t+" · "+RAR[x.r][0];$("tN").textContent=x.n;$("tD").textContent=x.d;
+  $("tBig").innerHTML=IC[x.i]||IC.cpu;$("tBig").dataset.a=x.i;$("tR").textContent=x.t+" · "+RAR[x.r][0];$("tN").textContent=x.n;$("tD").textContent=x.d;
   $("tS").innerHTML="";x.s.forEach(t=>{const e=document.createElement("span");e.textContent=t;$("tS").append(e)});
   tip.classList.remove("swap");void tip.offsetWidth;tip.classList.add("swap");
 }

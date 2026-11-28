@@ -79,7 +79,7 @@
 <body>
 <main>
   <div class="head">
-    <div><h2>Plataformas de live</h2><p class="mute">Toque em uma plataforma para ver o que rola por lá.</p></div>
+    <div><h2 data-t="texts.channelsTitle">Plataformas de live</h2><p class="mute" data-t="texts.channelsText">Toque em uma plataforma para ver o que rola por lá.</p></div>
     <span class="status" id="status" role="status"><span data-ui="wave" class="sw"></span><span>Verificando se a Carol está ao vivo…</span></span>
   </div>
   <div class="zap">
@@ -98,16 +98,15 @@
     </div>
   </div>
 </main>
+<script src="content/site.js"></script>
+<script src="content/city-data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 {
 const {LINKS,ICON,LIVE}=window.CG;
-const CH=[
-  {k:"twitch",img:"civil",n:"Twitch",c:"#9146ff",h:"twitch.tv/carolgamerof",s:"Lives principais",d:"Onde a resenha acontece ao vivo: chat ativo, gameplay e a comunidade reunida.",tag:"Lives",go:"Seguir na Twitch",live:true},
-  {k:"kick",img:"cientifica",n:"Kick",c:"#53fc18",h:"kick.com/carolgamerzk",s:"Lives também na Kick",d:"Acompanhe as transmissões pela Kick e participe do chat por lá.",tag:"Lives",go:"Seguir na Kick",live:true},
-  {k:"tiktok",img:"cidade",n:"TikTok",c:"#25f4ee",h:"@carolgamerof",s:"Lives e cortes",d:"Lives e cortes curtos com os momentos mais engraçados das transmissões.",tag:"Lives e cortes",go:"Seguir no TikTok"},
-  {k:"youtube",img:"mar",n:"YouTube",c:"#ff3b3b",h:"@CarolGamerof",s:"Vídeos e melhores momentos",d:"Os melhores momentos das lives pra assistir quando quiser.",tag:"Vídeos",go:"Inscrever-se no YouTube"}
-];
+const META={twitch:{n:"Twitch",c:"#9146ff",live:true},kick:{n:"Kick",c:"#53fc18",live:true},tiktok:{n:"TikTok",c:"#25f4ee"},youtube:{n:"YouTube",c:"#ff3b3b"}};
+const PH=window.CG.S.photos||[];
+const CH=(window.CG.S.channels||[]).filter(c=>META[c.k]&&LINKS[c.k]).map(c=>Object.assign({},META[c.k],c,{img:(PH[c.img]||PH[0]||{}).src||"",h:LINKS[c.k].replace(/^https?:\/\/(www\.)?/,"")}));
 const $=id=>document.getElementById(id),scr=$("screen");
 const isLive=c=>!!(c.live&&LIVE[c.k]);
 let cur=0,first=true;
@@ -120,7 +119,7 @@ function tune(i){
   scr.style.setProperty("--c",c.c);
   const apply=()=>{
     scr.querySelector("iframe")?.remove();
-    $("bg").src="assets/img/"+c.img+".webp";
+    $("bg").src=c.img;
     $("big").innerHTML=ICON[c.k];$("t").textContent=c.n;$("h").textContent=c.h;
     const go=$("go");go.href=LINKS[c.k];go.innerHTML=ICON[c.k];
     if(isLive(c)){
@@ -128,7 +127,7 @@ function tune(i){
       $("d").textContent=info?"Ao vivo agora: "+info:"A Carol está ao vivo agora!";
       go.append("Assistir ao vivo");$("badge").innerHTML='<span class="livepill">Ao vivo agora</span>';
       const f=document.createElement("iframe");f.allowFullscreen=true;f.title="Live da Carol na "+c.n;f.allow="autoplay; fullscreen";
-      f.src=c.k==="twitch"?`https://player.twitch.tv/?channel=carolgamerof&parent=${location.hostname||"localhost"}&muted=true&autoplay=true`:"https://player.kick.com/carolgamerzk?muted=true&autoplay=true";
+      f.src=c.k==="twitch"?`https://player.twitch.tv/?channel=${encodeURIComponent((window.CG.S.live||{}).twitch||"")}&parent=${location.hostname||"localhost"}&muted=true&autoplay=true`:"https://player.kick.com/"+encodeURIComponent((window.CG.S.live||{}).kick||"")+"?muted=true&autoplay=true";
       scr.append(f);
     }else{$("d").textContent=c.d;go.append(c.go);$("badge").innerHTML=""}
     scr.classList.remove("sw");
