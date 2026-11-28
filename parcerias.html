@@ -11,7 +11,8 @@
 .modes{display:grid;gap:12px;margin:22px 0}
 .mode{position:relative;display:block;cursor:pointer;padding:18px 18px 18px 62px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:.2s}
 .mode input{position:absolute;opacity:0}
-.mode .d{position:absolute;left:18px;top:18px;display:flex;gap:3px}
+.mode .d{position:absolute;left:16px;top:16px;display:grid;color:var(--c)}
+.mode .d svg{width:30px;height:30px;filter:drop-shadow(0 0 6px var(--c))}
 .mode .d i{width:6px;height:22px;border-radius:2px;background:var(--line)}
 .mode .d i.f{background:var(--c)}
 .mode b{font:700 18px "Chakra Petch",sans-serif;display:block}
@@ -44,11 +45,11 @@ textarea{min-height:110px;resize:vertical}
       <h2>Escolha a missão</h2>
       <p class="mute">Marcas, lojas, servidores e eventos que querem aparecer pra comunidade da Carol. Escolha o tipo de missão e monte sua proposta ao lado.</p>
       <div class="modes" id="modes">
-        <label class="mode" style="--c:#2f7bff"><input type="radio" name="tipo" value="Visita na cidade de RP" checked><span class="d"><i class="f"></i><i></i><i></i></span><b>Visita na cidade</b><span>Convide a Carol pra jogar ao vivo no seu servidor de RP.</span></label>
-        <label class="mode" style="--c:#25c7f4"><input type="radio" name="tipo" value="Divulgação de cidade de RP"><span class="d"><i class="f"></i><i class="f"></i><i></i></span><b>Divulgação de cidade</b><span>Seu servidor apresentado pra comunidade nas lives e vídeos.</span></label>
-        <label class="mode" style="--c:#b46bff"><input type="radio" name="tipo" value="Divulgação de marca ou loja"><span class="d"><i class="f"></i><i class="f"></i><i></i></span><b>Marca ou loja</b><span>Menção, aparição ou parceria contínua no conteúdo.</span></label>
-        <label class="mode" style="--c:#ff4fa3"><input type="radio" name="tipo" value="Evento ou campanha"><span class="d"><i class="f"></i><i class="f"></i><i class="f"></i></span><b>Evento ou campanha</b><span>Live especial, lançamento ou ação com a comunidade.</span></label>
-        <label class="mode" style="--c:#8a7fb0"><input type="radio" name="tipo" value="Outro"><span class="d"><i class="f"></i><i></i><i></i></span><b>Outro assunto</b><span>Tem outra ideia? Conta pra gente.</span></label>
+        <label class="mode" style="--c:#2f7bff"><input type="radio" name="tipo" value="Visita na cidade de RP" checked><span class="d" data-ui="pin"></span><b>Visita na cidade</b><span>Convide a Carol pra jogar ao vivo no seu servidor de RP.</span></label>
+        <label class="mode" style="--c:#25c7f4"><input type="radio" name="tipo" value="Divulgação de cidade de RP"><span class="d" data-ui="city"></span><b>Divulgação de cidade</b><span>Seu servidor apresentado pra comunidade nas lives e vídeos.</span></label>
+        <label class="mode" style="--c:#b46bff"><input type="radio" name="tipo" value="Divulgação de marca ou loja"><span class="d" data-ui="mega"></span><b>Marca ou loja</b><span>Menção, aparição ou parceria contínua no conteúdo.</span></label>
+        <label class="mode" style="--c:#ff4fa3"><input type="radio" name="tipo" value="Evento ou campanha"><span class="d" data-ui="cal"></span><b>Evento ou campanha</b><span>Live especial, lançamento ou ação com a comunidade.</span></label>
+        <label class="mode" style="--c:#8a7fb0"><input type="radio" name="tipo" value="Outro"><span class="d" data-ui="spark"></span><b>Outro assunto</b><span>Tem outra ideia? Conta pra gente.</span></label>
       </div>
     </section>
     <form id="form" class="hud-f" novalidate>
@@ -59,8 +60,8 @@ textarea{min-height:110px;resize:vertical}
       <div class="f"><label for="msg">Mensagem</label><textarea id="msg" placeholder="Conte a ideia da parceria"></textarea></div>
       <div class="err" id="err" role="alert"></div>
       <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      <button class="btn main" type="submit" id="send">Enviar proposta</button>
-      <div class="out" id="out" role="status"><b id="okT" style="font:700 20px 'Chakra Petch',sans-serif"></b><p id="okD" class="mute" style="margin:6px 0 0"></p></div>
+      <button class="btn main" type="submit" id="send"><span data-ui="send"></span><span id="sendT">Enviar proposta</span></button>
+      <div class="out" id="out" role="status"><span data-ui="shield" style="color:#53fc18;font-size:28px;float:left;margin-right:12px"></span><b id="okT" style="font:700 20px 'Chakra Petch',sans-serif"></b><p id="okD" class="mute" style="margin:6px 0 0"></p></div>
       <p class="mute" style="font-size:14px;margin:14px 0 0">Sua proposta chega direto no e-mail da Carol: <span style="color:var(--ink)">caro.lgamer23@gmail.com</span></p>
     </form>
   </div>
@@ -78,7 +79,7 @@ $("form").addEventListener("submit",async e=>{
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("contato"))){$("err").textContent="Confira o e-mail informado.";return}
   $("err").textContent="";
   const tipo=document.querySelector("input[name=tipo]:checked").value;
-  const btn=$("send");btn.disabled=true;btn.textContent="Enviando...";
+  const btn=$("send");btn.disabled=true;$("sendT").textContent="Enviando...";
   try{
     const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
       body:JSON.stringify({_subject:"Nova proposta de parceria: "+tipo,_template:"table",_replyto:v("contato"),_captcha:"false",
@@ -90,7 +91,7 @@ $("form").addEventListener("submit",async e=>{
     $("out").classList.add("show");$("form").querySelectorAll("input[type=text],input[type=email],textarea").forEach(i=>i.value="");
   }catch(err){
     $("err").textContent="Não foi possível enviar agora. Tente de novo em instantes ou escreva para "+MAIL+".";
-  }finally{btn.disabled=false;btn.textContent="Enviar proposta"}
+  }finally{btn.disabled=false;$("sendT").textContent="Enviar proposta"}
 });
 }
 </script>

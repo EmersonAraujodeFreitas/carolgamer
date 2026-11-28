@@ -29,7 +29,8 @@
 .perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:64px}
 .perk{padding:22px;background:var(--card);border:1px solid var(--line);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);transition:.25s}
 .perk:hover{border-color:var(--dc);transform:translateY(-4px)}
-.perk .n{font:400 34px "Russo One",sans-serif;color:transparent;-webkit-text-stroke:1px #8b95ff}
+.perk .n{display:grid;place-items:center;width:58px;height:58px;color:#9aa3ff;background:rgba(88,101,242,.15);border:1px solid #3b3f78;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.perk .n svg{width:30px;height:30px;filter:drop-shadow(0 0 6px #5865f2)}
 .perk h3{margin:6px 0 6px}
 .perk p{margin:0;color:var(--mute);font-size:15px}
 .steps{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:16px 22px;align-items:center;max-width:760px}
@@ -60,9 +61,9 @@
     </div>
   </div>
   <div class="perks">
-    <div class="perk reveal"><span class="n">01</span><h3>Jogar junto</h3><p>Chame a galera e monte o time pra jogar com a Carol e com a comunidade.</p></div>
-    <div class="perk reveal"><span class="n">02</span><h3>Saber da live</h3><p>Fique por dentro de quando a transmissão começa, sem perder nada.</p></div>
-    <div class="perk reveal"><span class="n">03</span><h3>Resenha o dia todo</h3><p>A conversa continua mesmo quando a live acaba.</p></div>
+    <div class="perk reveal"><span class="n" data-ui="pad"></span><h3>Jogar junto</h3><p>Chame a galera e monte o time pra jogar com a Carol e com a comunidade.</p></div>
+    <div class="perk reveal"><span class="n" data-ui="bell"></span><h3>Saber da live</h3><p>Fique por dentro de quando a transmissão começa, sem perder nada.</p></div>
+    <div class="perk reveal"><span class="n" data-ui="chat"></span><h3>Resenha o dia todo</h3><p>A conversa continua mesmo quando a live acaba.</p></div>
   </div>
   <div class="steps reveal">
     <b>1</b><span>Clique em <strong>Entrar no Discord</strong>.</span>

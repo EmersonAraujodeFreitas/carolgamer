@@ -10,9 +10,9 @@
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
 .head p{margin:0}
 .status{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);background:rgba(26,16,48,.7);font:600 14px "Chakra Petch",sans-serif;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-.status i{width:10px;height:10px;border-radius:50%;background:#6b5f8c;flex:none}
+.status .sw{display:grid;color:#8a7fb0}.status .sw svg{width:20px;height:20px}
 .status.on{border-color:#ff2d55;background:rgba(255,45,85,.15)}
-.status.on i{background:#ff2d55;box-shadow:0 0 10px #ff2d55;animation:pulse 1s infinite}
+.status.on .sw{color:#ff2d55;filter:drop-shadow(0 0 6px #ff2d55)}
 .zap{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:start}
 .list{display:grid;gap:10px}
 .ch{all:unset;cursor:pointer;position:relative;display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);min-height:44px;transition:.25s;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
@@ -45,7 +45,8 @@
 .copy:hover{color:var(--ink)}
 .copy:focus-visible{outline:3px solid var(--pink)}
 .dcb{margin-top:18px;display:flex;align-items:center;gap:14px;padding:16px;border:1px dashed #5865f2;background:rgba(88,101,242,.1);text-decoration:none}
-.dcb svg{width:34px;height:34px;color:#8b95ff;flex:none}
+.dcb>span:first-child svg{width:34px;height:34px;color:#8b95ff;flex:none}
+.dcb .ui-arrow{width:14px;height:14px}
 .dcb b{display:block;font:700 16px "Chakra Petch",sans-serif}
 .dcb small{color:var(--mute)}
 @media(max-width:860px){.zap{grid-template-columns:1fr}.tv{order:-1}.list{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
@@ -55,12 +56,12 @@
 <main>
   <div class="head">
     <div><h2>Plataformas de live</h2><p class="mute">Toque em uma plataforma para ver o que rola por lá.</p></div>
-    <span class="status" id="status" role="status"><i></i><span>Verificando se a Carol está ao vivo…</span></span>
+    <span class="status" id="status" role="status"><span data-ui="wave" class="sw"></span><span>Verificando se a Carol está ao vivo…</span></span>
   </div>
   <div class="zap">
     <div>
       <div class="list" role="tablist" id="list" aria-label="Plataformas"></div>
-      <a class="dcb" href="comunidade.html"><span data-icon="discord"></span><span><b>Quer jogar junto?</b><small>A comunidade e o Discord ficam na aba Comunidade →</small></span></a>
+      <a class="dcb" href="comunidade.html"><span data-icon="discord"></span><span><b>Quer jogar junto?</b><small>A comunidade e o Discord ficam na aba Comunidade <span data-ui="arrow"></span></small></span></a>
     </div>
     <div class="tv hud-f">
       <div class="screen" id="screen">

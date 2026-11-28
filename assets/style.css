@@ -148,3 +148,26 @@ footer{background:rgba(7,4,14,.8)}
 .sig.sm{font-size:22px;animation:none;filter:none}
 .boot .sig{font-size:clamp(56px,11vw,100px);letter-spacing:0}
 @media(prefers-reduced-motion:reduce){.sig{animation:none}}
+
+/* ícones svg animados */
+.ui{width:1em;height:1em;display:inline-block;vertical-align:-.15em}
+.ui-arrow{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+.ui-gem{color:var(--blue);width:.8em;height:.8em;animation:gem 3s linear infinite;filter:drop-shadow(0 0 6px var(--blue))}
+@keyframes gem{to{transform:rotateY(360deg)}}
+.ui-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .35s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+button:hover .ui-l{animation:nl .6s ease-in-out infinite}button:hover .ui-r{animation:nudge .6s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){.ui{animation:none!important}}
+
+/* ícones do menu e das marcas */
+.tabs a .ui{width:17px;height:17px;flex:none}
+.tabs a[aria-current] .ui{filter:drop-shadow(0 0 4px #fff)}
+@media(max-width:1000px) and (min-width:701px){.tabs a span{display:none}.tabs a{padding:10px 12px}}
+.btn svg,.ch .ic svg,.big svg{transition:transform .3s}
+.btn:hover svg:not(.ui){animation:hop .6s ease}
+@keyframes hop{30%{transform:translateY(-4px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}}
+.dc-fab svg{animation:hop 2.4s ease-in-out infinite}
+[data-icon] svg{flex:none}
+@media(prefers-reduced-motion:reduce){.ani *{animation:none}.btn:hover svg,.dc-fab svg{animation:none}}

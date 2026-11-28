@@ -16,7 +16,10 @@
 .id .at{color:var(--mute);margin:2px 0 16px}
 .attr{display:grid;gap:8px;text-align:left}
 .attr div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:rgba(11,6,20,.55);font-size:15px}
-.attr span{color:var(--mute)}
+.attr span{color:var(--mute);display:flex;align-items:center;gap:8px}
+.attr span i{display:grid;color:var(--blue2)}
+.attr span svg{width:18px;height:18px}
+.q .xp svg{width:14px;height:14px;color:#ffb020;margin-right:4px;vertical-align:-2px}
 .attr b{font-family:"Chakra Petch",sans-serif;text-align:right}
 .bio p{font-size:18px}
 .quests{margin-top:32px}
@@ -24,7 +27,9 @@
 .q{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
 .q input{appearance:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--blue);cursor:pointer;display:grid;place-items:center;margin:0}
 .q input:checked{background:var(--blue)}
-.q input:checked::after{content:"✓";color:#fff;font-weight:700}
+.q .ck{grid-column:1;grid-row:1;width:26px;height:26px;pointer-events:none;display:none;padding:3px}
+.q input:checked+.ck{display:block}
+.q input,.q .ck{grid-area:1/1}
 .q label{cursor:pointer}
 .q label b{display:block;font:600 17px "Chakra Petch",sans-serif}
 .q label small{color:var(--mute);font-size:14px}
@@ -53,11 +58,11 @@
       <h3 class="sig" style="font-size:46px">Carol Gamer</h3>
       <p class="at">@carolgamerof</p>
       <div class="attr">
-        <div><span>Classe</span><b>Streamer</b></div>
-        <div><span>Base ao vivo</span><b>Twitch · Kick · TikTok</b></div>
-        <div><span>Clipes</span><b>YouTube · TikTok</b></div>
-        <div><span>Arma principal</span><b>Ryzen 9 + RTX 4060 Ti</b></div>
-        <div><span>Guilda</span><b>Discord da comunidade</b></div>
+        <div><span><i data-ui="head"></i>Classe</span><b>Streamer</b></div>
+        <div><span><i data-ui="wave"></i>Base ao vivo</span><b>Twitch · Kick · TikTok</b></div>
+        <div><span><i data-ui="play"></i>Clipes</span><b>YouTube · TikTok</b></div>
+        <div><span><i data-ui="chip"></i>Arma principal</span><b>Ryzen 9 + RTX 4060 Ti</b></div>
+        <div><span><i data-ui="shield"></i>Guilda</span><b>Discord da comunidade</b></div>
       </div>
     </aside>
     <section class="bio">
@@ -91,7 +96,7 @@ const Q=[
 ];
 let done={};try{done=JSON.parse(localStorage.getItem("cg-quests")||"{}")}catch(e){}
 const box=document.getElementById("qs");
-box.innerHTML=Q.map(([id,t,d,k,xp])=>`<div class="q"><input type="checkbox" id="${id}"${done[id]?" checked":""}><label for="${id}"><b>${t}</b><small>${d} <a href="${LINKS[k]}" target="_blank" rel="noopener">Abrir</a></small></label><span class="xp">${xp}</span></div>`).join("");
+box.innerHTML=Q.map(([id,t,d,k,xp])=>`<div class="q"><input type="checkbox" id="${id}"${done[id]?" checked":""}><span class="ck">${window.CG.UI.check}</span><label for="${id}"><b>${t}</b><small>${d} <a href="${LINKS[k]}" target="_blank" rel="noopener">Abrir</a></small></label><span class="xp">${window.CG.UI.star}${xp}</span></div>`).join("");
 function upd(){const n=Q.filter(q=>document.getElementById(q[0]).checked).length;document.getElementById("pct").textContent=n+" / "+Q.length+(n===Q.length?" · Guilda completa!":"");document.getElementById("bar").style.width=(n/Q.length*100)+"%"}
 box.addEventListener("change",e=>{done[e.target.id]=e.target.checked;try{localStorage.setItem("cg-quests",JSON.stringify(done))}catch(_){}upd()});
 upd();
