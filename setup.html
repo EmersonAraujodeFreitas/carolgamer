@@ -9,7 +9,8 @@
 <style>
 .inv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
 .rig{position:relative;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,#160d2a,#0d0819);overflow:hidden}
-.rig svg{display:block;width:100%;height:auto}
+.rig svg{display:block;width:100%;height:auto;position:relative}
+.rig .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.12;filter:blur(2px)}
 .part{cursor:pointer;transition:filter .2s,opacity .2s}
 .part.dim{opacity:.35}
 .part.on{filter:drop-shadow(0 0 10px var(--blue)) drop-shadow(0 0 22px var(--blue))}
@@ -40,7 +41,7 @@
   <h2>Inventário da jogadora</h2>
   <p class="mute">O equipamento que roda as lives. Toque num item da lista ou numa peça do desenho para ver os detalhes.</p>
   <div class="inv">
-    <div class="rig">
+    <div class="rig"><img class="bgp" src="assets/img/civil-t.jpg" alt="">
       <svg viewBox="0 0 600 440" role="img" aria-label="Desenho do setup: monitor, gabinete, microfone e webcam">
         <defs>
           <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity=".35"/><stop offset="1" stop-color="#7b3cff" stop-opacity=".25"/></linearGradient>

@@ -31,6 +31,28 @@ h1 .n{display:block;background:linear-gradient(90deg,var(--blue2),var(--blue) 45
 .strip i{color:var(--blue);font-style:normal;margin:0 18px}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(max-width:820px){.stage{grid-template-columns:1fr;min-height:0}.holo{order:-1;width:min(80%,320px)}}
+.holo{position:relative}
+.fan{position:absolute;width:62%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:3px solid #24164a;box-shadow:0 20px 50px rgba(0,0,0,.6);top:8%;transition:transform .5s}
+.fan.a{left:-30%;transform:rotate(-12deg)}.fan.b{right:-30%;transform:rotate(11deg)}
+.holo:hover .fan.a{transform:rotate(-16deg) translateX(-14px)}.holo:hover .fan.b{transform:rotate(15deg) translateX(14px)}
+.card{z-index:2}
+.wide{position:relative;margin:72px calc(-1*max(5vw,16px)) 0;height:clamp(380px,62vh,620px);overflow:hidden}
+.wide img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,6,20,.92) 0%,rgba(11,6,20,.45) 45%,transparent 75%),linear-gradient(0deg,var(--bg),transparent 30%),linear-gradient(180deg,var(--bg),transparent 22%)}
+.wide .txt{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 max(5vw,16px);max-width:720px}
+.wide h2{font-size:clamp(34px,5vw,60px)}
+.wide p{font-size:18px;color:#e4dcf7}
+.mosaic{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px;margin-top:28px}
+.mosaic a{position:relative;border-radius:20px;overflow:hidden;text-decoration:none;border:1px solid var(--line)}
+.mosaic a:first-child{grid-row:span 2}
+.mosaic img{transition:transform .7s ease}
+.mosaic a:hover img{transform:scale(1.07)}
+.mosaic a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,3,10,.85),transparent 50%)}
+.mosaic span{position:absolute;left:16px;bottom:12px;z-index:1;font:700 20px "Chakra Petch",sans-serif}
+.mosaic small{display:block;font:500 14px "Outfit",sans-serif;color:var(--mute)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-top:72px}
+.sec-h h2{margin:0}
+@media(max-width:820px){main{overflow-x:clip}.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}.mosaic a:first-child{grid-column:span 2;grid-row:auto}.fan{width:55%}.fan.a{left:-22%}.fan.b{right:-22%}}
 </style>
 </head>
 <body>
@@ -38,7 +60,7 @@ h1 .n{display:block;background:linear-gradient(90deg,var(--blue2),var(--blue) 45
 <main>
   <section class="stage">
     <div>
-      <span class="tag"><span class="dot"></span>Streamer · Twitch · Kick · YouTube · TikTok</span>
+      <span class="tag"><span class="dot"></span>Streamer · Twitch · Kick · YouTube · TikTok · Discord</span>
       <h1>Bem-vindos ao mundo da <span class="n">Carol Gamer</span></h1>
       <p class="lead">Lives, gameplay e muita resenha com a comunidade. Escolhe tua plataforma favorita e cola na próxima transmissão!</p>
       <div class="row">
@@ -46,10 +68,12 @@ h1 .n{display:block;background:linear-gradient(90deg,var(--blue2),var(--blue) 45
         <a class="btn" data-link="kick" data-icon="kick">Kick</a>
         <a class="btn" data-link="youtube" data-icon="youtube">YouTube</a>
         <a class="btn" data-link="tiktok" data-icon="tiktok">TikTok</a>
+        <a class="btn" data-link="discord" data-icon="discord" style="background:#5865f2;border:0">Discord</a>
       </div>
-      <p class="press">PRESS START — use as teclas <kbd>1</kbd>–<kbd>5</kbd> para trocar de tela</p>
+      <p class="press">PRESS START — use as teclas <kbd>1</kbd>–<kbd>6</kbd> para trocar de tela</p>
     </div>
     <div class="holo">
+      <div class="fan a" aria-hidden="true"><img class="photo" src="assets/img/civil-t.jpg" alt=""></div><div class="fan b" aria-hidden="true"><img class="photo" src="assets/img/cientifica-t.jpg" alt=""></div>
       <div class="card" id="card">
         <img src="assets/carol.png" alt="Avatar da Carol Gamer">
         <div class="meta"><div><b>Carol Gamer</b><br><span>@carolgamerof</span></div><span class="lvl">PLAYER 1</span></div>
@@ -61,6 +85,22 @@ h1 .n{display:block;background:linear-gradient(90deg,var(--blue2),var(--blue) 45
     <span>Ryzen 9 5900XT</span><i>◆</i><span>RTX 4060 Ti 8GB</span><i>◆</i><span>64GB Corsair Vengeance</span><i>◆</i><span>Odyssey G30 144Hz</span><i>◆</i><span>Fifine AM8</span><i>◆</i><span>Logitech C920e</span><i>◆</i>
     <span>Ryzen 9 5900XT</span><i>◆</i><span>RTX 4060 Ti 8GB</span><i>◆</i><span>64GB Corsair Vengeance</span><i>◆</i><span>Odyssey G30 144Hz</span><i>◆</i><span>Fifine AM8</span><i>◆</i><span>Logitech C920e</span><i>◆</i>
   </div></div>
+  <section class="wide reveal">
+    <img id="par" src="assets/img/mar.jpg" alt="Personagem da Carol de braços abertos na proa de um barco em alto-mar">
+    <div class="txt">
+      <h2>Cada live é uma história nova</h2>
+      <p>Da viatura da Polícia Civil a um passeio de barco em alto-mar: na live da Carol, o roteiro quem escreve é o chat.</p>
+      <div class="row" style="margin-top:12px"><a class="btn main" data-link="twitch" data-icon="twitch">Entrar na live</a><a class="btn" href="galeria.html">Ver galeria</a></div>
+    </div>
+  </section>
+  <div class="sec-h reveal"><h2>Personagens</h2><a class="btn" href="galeria.html">Abrir galeria completa →</a></div>
+  <div class="mosaic reveal">
+    <a href="galeria.html"><img class="photo" src="assets/img/civil.jpg" alt="Policial civil com óculos redondos" loading="lazy"><span>Polícia Civil<small>Plantão na delegacia</small></span></a>
+    <a href="galeria.html"><img class="photo" src="assets/img/cientifica-t.jpg" alt="Perita da Polícia Científica" loading="lazy"><span>Polícia Científica<small>Perícia em campo</small></span></a>
+    <a href="galeria.html"><img class="photo" src="assets/img/cidade-t.jpg" alt="Personagem com óculos escuros na cidade" loading="lazy"><span>Dia na cidade<small>Estilo próprio</small></span></a>
+    <a href="galeria.html"><img class="photo" src="assets/img/praia-t.jpg" alt="Personagem de óculos rosados na praia" loading="lazy" style="object-position:50% 30%"><span>Fim de tarde<small>Pausa no RP</small></span></a>
+    <a href="setup.html" style="display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--vio))"><span style="position:static;text-align:center">Conheça o setup<small style="color:#e9e2ff">Ryzen 9 · RTX 4060 Ti · 64GB</small></span></a>
+  </div>
 </main>
 <script src="assets/app.js"></script>
 <script>
@@ -70,6 +110,8 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   c.parentElement.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     c.style.transform=`rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*16}deg)`;c.style.setProperty("--sx",x*100+"%");c.style.setProperty("--sy",y*100+"%")});
   c.parentElement.addEventListener("pointerleave",()=>{c.style.transform=""});
+  const par=document.getElementById("par");
+  addEventListener("scroll",()=>{const r=par.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)par.style.transform=`translateY(${(r.top/innerHeight)*-40}px)`},{passive:true});
 }
 }
 </script>

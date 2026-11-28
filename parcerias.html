@@ -21,56 +21,77 @@
 form{padding:24px;border-radius:20px;border:1px solid var(--line);background:rgba(26,16,48,.7)}
 .f{display:grid;gap:6px;margin-bottom:14px}
 .f label{font:600 15px "Chakra Petch",sans-serif}
-input[type=text],textarea{font:16px "Outfit",sans-serif;color:var(--ink);background:#0d0819;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px;width:100%}
+input[type=text],input[type=email],textarea{font:16px "Outfit",sans-serif;color:var(--ink);background:#0d0819;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px;width:100%}
 textarea{min-height:110px;resize:vertical}
 .out{display:none;margin-top:18px;padding:16px;border-radius:14px;background:#0d0819;border:1px dashed var(--blue)}
 .out.show{display:block}
 .out pre{white-space:pre-wrap;font:14px/1.5 "Outfit",sans-serif;margin:0 0 12px;color:#d9d0f3}
 .err{color:var(--pink);font-size:14px;min-height:20px}
 @media(max-width:860px){.brief{grid-template-columns:1fr}}
+.hero-p{position:relative;border-radius:24px;overflow:hidden;margin-bottom:32px;min-height:220px;display:flex;align-items:end;border:1px solid var(--line)}
+.hero-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero-p::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,6,20,.95),rgba(11,6,20,.4) 60%,transparent)}
+.hero-p div{position:relative;z-index:1;padding:28px}
+.hero-p h1{font-size:clamp(34px,5vw,56px)}
+.hero-p p{margin:8px 0 0;color:#e4dcf7;font-size:18px}
 </style>
 </head>
 <body>
 <main>
+  <div class="hero-p"><img src="assets/img/cientifica.jpg" alt=""><div><h1>Sua marca na live</h1><p>Uma comunidade engajada que acompanha a Carol na Twitch, Kick, YouTube e TikTok.</p></div></div>
   <div class="brief">
     <section>
-      <h2>Missão: parceria</h2>
+      <h2>Escolha a missão</h2>
       <p class="mute">Marcas, lojas, servidores e eventos que querem aparecer pra comunidade da Carol. Escolha o tipo de missão e monte sua proposta ao lado.</p>
       <div class="modes" id="modes">
-        <label class="mode" style="--c:#2f7bff"><input type="radio" name="tipo" value="Divulgação avulsa" checked><span class="d"><i class="f"></i><i></i><i></i></span><b>Divulgação avulsa</b><span>Menção ou aparição em uma live ou vídeo específico.</span></label>
-        <label class="mode" style="--c:#b46bff"><input type="radio" name="tipo" value="Parceria contínua"><span class="d"><i class="f"></i><i class="f"></i><i></i></span><b>Parceria contínua</b><span>Presença recorrente no conteúdo, no formato que combinar.</span></label>
+        <label class="mode" style="--c:#2f7bff"><input type="radio" name="tipo" value="Visita na cidade de RP" checked><span class="d"><i class="f"></i><i></i><i></i></span><b>Visita na cidade</b><span>Convide a Carol pra jogar ao vivo no seu servidor de RP.</span></label>
+        <label class="mode" style="--c:#25c7f4"><input type="radio" name="tipo" value="Divulgação de cidade de RP"><span class="d"><i class="f"></i><i class="f"></i><i></i></span><b>Divulgação de cidade</b><span>Seu servidor apresentado pra comunidade nas lives e vídeos.</span></label>
+        <label class="mode" style="--c:#b46bff"><input type="radio" name="tipo" value="Divulgação de marca ou loja"><span class="d"><i class="f"></i><i class="f"></i><i></i></span><b>Marca ou loja</b><span>Menção, aparição ou parceria contínua no conteúdo.</span></label>
         <label class="mode" style="--c:#ff4fa3"><input type="radio" name="tipo" value="Evento ou campanha"><span class="d"><i class="f"></i><i class="f"></i><i class="f"></i></span><b>Evento ou campanha</b><span>Live especial, lançamento ou ação com a comunidade.</span></label>
+        <label class="mode" style="--c:#8a7fb0"><input type="radio" name="tipo" value="Outro"><span class="d"><i class="f"></i><i></i><i></i></span><b>Outro assunto</b><span>Tem outra ideia? Conta pra gente.</span></label>
       </div>
     </section>
     <form id="form" novalidate>
       <div class="f"><label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name"></div>
-      <div class="f"><label for="marca">Marca, loja ou servidor</label><input type="text" id="marca"></div>
-      <div class="f"><label for="contato">Seu contato (WhatsApp ou e-mail)</label><input type="text" id="contato"></div>
+      <div class="f"><label for="marca">Cidade de RP, marca ou loja</label><input type="text" id="marca"></div>
+      <div class="f"><label for="contato">Seu e-mail</label><input type="email" id="contato" autocomplete="email" inputmode="email"></div>
+      <div class="f"><label for="zap">WhatsApp ou Discord (opcional)</label><input type="text" id="zap"></div>
       <div class="f"><label for="msg">Mensagem</label><textarea id="msg" placeholder="Conte a ideia da parceria"></textarea></div>
       <div class="err" id="err" role="alert"></div>
-      <button class="btn main" type="submit">Montar proposta</button>
-      <div class="out" id="out">
-        <pre id="txt"></pre>
-        <div class="row"><button class="btn" type="button" id="copy">Copiar mensagem</button><a class="btn" data-link="twitch" data-icon="twitch">Enviar pela Twitch</a></div>
-        <p class="mute" style="font-size:14px;margin:12px 0 0">Copie e envie por mensagem direta em qualquer rede da Carol.</p>
-      </div>
+      <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn main" type="submit" id="send">Enviar proposta</button>
+      <div class="out" id="out" role="status"><b id="okT" style="font:700 20px 'Chakra Petch',sans-serif"></b><p id="okD" class="mute" style="margin:6px 0 0"></p></div>
+      <p class="mute" style="font-size:14px;margin:14px 0 0">Sua proposta chega direto no e-mail da Carol: <span style="color:var(--ink)">caro.lgamer23@gmail.com</span></p>
     </form>
   </div>
 </main>
 <script src="assets/app.js"></script>
 <script>
 {
+const MAIL="caro.lgamer23@gmail.com";
 const $=id=>document.getElementById(id);
-$("form").addEventListener("submit",e=>{
+$("form").addEventListener("submit",async e=>{
   e.preventDefault();
   const v=k=>$(k).value.trim();
-  if(!v("nome")||!v("contato")){$("err").textContent="Preencha pelo menos seu nome e um contato.";return}
+  if($("hp").value)return;
+  if(!v("nome")||!v("contato")||!v("msg")){$("err").textContent="Preencha nome, e-mail e a mensagem.";return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("contato"))){$("err").textContent="Confira o e-mail informado.";return}
   $("err").textContent="";
   const tipo=document.querySelector("input[name=tipo]:checked").value;
-  $("txt").textContent=`Olá, Carol! Sou ${v("nome")}${v("marca")?" ("+v("marca")+")":""}.\nTipo de proposta: ${tipo}\n\n${v("msg")||"Gostaria de conversar sobre uma parceria."}\n\nContato: ${v("contato")}`;
-  $("out").classList.add("show");
+  const btn=$("send");btn.disabled=true;btn.textContent="Enviando...";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({_subject:"Nova proposta de parceria: "+tipo,_template:"table",_replyto:v("contato"),_captcha:"false",
+        "Tipo de proposta":tipo,"Nome":v("nome"),"Cidade/marca/loja":v("marca")||"-","E-mail":v("contato"),"WhatsApp/Discord":v("zap")||"-","Mensagem":v("msg")})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||"falha");
+    $("okT").textContent="Proposta enviada!";
+    $("okD").textContent="A Carol recebeu sua proposta por e-mail e vai responder em "+v("contato")+".";
+    $("out").classList.add("show");$("form").querySelectorAll("input[type=text],input[type=email],textarea").forEach(i=>i.value="");
+  }catch(err){
+    $("err").textContent="Não foi possível enviar agora. Tente de novo em instantes ou escreva para "+MAIL+".";
+  }finally{btn.disabled=false;btn.textContent="Enviar proposta"}
 });
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("txt").textContent);$("copy").textContent="Copiado!"}catch(_){$("copy").textContent="Selecione e copie o texto"}setTimeout(()=>$("copy").textContent="Copiar mensagem",2000)});
 }
 </script>
 </body>

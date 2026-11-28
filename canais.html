@@ -22,6 +22,8 @@
 /* TV */
 .tv{position:relative;border-radius:28px;padding:18px;background:linear-gradient(160deg,#2a1a4c,#120a22);border:1px solid #3c2a66;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .screen{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 40%,#0b0614),#05030a 75%);display:grid;place-items:center;text-align:center;padding:24px;transition:background .4s}
+.screen .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;filter:saturate(1.1);transition:opacity .4s}
+.screen>div{position:relative;z-index:1}
 .screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);pointer-events:none}
 .screen.noise::before{content:"";position:absolute;inset:0;z-index:2;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:fade .35s forwards}
 @keyframes fade{to{opacity:0}}
@@ -40,12 +42,13 @@
 <main>
   <div class="head">
     <h2>Escolha o canal</h2>
-    <p class="mute">Quatro plataformas, uma Carol só. Troque de canal na lista (ou com as setas ↑ ↓) e entre direto.</p>
+    <p class="mute">Cinco canais, uma Carol só. Troque de canal na lista (ou com as setas ↑ ↓) e entre direto.</p>
   </div>
   <div class="zap">
     <div class="list" role="tablist" id="list" aria-label="Plataformas"></div>
     <div class="tv">
       <div class="screen" id="screen">
+        <img class="bg" id="bg" alt="">
         <span class="osd" id="osd"></span><span class="live" id="live">CANAL DE LIVE</span>
         <div><div class="big" id="big"></div><h2 id="t"></h2><p id="d"></p><a class="btn" id="go">Abrir canal</a></div>
       </div>
@@ -58,10 +61,11 @@
 {
 const {LINKS,ICON}=window.CG;
 const CH=[
-  {k:"twitch",n:"Twitch",c:"#9146ff",h:"twitch.tv/carolgamerof",s:"Lives principais",d:"Onde a resenha acontece ao vivo: chat ativo, gameplay e a comunidade reunida.",live:true},
-  {k:"kick",n:"Kick",c:"#53fc18",h:"kick.com/carolgamerzk",s:"Lives também na Kick",d:"Acompanhe as transmissões pela Kick e participe do chat por lá.",live:true},
-  {k:"youtube",n:"YouTube",c:"#ff3b3b",h:"@CarolGamerof",s:"Vídeos e melhores momentos",d:"Os melhores momentos das lives e vídeos pra assistir quando quiser.",live:false},
-  {k:"tiktok",n:"TikTok",c:"#25f4ee",h:"@carolgamerof",s:"Cortes rápidos",d:"Cortes curtos, clipes engraçados e os bastidores do dia a dia.",live:false}
+  {k:"twitch",img:"civil",n:"Twitch",c:"#9146ff",h:"twitch.tv/carolgamerof",s:"Lives principais",d:"Onde a resenha acontece ao vivo: chat ativo, gameplay e a comunidade reunida.",live:true},
+  {k:"kick",img:"cientifica",n:"Kick",c:"#53fc18",h:"kick.com/carolgamerzk",s:"Lives também na Kick",d:"Acompanhe as transmissões pela Kick e participe do chat por lá.",live:true},
+  {k:"youtube",img:"mar",n:"YouTube",c:"#ff3b3b",h:"@CarolGamerof",s:"Vídeos e melhores momentos",d:"Os melhores momentos das lives e vídeos pra assistir quando quiser.",live:false},
+  {k:"discord",img:"praia",n:"Discord",c:"#5865f2",h:"discord.gg/aYFUaDKNt9",s:"Jogar junto",d:"Entre no Discord da comunidade pra marcar partidas e jogar junto com a Carol.",live:false},
+  {k:"tiktok",img:"cidade",n:"TikTok",c:"#25f4ee",h:"@carolgamerof",s:"Cortes rápidos",d:"Cortes curtos, clipes engraçados e os bastidores do dia a dia.",live:false}
 ];
 const list=document.getElementById("list"),scr=document.getElementById("screen");
 list.innerHTML=CH.map((c,i)=>`<button class="ch" role="tab" id="ch-${c.k}" style="--c:${c.c}" data-i="${i}"><span class="ic">${ICON[c.k]}</span><span><b>${c.n}</b><small>${c.s}</small></span><span class="num">CH ${String(i+1).padStart(2,"0")}</span></button>`).join("");
@@ -72,7 +76,7 @@ function tune(i,first){
   document.querySelector(".tv").style.setProperty("--c",c.c);scr.style.setProperty("--c",c.c);
   document.getElementById("osd").textContent="CH "+String(cur+1).padStart(2,"0");
   document.getElementById("live").style.display=c.live?"":"none";
-  document.getElementById("big").innerHTML=ICON[c.k];
+  document.getElementById("big").innerHTML=ICON[c.k];document.getElementById("bg").src="assets/img/"+c.img+".jpg";
   document.getElementById("t").textContent=c.n;
   document.getElementById("d").textContent=c.d;
   const go=document.getElementById("go");go.href=LINKS[c.k];go.target="_blank";go.rel="noopener";go.textContent="Abrir "+c.n;

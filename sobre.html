@@ -34,6 +34,15 @@
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .4s}
 .prog{display:flex;justify-content:space-between;font:600 14px "Chakra Petch",sans-serif;color:var(--mute)}
 @media(max-width:820px){.sheet{grid-template-columns:1fr}.id{max-width:420px;width:100%;margin:0 auto}}
+.pol{position:relative;height:300px;margin:40px 0 10px}
+.pol figure{position:absolute;margin:0;width:44%;max-width:240px;padding:10px 10px 34px;background:#f3eefe;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.55);transition:transform .4s,z-index 0s}
+.pol figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:3px}
+.pol figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 15px "Chakra Petch",sans-serif;color:#1a1030}
+.pol figure:nth-child(1){left:0;top:20px;transform:rotate(-8deg)}
+.pol figure:nth-child(2){left:28%;top:0;transform:rotate(4deg);z-index:1}
+.pol figure:nth-child(3){left:56%;top:30px;transform:rotate(-3deg)}
+.pol figure:hover{transform:rotate(0) scale(1.08);z-index:5}
+@media(max-width:520px){.pol{height:240px}.pol figure{width:48%}}
 </style>
 </head>
 <body>
@@ -48,16 +57,21 @@
         <div><span>Base ao vivo</span><b>Twitch · Kick</b></div>
         <div><span>Clipes</span><b>YouTube · TikTok</b></div>
         <div><span>Arma principal</span><b>Ryzen 9 + RTX 4060 Ti</b></div>
-        <div><span>Guilda</span><b>A comunidade</b></div>
+        <div><span>Guilda</span><b>Discord da comunidade</b></div>
       </div>
     </aside>
     <section class="bio">
       <h2>Ficha da jogadora</h2>
       <p>A Carol Gamer faz lives com gameplay, conversa e muita interação com quem está no chat. A ideia é simples: um lugar leve pra jogar junto, dar risada e fazer parte de uma comunidade que se diverte.</p>
       <p class="mute">Nas lives, o chat manda junto. Fora delas, os melhores momentos viram vídeos no YouTube e cortes no TikTok.</p>
+      <div class="pol reveal" aria-label="Fotos dos personagens">
+        <figure><img src="assets/img/civil-t.jpg" alt="Policial civil" loading="lazy"><figcaption>Polícia Civil</figcaption></figure>
+        <figure><img src="assets/img/mar-t.jpg" alt="Personagem no barco" loading="lazy" style="object-position:40% 50%"><figcaption>Alto-mar</figcaption></figure>
+        <figure><img src="assets/img/praia-t.jpg" alt="Personagem na praia" loading="lazy"><figcaption>Fim de tarde</figcaption></figure>
+      </div>
       <div class="quests">
         <h3>Missões para entrar na guilda</h3>
-        <div class="prog"><span>Progresso</span><span id="pct">0 / 4</span></div>
+        <div class="prog"><span>Progresso</span><span id="pct">0 / 5</span></div>
         <div class="bar"><i id="bar"></i></div>
         <div id="qs" style="margin-top:14px"></div>
       </div>
@@ -72,7 +86,8 @@ const Q=[
   ["q1","Seguir na Twitch","Ative as notificações pra saber quando a live começar.","twitch","+50 XP"],
   ["q2","Seguir na Kick","Mais um lugar pra acompanhar ao vivo.","kick","+50 XP"],
   ["q3","Inscrever-se no YouTube","Os melhores momentos ficam salvos lá.","youtube","+30 XP"],
-  ["q4","Seguir no TikTok","Cortes rápidos pra ver no intervalo.","tiktok","+20 XP"]
+  ["q4","Seguir no TikTok","Cortes rápidos pra ver no intervalo.","tiktok","+20 XP"],
+  ["q5","Entrar no Discord","O lugar pra marcar partida e jogar junto.","discord","+100 XP"]
 ];
 let done={};try{done=JSON.parse(localStorage.getItem("cg-quests")||"{}")}catch(e){}
 const box=document.getElementById("qs");
