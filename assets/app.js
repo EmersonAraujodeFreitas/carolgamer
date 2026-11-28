@@ -57,7 +57,7 @@ const pages=[["index.html","Início","home"],["canais.html","Canais","tv"],["set
 const here=(location.pathname.split("/").pop()||"index.html");
 const nav=document.createElement("header");
 nav.className="nav";
-nav.innerHTML=`<a class="brand" href="index.html"><img src="assets/carol.png" alt=""><span class="sig">Carol Gamer</span></a>
+nav.innerHTML=`<a class="brand" href="index.html"><img src="assets/carol-sm.webp" alt="" width="38" height="38"><span class="sig">Carol Gamer</span></a>
 <nav class="tabs" aria-label="Páginas">${pages.map(([h,t,i])=>`<a href="${h}" aria-label="${t}" title="${t}"${h===here?' aria-current="page"':''}>${UI[i]}<span>${t}</span></a>`).join("")}</nav>`;
 document.body.prepend(nav);
 const ft=document.createElement("footer");
@@ -73,12 +73,6 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
 
 
-/* fotos quase invisíveis no fundo */
-{const bp=document.createElement("div");bp.className="bgph";bp.setAttribute("aria-hidden","true");
- const pos=[[-4,6,30,-8],[30,-6,26,5],[62,10,30,-4],[8,52,28,6],[44,48,30,-7],[74,58,28,4]];
- const off=pages.findIndex(p=>p[0]===here);
- bp.innerHTML=pos.map((q,i)=>{const ph=PHOTOS[(i+Math.max(off,0))%PHOTOS.length];return `<img src="assets/img/${ph.k}-t.jpg" alt="" loading="lazy" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]}vw;--r:${q[3]}deg;animation-delay:${-i*7}s">`}).join("");
- document.body.prepend(bp)}
 /* ===== efeitos gamer ===== */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(RM)setTimeout(()=>document.querySelectorAll("svg").forEach(v=>v.pauseAnimations&&v.pauseAnimations()),50);
@@ -86,18 +80,28 @@ document.querySelectorAll("h1,h2").forEach(h=>{if(h.querySelector(".sig"))return
 /* tela de boot na primeira visita da sessão */
 try{if(!sessionStorage.getItem("cg-boot")&&!RM){sessionStorage.setItem("cg-boot","1");
   const b=document.createElement("div");b.className="boot";
-  b.innerHTML=`<div class="boot-in"><img src="assets/carol.png" alt=""><b class="sig">Carol Gamer</b><div class="boot-bar"><i></i></div><small>Carregando a resenha...</small></div>`;
-  document.body.append(b);b.addEventListener("click",()=>b.remove());setTimeout(()=>b.classList.add("out"),1500);setTimeout(()=>b.remove(),2100)}}catch(e){}
+  b.innerHTML=`<div class="boot-in"><img src="assets/carol.webp" alt=""><b class="sig">Carol Gamer</b><div class="boot-bar"><i></i></div><small>Carregando a resenha...</small></div>`;
+  document.body.append(b);b.addEventListener("click",()=>b.remove());setTimeout(()=>b.classList.add("out"),650);setTimeout(()=>b.remove(),1000)}}catch(e){}
 /* transição entre páginas */
 const wipe=document.createElement("div");wipe.className="wipe";document.body.append(wipe);
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||a.target||e.ctrlKey||e.metaKey||e.shiftKey)return;
-  const h=a.getAttribute("href");if(!/^[a-z]+\.html$/.test(h)||RM)return;e.preventDefault();wipe.classList.add("go");setTimeout(()=>location.href=h,320)});
+  const h=a.getAttribute("href");if(!/^[a-z]+\.html$/.test(h)||RM)return;e.preventDefault();wipe.classList.add("go");setTimeout(()=>location.href=h,140)});
 addEventListener("pageshow",()=>wipe.classList.remove("go"));
-/* partículas */
-if(!RM){const cv=document.createElement("canvas");cv.className="fx";document.body.prepend(cv);const x=cv.getContext("2d");let W,H,P=[];
-  const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(60,Math.round(W/22))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.35+.1,c:Math.random()<.5?"47,123,255":(Math.random()<.5?"123,60,255":"255,79,163")}))};
+/* pré-carrega a próxima página ao passar o mouse */
+const pf=new Set();document.addEventListener("pointerover",e=>{const a=e.target.closest("a[href$='.html']");if(!a)return;const h=a.getAttribute("href");if(pf.has(h))return;pf.add(h);const l=document.createElement("link");l.rel="prefetch";l.href=h;document.head.append(l)},{passive:true});
+/* ícones SVG animados: só animam quando visíveis; no menu, só a aba atual e a que está sob o mouse */
+setTimeout(()=>{
+  const io2=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(!v.pauseAnimations||v.dataset.hold)return;x.isIntersecting?v.unpauseAnimations():v.pauseAnimations()}));
+  document.querySelectorAll("svg.ani").forEach(v=>io2.observe(v));
+  document.querySelectorAll(".tabs a").forEach(a=>{const v=a.querySelector("svg");if(!v||a.hasAttribute("aria-current"))return;v.dataset.hold=1;v.pauseAnimations&&v.pauseAnimations();
+    a.addEventListener("mouseenter",()=>v.unpauseAnimations());a.addEventListener("mouseleave",()=>v.pauseAnimations())});
+},60);
+/* partículas leves */
+if(!RM&&innerWidth>700){const cv=document.createElement("canvas");cv.className="fx";document.body.prepend(cv);const x=cv.getContext("2d");let W,H,P=[],last=0;
+  const C=["rgba(47,123,255,.7)","rgba(123,60,255,.7)","rgba(255,79,163,.7)"];
+  const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:28},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.6,v:Math.random()*.5+.2,c:C[Math.random()*3|0]}))};
   rs();addEventListener("resize",rs);
-  (function loop(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(${p.c},.7)`;x.shadowBlur=8;x.shadowColor=`rgb(${p.c})`;x.fill()}requestAnimationFrame(loop)})()}
+  (function loop(t){requestAnimationFrame(loop);if(document.hidden||t-last<33)return;last=t;x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r*1.6,p.r*1.6)}})(0)}
 /* ===== detecção de live (Twitch via decapi.me, Kick via API pública) ===== */
 const LIVE={twitch:false,kick:false,title:"",game:"",checked:false};
 window.CG.LIVE=LIVE;
@@ -133,7 +137,7 @@ function render(){
   bar.hidden=!on;bar.style.top=(innerWidth>700?nav.offsetHeight:0)+"px";
   if(!on){bar.innerHTML="";return}
   const where=[LIVE.twitch&&"Twitch",LIVE.kick&&"Kick"].filter(Boolean).join(" e ");
-  bar.innerHTML=`<div class="lb-in"><span class="lb-av"><img src="assets/carol.png" alt=""></span>
+  bar.innerHTML=`<div class="lb-in"><span class="lb-av"><img src="assets/carol.webp" alt=""></span>
   <div class="lb-tx"><b><span class="lb-dot"></span>Carol Gamer está ao vivo agora na ${where}</b><small></small></div>
   <div class="row">${LIVE.twitch?`<a class="btn lb-go" href="${LINKS.twitch}" target="_blank" rel="noopener">${ICON.twitch}Assistir na Twitch</a>`:""}${LIVE.kick?`<a class="btn lb-go k" href="${LINKS.kick}" target="_blank" rel="noopener">${ICON.kick}Assistir na Kick</a>`:""}</div></div>`;
   bar.querySelector("small").textContent=[LIVE.game,LIVE.title].filter(Boolean).join(" · ");
@@ -143,7 +147,7 @@ function favLive(on){const l=document.querySelector("link[rel=icon]");if(!l)retu
   const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");
     x.save();x.beginPath();x.arc(32,32,30,0,7);x.clip();x.drawImage(im,0,0,64,64);x.restore();
     x.beginPath();x.arc(50,14,12,0,7);x.fillStyle="#ff2d55";x.fill();x.lineWidth=4;x.strokeStyle="#0b0614";x.stroke();
-    try{l.href=c.toDataURL()}catch(e){}};im.src="assets/carol.png"}
+    try{l.href=c.toDataURL()}catch(e){}};im.src="assets/carol.webp"}
 const start=()=>{check();setInterval(check,60000)};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else setTimeout(start,0);
 /* teclas 1-6 trocam de página, como atalhos de jogo */

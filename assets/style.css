@@ -13,8 +13,8 @@ LAYOUT: navegação fixa tipo HUD; cada página com composição própria
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Outfit",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
-  background-image:radial-gradient(900px 600px at 85% -10%,rgba(47,123,255,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(123,60,255,.25),transparent 60%);
-  background-attachment:fixed}
+  background-image:radial-gradient(900px 600px at 85% -10%,rgba(47,123,255,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(123,60,255,.25),transparent 60%),url("img/bg.webp");
+  background-size:auto,auto,cover;background-position:center;background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
 a{color:inherit}
@@ -26,11 +26,11 @@ h3{font-size:20px;margin:0}
 p{max-width:62ch}
 .mute{color:var(--mute)}
 main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 80px;animation:boot .6s ease-out both}
-@keyframes boot{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes boot{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* NAV HUD */
 .nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);
-  background:rgba(11,6,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  background:rgba(11,6,20,.94);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px "Chakra Petch",sans-serif}
 .brand img{width:38px;height:38px;border-radius:10px;border:2px solid var(--blue)}
 .brand b{color:var(--blue2)}
@@ -90,7 +90,7 @@ html{scrollbar-color:var(--vio) var(--bg)}
 canvas.fx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7}
 body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:38vh;z-index:0;pointer-events:none;
   background:linear-gradient(0deg,rgba(123,60,255,.28) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,rgba(47,123,255,.25) 1px,transparent 1px) 0 0/60px 100%;
-  transform:perspective(320px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(0deg,#000 10%,transparent 90%);-webkit-mask-image:linear-gradient(0deg,#000 10%,transparent 90%);animation:grid 3s linear infinite}
+  transform:perspective(320px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(0deg,#000 10%,transparent 90%);-webkit-mask-image:linear-gradient(0deg,#000 10%,transparent 90%)}
 @keyframes grid{to{background-position:0 40px,0 0}}
 /* cantos cortados */
 .btn{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);border-radius:0;position:relative;overflow:hidden;text-transform:uppercase;letter-spacing:.6px;font-size:14px}
@@ -117,34 +117,27 @@ body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:38vh;
 .boot img{width:96px;height:96px;border-radius:50%;border:3px solid var(--blue);box-shadow:0 0 40px var(--blue)}
 .boot b{font:400 clamp(30px,6vw,52px) "Russo One",sans-serif;letter-spacing:4px}
 .boot-bar{width:min(320px,70vw);height:8px;background:var(--line);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
-.boot-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--pink));animation:load 1.3s ease-out forwards}
+.boot-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--pink));animation:load .6s ease-out forwards}
 @keyframes load{from{width:0}to{width:100%}}
 .boot small{font:600 14px "Chakra Petch",sans-serif;color:var(--mute);letter-spacing:2px;text-transform:uppercase}
 .wipe{position:fixed;inset:0;z-index:90;pointer-events:none;background:linear-gradient(110deg,var(--blue),var(--vio) 50%,var(--pink));clip-path:polygon(0 0,0 0,0 100%,0 100%);transition:clip-path .32s cubic-bezier(.7,0,.3,1)}
 .wipe.go{clip-path:polygon(0 0,115% 0,100% 100%,0 100%)}
-main{animation:boot2 .6s ease-out both}
-@keyframes boot2{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+main{animation:boot2 .35s ease-out both}
+@keyframes boot2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 footer{background:rgba(7,4,14,.8)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
 
-/* fundo com fotos */
-.bgph{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 45%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 90% 80% at 50% 45%,#000 30%,transparent 85%)}
-.bgph img{position:absolute;aspect-ratio:4/5;object-fit:cover;opacity:.075;filter:grayscale(.4) blur(1.5px) contrast(1.1);mix-blend-mode:screen;border-radius:4px;transform:rotate(var(--r));animation:drift 40s ease-in-out infinite alternate}
-@keyframes drift{to{transform:rotate(calc(var(--r)*-1)) translateY(-26px) scale(1.04)}}
-@media(max-width:700px){.bgph img{width:46vw!important;opacity:.06}}
-@media(prefers-reduced-motion:reduce){.bgph img{animation:none}}
 
 /* assinatura */
 .sig{font-family:"Allura",cursive;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.1;display:inline-block;padding:0 .18em .05em .08em;
   background:linear-gradient(100deg,#bcd6ff 0%,var(--blue2) 25%,var(--blue) 45%,#b07bff 70%,var(--pink) 100%);background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 10px rgba(47,123,255,.55)) drop-shadow(0 0 26px rgba(255,79,163,.25));
-  animation:write 1.8s cubic-bezier(.6,0,.2,1) both,shine 6s ease-in-out 1.8s infinite alternate}
+  text-shadow:none;filter:drop-shadow(0 0 10px rgba(47,123,255,.5));
+  animation:write 1.4s cubic-bezier(.6,0,.2,1) both}
 @keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -10% -20% 0)}}
 @keyframes shine{to{background-position:100% 0}}
 .brand{gap:12px}
-.brand .sig{font-size:34px;animation-duration:1.2s,6s}
+.brand .sig{font-size:34px;animation-duration:1s}
 .sig.sm{font-size:22px;animation:none;filter:none}
 .boot .sig{font-size:clamp(56px,11vw,100px);letter-spacing:0}
 @media(prefers-reduced-motion:reduce){.sig{animation:none}}
@@ -171,3 +164,6 @@ button:hover .ui-l{animation:nl .6s ease-in-out infinite}button:hover .ui-r{anim
 .dc-fab svg{animation:hop 2.4s ease-in-out infinite}
 [data-icon] svg{flex:none}
 @media(prefers-reduced-motion:reduce){.ani *{animation:none}.btn:hover svg,.dc-fab svg{animation:none}}
+
+/* desempenho */
+footer{content-visibility:auto;contain-intrinsic-size:auto 90px}

@@ -5,7 +5,7 @@
 <title>Carol Gamer</title>
 <meta name="description" content="Carol Gamer — lives na Twitch e Kick, vídeos no YouTube e TikTok.">
 <link rel="icon" href="assets/carol.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Allura&family=Russo+One&family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Allura&family=Russo+One&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:calc(100vh - 220px)}
@@ -79,9 +79,9 @@ main{overflow-x:clip}
       <p class="press"><span data-ui="pad"></span> PRESS START — use as teclas <kbd>1</kbd>–<kbd>6</kbd> para trocar de tela</p>
     </div>
     <div class="holo">
-      <div class="fan a" aria-hidden="true"><img class="photo" src="assets/img/civil-t.jpg" alt=""></div><div class="fan b" aria-hidden="true"><img class="photo" src="assets/img/cientifica-t.jpg" alt=""></div>
+      <div class="fan a" aria-hidden="true"><img class="photo" src="assets/img/civil-t.webp" alt=""></div><div class="fan b" aria-hidden="true"><img class="photo" src="assets/img/cientifica-t.webp" alt=""></div>
       <div class="card hud-f" id="card">
-        <img src="assets/carol.png" alt="Avatar da Carol Gamer">
+        <img src="assets/carol.webp" alt="Avatar da Carol Gamer">
         <div class="meta"><div><b class="sig" style="font-size:38px">Carol Gamer</b><br><span>@carolgamerof</span></div><span class="lvl" id="lvl">PLAYER 1</span></div>
         <div class="shine"></div>
       </div>
@@ -92,7 +92,7 @@ main{overflow-x:clip}
     <span>Ryzen 9 5900XT</span><i data-ui="gem"></i><span>RTX 4060 Ti 8GB</span><i data-ui="gem"></i><span>64GB Corsair Vengeance</span><i data-ui="gem"></i><span>Odyssey G30 144Hz</span><i data-ui="gem"></i><span>Fifine AM8</span><i data-ui="gem"></i><span>Logitech C920e</span><i data-ui="gem"></i>
   </div></div>
   <section class="wide reveal">
-    <img id="par" src="assets/img/mar.jpg" alt="Personagem da Carol de braços abertos na proa de um barco em alto-mar">
+    <img id="par" src="assets/img/mar.webp" alt="Personagem da Carol de braços abertos na proa de um barco em alto-mar">
     <div class="txt">
       <h2>Cada live é uma história nova</h2>
       <p>Da viatura da Polícia Civil a um passeio de barco em alto-mar: na live da Carol, o roteiro quem escreve é o chat.</p>
@@ -101,10 +101,10 @@ main{overflow-x:clip}
   </section>
   <div class="sec-h reveal"><h2>Personagens</h2></div>
   <div class="mosaic reveal">
-    <div class="tile"><img class="photo" src="assets/img/civil.jpg" alt="Policial civil com óculos redondos" loading="lazy"><span>Polícia Civil<small>Plantão na delegacia</small></span></div>
-    <div class="tile"><img class="photo" src="assets/img/cientifica-t.jpg" alt="Perita da Polícia Científica" loading="lazy"><span>Polícia Científica<small>Perícia em campo</small></span></div>
-    <div class="tile"><img class="photo" src="assets/img/cidade-t.jpg" alt="Personagem com óculos escuros na cidade" loading="lazy"><span>Dia na cidade<small>Estilo próprio</small></span></div>
-    <div class="tile"><img class="photo" src="assets/img/praia-t.jpg" alt="Personagem de óculos rosados na praia" loading="lazy" style="object-position:50% 30%"><span>Fim de tarde<small>Pausa no RP</small></span></div>
+    <div class="tile"><img class="photo" src="assets/img/civil.webp" alt="Policial civil com óculos redondos" loading="lazy"><span>Polícia Civil<small>Plantão na delegacia</small></span></div>
+    <div class="tile"><img class="photo" src="assets/img/cientifica-t.webp" alt="Perita da Polícia Científica" loading="lazy"><span>Polícia Científica<small>Perícia em campo</small></span></div>
+    <div class="tile"><img class="photo" src="assets/img/cidade-t.webp" alt="Personagem com óculos escuros na cidade" loading="lazy"><span>Dia na cidade<small>Estilo próprio</small></span></div>
+    <div class="tile"><img class="photo" src="assets/img/praia-t.webp" alt="Personagem de óculos rosados na praia" loading="lazy" style="object-position:50% 30%"><span>Fim de tarde<small>Pausa no RP</small></span></div>
     <a href="setup.html" style="display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--vio))"><span style="position:static;text-align:center"><span data-ui="chip" style="font-size:40px;display:block;margin-bottom:6px"></span>Conheça o setup<small style="color:#e9e2ff">Ryzen 9 · RTX 4060 Ti · 64GB</small></span></a>
   </div>
 </main>
@@ -117,7 +117,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     c.style.transform=`rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*16}deg)`;c.style.setProperty("--sx",x*100+"%");c.style.setProperty("--sy",y*100+"%")});
   c.parentElement.addEventListener("pointerleave",()=>{c.style.transform=""});
   const par=document.getElementById("par");
-  addEventListener("scroll",()=>{const r=par.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)par.style.transform=`translateY(${(r.top/innerHeight)*-40}px)`},{passive:true});
+  let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const r=par.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)par.style.transform=`translate3d(0,${(r.top/innerHeight)*-40}px,0)`})},{passive:true});
 }
 }
 </script>
