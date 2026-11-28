@@ -144,8 +144,8 @@ function render(){
   <div class="row">${LIVE.twitch?`<a class="btn lb-go" href="${LINKS.twitch}" target="_blank" rel="noopener">${ICON.twitch}Assistir na Twitch</a>`:""}${LIVE.kick?`<a class="btn lb-go k" href="${LINKS.kick}" target="_blank" rel="noopener">${ICON.kick}Assistir na Kick</a>`:""}<a class="btn lb-go px" href="${LINKS.livepix}" target="_blank" rel="noopener">${ICON.livepix}Mandar mensagem</a></div></div>`;
   bar.querySelector("small").textContent=[LIVE.game,LIVE.title].filter(Boolean).join(" · ");
 }
-function favLive(on){const l=document.querySelector("link[rel=icon]");if(!l)return;
-  if(!on){l.href="assets/carol.png";return}
+function favLive(on){const l=document.querySelector("link[rel=icon][sizes='32x32']")||document.querySelector("link[rel=icon]");if(!l)return;
+  if(!on){l.href="assets/favicon-32.png";return}
   const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");
     x.save();x.beginPath();x.arc(32,32,30,0,7);x.clip();x.drawImage(im,0,0,64,64);x.restore();
     x.beginPath();x.arc(50,14,12,0,7);x.fillStyle="#ff2d55";x.fill();x.lineWidth=4;x.strokeStyle="#0b0614";x.stroke();
