@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup · Carol Gamer</title>
+<link rel="icon" href="assets/carol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.inv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.rig{position:relative;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,#160d2a,#0d0819);overflow:hidden}
+.rig svg{display:block;width:100%;height:auto}
+.part{cursor:pointer;transition:filter .2s,opacity .2s}
+.part.dim{opacity:.35}
+.part.on{filter:drop-shadow(0 0 10px var(--blue)) drop-shadow(0 0 22px var(--blue))}
+.info{margin:0 16px 16px;padding:14px 16px;border-radius:14px;background:rgba(11,6,20,.85);backdrop-filter:blur(8px);border:1px solid var(--line)}
+.info small{font:600 13px "Chakra Petch",sans-serif;color:var(--r,var(--blue2))}
+.info b{display:block;font:700 20px "Chakra Petch",sans-serif}
+.info span{color:var(--mute);font-size:15px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slot{all:unset;cursor:pointer;position:relative;padding:14px 14px 14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);min-height:44px;transition:.2s;overflow:hidden}
+.slot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--r)}
+.slot small{font:600 13px "Chakra Petch",sans-serif;color:var(--mute);display:block}
+.slot b{font:600 16px "Chakra Petch",sans-serif;line-height:1.25;display:block;margin-top:2px}
+.slot em{font-style:normal;font-size:13px;color:var(--r)}
+.slot:hover,.slot[aria-pressed=true]{border-color:var(--r);background:linear-gradient(90deg,color-mix(in srgb,var(--r) 16%,var(--card)),var(--card))}
+.slot:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:28px 0 0}
+.sum div{padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(26,16,48,.5)}
+.sum b{font:700 clamp(24px,3vw,32px) "Chakra Petch",sans-serif;display:block;color:var(--blue2)}
+.sum span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.inv{grid-template-columns:1fr}}
+@media(max-width:520px){.slots{grid-template-columns:1fr}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+  <h2>Inventário da jogadora</h2>
+  <p class="mute">O equipamento que roda as lives. Toque num item da lista ou numa peça do desenho para ver os detalhes.</p>
+  <div class="inv">
+    <div class="rig">
+      <svg viewBox="0 0 600 440" role="img" aria-label="Desenho do setup: monitor, gabinete, microfone e webcam">
+        <defs>
+          <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity=".35"/><stop offset="1" stop-color="#7b3cff" stop-opacity=".25"/></linearGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1660"/><stop offset=".6" stop-color="#16348a"/><stop offset="1" stop-color="#ff4fa3" stop-opacity=".6"/></linearGradient>
+          <radialGradient id="fan"><stop offset="0" stop-color="#7fb2ff"/><stop offset=".6" stop-color="#7b3cff" stop-opacity=".6"/><stop offset="1" stop-color="#7b3cff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="0" y="360" width="600" height="80" fill="#1d1236"/><rect x="0" y="360" width="600" height="3" fill="#3c2a66"/>
+        <!-- monitor -->
+        <g class="part" data-id="monitor">
+          <rect x="40" y="70" width="300" height="180" rx="10" fill="#0a0612" stroke="#3c2a66" stroke-width="3"/>
+          <rect x="50" y="80" width="280" height="160" rx="4" fill="url(#scr)"/>
+          <path d="M60 220 L130 160 L170 190 L240 120 L320 200 L320 230 L60 230Z" fill="#0b0614" opacity=".55"/>
+          <circle cx="280" cy="115" r="16" fill="#ff4fa3" opacity=".7"/>
+          <rect x="175" y="250" width="30" height="80" fill="#140b24"/><rect x="130" y="328" width="120" height="14" rx="6" fill="#140b24" stroke="#3c2a66"/>
+        </g>
+        <!-- webcam -->
+        <g class="part" data-id="webcam"><rect x="160" y="50" width="60" height="22" rx="10" fill="#1a1030" stroke="#3c2a66" stroke-width="2"/><circle cx="190" cy="61" r="7" fill="#2f7bff"/><circle cx="190" cy="61" r="3" fill="#0b0614"/></g>
+        <!-- mic -->
+        <g class="part" data-id="mic">
+          <path d="M20 30 L80 30 L80 46" fill="none" stroke="#3c2a66" stroke-width="5"/>
+          <rect x="66" y="44" width="28" height="58" rx="14" fill="#1a1030" stroke="#7b3cff" stroke-width="2"/>
+          <path d="M70 60h20M70 70h20M70 80h20" stroke="#7b3cff" stroke-opacity=".6"/>
+        </g>
+        <!-- gabinete -->
+        <g class="part" data-id="gabinete">
+          <rect x="380" y="90" width="180" height="265" rx="10" fill="#0d0819" stroke="#3c2a66" stroke-width="3"/>
+          <rect x="390" y="100" width="160" height="245" rx="6" fill="url(#gl)"/>
+        </g>
+        <g class="part" data-id="placa"><rect x="400" y="112" width="110" height="150" rx="4" fill="#120a22" stroke="#2f7bff" stroke-opacity=".5"/></g>
+        <g class="part" data-id="cpu"><rect x="430" y="130" width="40" height="40" rx="4" fill="#1a1030" stroke="#7fb2ff"/><text x="450" y="155" text-anchor="middle" font-size="10" fill="#7fb2ff" font-family="Chakra Petch">R9</text></g>
+        <g class="part" data-id="ram"><rect x="482" y="122" width="5" height="58" fill="#ff4fa3"/><rect x="490" y="122" width="5" height="58" fill="#ff4fa3"/><rect x="498" y="122" width="5" height="58" fill="#7b3cff"/><rect x="506" y="122" width="5" height="58" fill="#7b3cff"/></g>
+        <g class="part" data-id="gpu"><rect x="402" y="205" width="140" height="30" rx="4" fill="#1a1030" stroke="#7fb2ff"/><circle cx="440" cy="220" r="11" fill="url(#fan)"/><circle cx="500" cy="220" r="11" fill="url(#fan)"/></g>
+        <g class="part" data-id="cooler"><circle cx="527" cy="140" r="16" fill="url(#fan)"/><circle cx="527" cy="180" r="16" fill="url(#fan)"/><circle cx="527" cy="140" r="16" fill="none" stroke="#2f7bff"/><circle cx="527" cy="180" r="16" fill="none" stroke="#2f7bff"/></g>
+        <g class="part" data-id="fonte"><rect x="400" y="290" width="140" height="45" rx="4" fill="#120a22" stroke="#3c2a66"/><text x="470" y="318" text-anchor="middle" font-size="12" fill="#b4a7d6" font-family="Chakra Petch">850W</text></g>
+      </svg>
+      <div class="info" id="info"><small>Selecione uma peça</small><b>Setup completo</b><span>9 itens equipados</span></div>
+    </div>
+    <div>
+      <div class="slots" id="slots"></div>
+      <div class="legend"><span><i style="background:#ffb020"></i>Lendário</span><span><i style="background:#b46bff"></i>Épico</span><span><i style="background:#2f7bff"></i>Raro</span></div>
+    </div>
+  </div>
+  <div class="sum">
+    <div><b>12 núcleos</b><span>Ryzen 9 5900XT</span></div>
+    <div><b>64GB</b><span>de memória RAM</span></div>
+    <div><b>144Hz</b><span>no monitor</span></div>
+    <div><b>850W</b><span>de fonte</span></div>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+{
+const R={L:["Lendário","#ffb020"],E:["Épico","#b46bff"],R:["Raro","#2f7bff"]};
+const ITEMS=[
+  {id:"cpu",t:"Processador",n:"AMD Ryzen 9 5900XT",r:"L",d:"Segura o jogo, a transmissão e tudo aberto ao mesmo tempo."},
+  {id:"gpu",t:"Placa de vídeo",n:"RTX 4060 Ti Eagle 8GB",r:"L",d:"Gráficos e encoder de vídeo para as lives."},
+  {id:"placa",t:"Placa-mãe",n:"MSI MPG B550 Gaming Plus",r:"E",d:"A base que conecta todas as peças."},
+  {id:"ram",t:"Memória RAM",n:"64GB Corsair Vengeance LPX (4x16GB)",r:"L",d:"Memória de sobra para jogo, OBS e navegador."},
+  {id:"cooler",t:"Water cooler",n:"Segotep Beiced",r:"R",d:"Mantém o processador frio nas lives longas."},
+  {id:"fonte",t:"Fonte",n:"XPG Kyber 850W",r:"E",d:"Energia estável para o setup inteiro."},
+  {id:"gabinete",t:"Gabinete",n:"Rise Mode Galaxy Glass",r:"R",d:"Vidro lateral para mostrar o setup."},
+  {id:"monitor",t:"Monitor",n:"Samsung Odyssey G30 144Hz",r:"E",d:"Imagem fluida a 144Hz."},
+  {id:"mic",t:"Microfone",n:"Fifine XLR AM8",r:"E",d:"A voz que chega limpa no chat."},
+  {id:"webcam",t:"Webcam",n:"Logitech C920e HD 1080p",r:"R",d:"A câmera da live, em Full HD."}
+];
+const slots=document.getElementById("slots"),info=document.getElementById("info");
+document.querySelector("#info span").textContent=ITEMS.length+" itens equipados";
+slots.innerHTML=ITEMS.map(i=>`<button class="slot" data-id="${i.id}" aria-pressed="false" style="--r:${R[i.r][1]}"><small>${i.t}</small><b>${i.n}</b><em>${R[i.r][0]}</em></button>`).join("");
+function pick(id){
+  const it=ITEMS.find(i=>i.id===id);if(!it)return;
+  document.querySelectorAll(".slot").forEach(s=>s.setAttribute("aria-pressed",s.dataset.id===id));
+  document.querySelectorAll(".part").forEach(p=>{p.classList.toggle("on",p.dataset.id===id);p.classList.toggle("dim",p.dataset.id!==id&&!["gabinete","placa"].includes(p.dataset.id))});
+  info.style.setProperty("--r",R[it.r][1]);
+  info.innerHTML="";const s=document.createElement("small"),b=document.createElement("b"),d=document.createElement("span");
+  s.textContent=it.t+" · "+R[it.r][0];b.textContent=it.n;d.textContent=it.d;info.append(s,b,d);
+}
+slots.addEventListener("click",e=>{const b=e.target.closest(".slot");if(b)pick(b.dataset.id)});
+document.querySelector(".rig svg").addEventListener("click",e=>{const p=e.target.closest(".part");if(p)pick(p.dataset.id)});
+}
+</script>
+</body>
+</html>

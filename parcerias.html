@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcerias · Carol Gamer</title>
+<link rel="icon" href="assets/carol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.modes{display:grid;gap:12px;margin:22px 0}
+.mode{position:relative;display:block;cursor:pointer;padding:18px 18px 18px 62px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:.2s}
+.mode input{position:absolute;opacity:0}
+.mode .d{position:absolute;left:18px;top:18px;display:flex;gap:3px}
+.mode .d i{width:6px;height:22px;border-radius:2px;background:var(--line)}
+.mode .d i.f{background:var(--c)}
+.mode b{font:700 18px "Chakra Petch",sans-serif;display:block}
+.mode span{color:var(--mute);font-size:15px}
+.mode:has(input:checked){border-color:var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 15%,var(--card)),var(--card));box-shadow:0 0 24px color-mix(in srgb,var(--c) 25%,transparent)}
+.mode:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+form{padding:24px;border-radius:20px;border:1px solid var(--line);background:rgba(26,16,48,.7)}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font:600 15px "Chakra Petch",sans-serif}
+input[type=text],textarea{font:16px "Outfit",sans-serif;color:var(--ink);background:#0d0819;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.out{display:none;margin-top:18px;padding:16px;border-radius:14px;background:#0d0819;border:1px dashed var(--blue)}
+.out.show{display:block}
+.out pre{white-space:pre-wrap;font:14px/1.5 "Outfit",sans-serif;margin:0 0 12px;color:#d9d0f3}
+.err{color:var(--pink);font-size:14px;min-height:20px}
+@media(max-width:860px){.brief{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brief">
+    <section>
+      <h2>Missão: parceria</h2>
+      <p class="mute">Marcas, lojas, servidores e eventos que querem aparecer pra comunidade da Carol. Escolha o tipo de missão e monte sua proposta ao lado.</p>
+      <div class="modes" id="modes">
+        <label class="mode" style="--c:#2f7bff"><input type="radio" name="tipo" value="Divulgação avulsa" checked><span class="d"><i class="f"></i><i></i><i></i></span><b>Divulgação avulsa</b><span>Menção ou aparição em uma live ou vídeo específico.</span></label>
+        <label class="mode" style="--c:#b46bff"><input type="radio" name="tipo" value="Parceria contínua"><span class="d"><i class="f"></i><i class="f"></i><i></i></span><b>Parceria contínua</b><span>Presença recorrente no conteúdo, no formato que combinar.</span></label>
+        <label class="mode" style="--c:#ff4fa3"><input type="radio" name="tipo" value="Evento ou campanha"><span class="d"><i class="f"></i><i class="f"></i><i class="f"></i></span><b>Evento ou campanha</b><span>Live especial, lançamento ou ação com a comunidade.</span></label>
+      </div>
+    </section>
+    <form id="form" novalidate>
+      <div class="f"><label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name"></div>
+      <div class="f"><label for="marca">Marca, loja ou servidor</label><input type="text" id="marca"></div>
+      <div class="f"><label for="contato">Seu contato (WhatsApp ou e-mail)</label><input type="text" id="contato"></div>
+      <div class="f"><label for="msg">Mensagem</label><textarea id="msg" placeholder="Conte a ideia da parceria"></textarea></div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn main" type="submit">Montar proposta</button>
+      <div class="out" id="out">
+        <pre id="txt"></pre>
+        <div class="row"><button class="btn" type="button" id="copy">Copiar mensagem</button><a class="btn" data-link="twitch" data-icon="twitch">Enviar pela Twitch</a></div>
+        <p class="mute" style="font-size:14px;margin:12px 0 0">Copie e envie por mensagem direta em qualquer rede da Carol.</p>
+      </div>
+    </form>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=k=>$(k).value.trim();
+  if(!v("nome")||!v("contato")){$("err").textContent="Preencha pelo menos seu nome e um contato.";return}
+  $("err").textContent="";
+  const tipo=document.querySelector("input[name=tipo]:checked").value;
+  $("txt").textContent=`Olá, Carol! Sou ${v("nome")}${v("marca")?" ("+v("marca")+")":""}.\nTipo de proposta: ${tipo}\n\n${v("msg")||"Gostaria de conversar sobre uma parceria."}\n\nContato: ${v("contato")}`;
+  $("out").classList.add("show");
+});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("txt").textContent);$("copy").textContent="Copiado!"}catch(_){$("copy").textContent="Selecione e copie o texto"}setTimeout(()=>$("copy").textContent="Copiar mensagem",2000)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobre · Carol Gamer</title>
+<link rel="icon" href="assets/carol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.sheet{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.id{position:relative;border-radius:22px;padding:22px;background:linear-gradient(170deg,#24164a,#100920);border:1px solid #3c2a66;text-align:center}
+.ring{width:190px;height:190px;margin:6px auto 16px;border-radius:50%;padding:5px;background:conic-gradient(var(--blue),var(--vio),var(--pink),var(--blue));animation:spin 8s linear infinite}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid #120a22;animation:spin 8s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.id h3{font-size:28px}
+.id .at{color:var(--mute);margin:2px 0 16px}
+.attr{display:grid;gap:8px;text-align:left}
+.attr div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:rgba(11,6,20,.55);font-size:15px}
+.attr span{color:var(--mute)}
+.attr b{font-family:"Chakra Petch",sans-serif;text-align:right}
+.bio p{font-size:18px}
+.quests{margin-top:32px}
+.quests h3{font-size:22px;margin-bottom:14px}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
+.q input{appearance:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--blue);cursor:pointer;display:grid;place-items:center;margin:0}
+.q input:checked{background:var(--blue)}
+.q input:checked::after{content:"✓";color:#fff;font-weight:700}
+.q label{cursor:pointer}
+.q label b{display:block;font:600 17px "Chakra Petch",sans-serif}
+.q label small{color:var(--mute);font-size:14px}
+.q .xp{font:700 14px "Chakra Petch",sans-serif;color:var(--pink);white-space:nowrap}
+.q a{color:var(--blue2)}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .4s}
+.prog{display:flex;justify-content:space-between;font:600 14px "Chakra Petch",sans-serif;color:var(--mute)}
+@media(max-width:820px){.sheet{grid-template-columns:1fr}.id{max-width:420px;width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sheet">
+    <aside class="id">
+      <div class="ring"><img src="assets/carol.png" alt="Avatar da Carol Gamer"></div>
+      <h3>Carol Gamer</h3>
+      <p class="at">@carolgamerof</p>
+      <div class="attr">
+        <div><span>Classe</span><b>Streamer</b></div>
+        <div><span>Base ao vivo</span><b>Twitch · Kick</b></div>
+        <div><span>Clipes</span><b>YouTube · TikTok</b></div>
+        <div><span>Arma principal</span><b>Ryzen 9 + RTX 4060 Ti</b></div>
+        <div><span>Guilda</span><b>A comunidade</b></div>
+      </div>
+    </aside>
+    <section class="bio">
+      <h2>Ficha da jogadora</h2>
+      <p>A Carol Gamer faz lives com gameplay, conversa e muita interação com quem está no chat. A ideia é simples: um lugar leve pra jogar junto, dar risada e fazer parte de uma comunidade que se diverte.</p>
+      <p class="mute">Nas lives, o chat manda junto. Fora delas, os melhores momentos viram vídeos no YouTube e cortes no TikTok.</p>
+      <div class="quests">
+        <h3>Missões para entrar na guilda</h3>
+        <div class="prog"><span>Progresso</span><span id="pct">0 / 4</span></div>
+        <div class="bar"><i id="bar"></i></div>
+        <div id="qs" style="margin-top:14px"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+{
+const {LINKS}=window.CG;
+const Q=[
+  ["q1","Seguir na Twitch","Ative as notificações pra saber quando a live começar.","twitch","+50 XP"],
+  ["q2","Seguir na Kick","Mais um lugar pra acompanhar ao vivo.","kick","+50 XP"],
+  ["q3","Inscrever-se no YouTube","Os melhores momentos ficam salvos lá.","youtube","+30 XP"],
+  ["q4","Seguir no TikTok","Cortes rápidos pra ver no intervalo.","tiktok","+20 XP"]
+];
+let done={};try{done=JSON.parse(localStorage.getItem("cg-quests")||"{}")}catch(e){}
+const box=document.getElementById("qs");
+box.innerHTML=Q.map(([id,t,d,k,xp])=>`<div class="q"><input type="checkbox" id="${id}"${done[id]?" checked":""}><label for="${id}"><b>${t}</b><small>${d} <a href="${LINKS[k]}" target="_blank" rel="noopener">Abrir</a></small></label><span class="xp">${xp}</span></div>`).join("");
+function upd(){const n=Q.filter(q=>document.getElementById(q[0]).checked).length;document.getElementById("pct").textContent=n+" / "+Q.length+(n===Q.length?" · Guilda completa!":"");document.getElementById("bar").style.width=(n/Q.length*100)+"%"}
+box.addEventListener("change",e=>{done[e.target.id]=e.target.checked;try{localStorage.setItem("cg-quests",JSON.stringify(done))}catch(_){}upd()});
+upd();
+}
+</script>
+</body>
+</html>

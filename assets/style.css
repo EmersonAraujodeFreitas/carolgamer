@@ -1,0 +1,54 @@
+/*
+VOICE: brincalhona e confiante, de streamer — cada página é uma "tela" de jogo diferente
+IDEA: o site funciona como o menu de um game: início, seleção de canal, inventário do setup, ficha da jogadora, missão de parceria
+PICTURE: o avatar da Carol em um cartão holográfico; o PC desenhado em SVG como inventário
+COLOUR and TYPE: noite violeta #0b0614, azul elétrico do cabelo #2f7bff, violeta #7b3cff, acento rosa #ff4fa3; Chakra Petch + Outfit
+LAYOUT: navegação fixa tipo HUD; cada página com composição própria
+*/
+:root{
+  --bg:#0b0614;--bg2:#140b24;--card:#1a1030;--line:#2e1f4d;
+  --ink:#f3eefe;--mute:#b4a7d6;--blue:#2f7bff;--blue2:#7fb2ff;--vio:#7b3cff;--pink:#ff4fa3;
+  --twitch:#9146ff;--yt:#ff3b3b;--tt:#25f4ee;--kick:#53fc18;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Outfit",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background-image:radial-gradient(900px 600px at 85% -10%,rgba(47,123,255,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(123,60,255,.25),transparent 60%);
+  background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+a{color:inherit}
+h1,h2,h3,.hud{font-family:"Chakra Petch",sans-serif}
+h1{font-size:clamp(40px,7vw,84px);line-height:1;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:0}
+p{max-width:62ch}
+.mute{color:var(--mute)}
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 80px;animation:boot .6s ease-out both}
+@keyframes boot{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* NAV HUD */
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);
+  background:rgba(11,6,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px "Chakra Petch",sans-serif}
+.brand img{width:38px;height:38px;border-radius:10px;border:2px solid var(--blue)}
+.brand b{color:var(--blue2)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tabs a{text-decoration:none;padding:10px 14px;border-radius:10px;font:600 15px "Chakra Petch",sans-serif;color:var(--mute);min-height:44px;display:flex;align-items:center;gap:8px;transition:.2s}
+.tabs a:hover{color:var(--ink);background:var(--card)}
+.tabs a[aria-current]{color:var(--ink);background:linear-gradient(135deg,var(--blue),var(--vio));box-shadow:0 0 18px rgba(47,123,255,.45)}
+.tabs .k{font-size:12px;opacity:.6}
+@media(max-width:700px){.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.tabs a{flex:none}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;text-decoration:none;font:600 16px "Chakra Petch",sans-serif;border:1px solid var(--line);background:var(--card);transition:.2s;cursor:pointer;color:var(--ink)}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue)}
+.btn.main{background:linear-gradient(135deg,var(--blue),var(--vio));border:0;box-shadow:0 8px 30px rgba(47,123,255,.35)}
+.btn svg{width:20px;height:20px}
+.btn:focus-visible,.tabs a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px max(5vw,16px);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;color:var(--mute);font-size:14px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
