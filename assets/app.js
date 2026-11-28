@@ -29,7 +29,7 @@ nav.innerHTML=`<a class="brand" href="index.html"><img src="assets/carol.png" al
 <nav class="tabs" aria-label="Páginas">${pages.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join("")}</nav>`;
 document.body.prepend(nav);
 const ft=document.createElement("footer");
-ft.innerHTML=`<span>© ${new Date().getFullYear()} Carol Gamer — todos os direitos reservados.<br>Site produzido por <a class="dlm" href="https://dlmstore.com.br" target="_blank" rel="noopener">Delmondes Store</a></span>
+ft.innerHTML=`<span>© ${new Date().getFullYear()} Carol Gamer — todos os direitos reservados.<br>Site produzido por <a class="dlm" href="https://delmondesstore.squareweb.app/" target="_blank" rel="noopener">Delmondes Store</a></span>
 <span class="row">${Object.keys(LINKS).map(k=>`<a href="${LINKS[k]}" target="_blank" rel="noopener">${({twitch:"Twitch",youtube:"YouTube",tiktok:"TikTok",kick:"Kick",discord:"Discord"})[k]}</a>`).join(" · ")}</span>`;
 document.body.append(ft);
 const dc=document.createElement("a");dc.className="dc-fab";dc.href=LINKS.discord;dc.target="_blank";dc.rel="noopener";dc.innerHTML=ICON.discord+"<span>Jogar junto no Discord</span>";dc.setAttribute("aria-label","Entrar no Discord da comunidade");document.body.append(dc);
@@ -39,6 +39,13 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
 
+
+/* fotos quase invisíveis no fundo */
+{const bp=document.createElement("div");bp.className="bgph";bp.setAttribute("aria-hidden","true");
+ const pos=[[-4,6,30,-8],[30,-6,26,5],[62,10,30,-4],[8,52,28,6],[44,48,30,-7],[74,58,28,4]];
+ const off=pages.findIndex(p=>p[0]===here);
+ bp.innerHTML=pos.map((q,i)=>{const ph=PHOTOS[(i+Math.max(off,0))%PHOTOS.length];return `<img src="assets/img/${ph.k}-t.jpg" alt="" loading="lazy" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]}vw;--r:${q[3]}deg;animation-delay:${-i*7}s">`}).join("");
+ document.body.prepend(bp)}
 /* ===== efeitos gamer ===== */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll("h1,h2").forEach(h=>{h.classList.add("gl");h.dataset.text=h.textContent});
