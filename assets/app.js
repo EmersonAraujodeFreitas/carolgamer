@@ -25,11 +25,11 @@ const pages=[["index.html","Início","01"],["canais.html","Canais","02"],["setup
 const here=(location.pathname.split("/").pop()||"index.html");
 const nav=document.createElement("header");
 nav.className="nav";
-nav.innerHTML=`<a class="brand" href="index.html"><img src="assets/carol.png" alt="">Carol<b>Gamer</b></a>
+nav.innerHTML=`<a class="brand" href="index.html"><img src="assets/carol.png" alt=""><span class="sig">Carol Gamer</span></a>
 <nav class="tabs" aria-label="Páginas">${pages.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join("")}</nav>`;
 document.body.prepend(nav);
 const ft=document.createElement("footer");
-ft.innerHTML=`<span>© ${new Date().getFullYear()} Carol Gamer — todos os direitos reservados.<br>Site produzido por <a class="dlm" href="https://delmondesstore.squareweb.app/" target="_blank" rel="noopener">Delmondes Store</a></span>
+ft.innerHTML=`<span>© ${new Date().getFullYear()} <span class="sig sm">Carol Gamer</span> — todos os direitos reservados.<br>Site produzido por <a class="dlm" href="https://delmondesstore.squareweb.app/" target="_blank" rel="noopener">Delmondes Store</a></span>
 <span class="row">${Object.keys(LINKS).map(k=>`<a href="${LINKS[k]}" target="_blank" rel="noopener">${({twitch:"Twitch",youtube:"YouTube",tiktok:"TikTok",kick:"Kick",discord:"Discord"})[k]}</a>`).join(" · ")}</span>`;
 document.body.append(ft);
 const dc=document.createElement("a");dc.className="dc-fab";dc.href=LINKS.discord;dc.target="_blank";dc.rel="noopener";dc.innerHTML=ICON.discord+"<span>Jogar junto no Discord</span>";dc.setAttribute("aria-label","Entrar no Discord da comunidade");document.body.append(dc);
@@ -48,11 +48,11 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
  document.body.prepend(bp)}
 /* ===== efeitos gamer ===== */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll("h1,h2").forEach(h=>{h.classList.add("gl");h.dataset.text=h.textContent});
+document.querySelectorAll("h1,h2").forEach(h=>{if(h.querySelector(".sig"))return;h.classList.add("gl");h.dataset.text=h.textContent});
 /* tela de boot na primeira visita da sessão */
 try{if(!sessionStorage.getItem("cg-boot")&&!RM){sessionStorage.setItem("cg-boot","1");
   const b=document.createElement("div");b.className="boot";
-  b.innerHTML=`<div class="boot-in"><img src="assets/carol.png" alt=""><b class="gl" data-text="CAROL GAMER">CAROL GAMER</b><div class="boot-bar"><i></i></div><small>Carregando a resenha...</small></div>`;
+  b.innerHTML=`<div class="boot-in"><img src="assets/carol.png" alt=""><b class="sig">Carol Gamer</b><div class="boot-bar"><i></i></div><small>Carregando a resenha...</small></div>`;
   document.body.append(b);b.addEventListener("click",()=>b.remove());setTimeout(()=>b.classList.add("out"),1500);setTimeout(()=>b.remove(),2100)}}catch(e){}
 /* transição entre páginas */
 const wipe=document.createElement("div");wipe.className="wipe";document.body.append(wipe);
