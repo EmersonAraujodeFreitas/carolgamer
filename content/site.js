@@ -13,7 +13,7 @@ window.SITE={
   "blue2": "#7fb2ff",
   "vio": "#7b3cff",
   "pink": "#ff4fa3",
-  "sigFont": "Allura",
+  "sigFont": "Dancing Script",
   "particles": true,
   "grid": true,
   "boot": true,
@@ -294,12 +294,14 @@ window.SITE={
   ]
  },
  "city": {
-  "active": false,
-  "name": "",
-  "discord": "",
+  "active": true,
+  "name": "Vila Maria Roleplay",
+  "discord": "discord.gg/vilamariaroleplay",
   "description": "",
   "cover": "",
-  "keywords": [],
+  "keywords": [
+   "Vila Maria"
+  ],
   "manual": []
  }
 };
