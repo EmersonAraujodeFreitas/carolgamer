@@ -298,7 +298,7 @@ window.SITE={
   "name": "Vila Maria Roleplay",
   "discord": "discord.gg/vilamariaroleplay",
   "description": "",
-  "cover": "assets/uploads/img-mx0vxuas.webp",
+  "cover": "",
   "keywords": [
    "Vila Maria"
   ],
