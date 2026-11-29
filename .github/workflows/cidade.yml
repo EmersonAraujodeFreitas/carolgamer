@@ -5,7 +5,7 @@ on:
     - cron: "17 */6 * * *"
   push:
     branches: [main]
-    paths: ["content/site.js"]
+    paths: ["content/site.js", "content/refresh.txt"]
 permissions:
   contents: write
 concurrency:

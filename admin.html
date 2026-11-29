@@ -219,7 +219,7 @@ function render(){const P=document.getElementById("pane");UID=0;
    <div class="card2"><h3>Vídeos encontrados automaticamente <button class="btn" id="srch">Buscar vídeos agora</button></h3>
    <div class="note">A busca roda sozinha a cada 6 horas e sempre que você publica. Ela procura no YouTube (todo o canal) e na Twitch (se configurada) vídeos com o nome da cidade ou as palavras acima no título ou na descrição. O TikTok não permite busca automática: cole os links abaixo.</div>
    <div id="runst"></div>
-   ${CD&&CD.updated?`<p class="mute" style="margin:0">Última busca: ${esc(new Date(CD.updated).toLocaleString("pt-BR"))} · cidade “${esc(CD.city||"-")}” · ${CD.videos.length} vídeo(s)${CD.guild?` · Discord: ${esc(CD.guild.name)}`:""}</p>${(CD.notes||[]).map(n=>`<div class="note warn" style="margin:8px 0 0">${esc(n)}</div>`).join("")}<div class="vl">${CD.videos.slice(0,12).map(v=>`<div>${v.thumb?`<img src="${esc(v.thumb)}" alt="">`:""}<span>${esc(v.title)}</span><small class="mute">${esc(v.platform)}</small></div>`).join("")}</div>`:`<p class="mute">Ainda não houve busca.</p>`}</div>
+   ${CD&&CD.updated?`<p class="mute" style="margin:0">Última busca: ${esc(new Date(CD.updated).toLocaleString("pt-BR"))} · cidade “${esc(CD.city||"-")}” · ${CD.videos.length} vídeo(s)${CD.guild?` · Discord: ${esc(CD.guild.name)}`:""}</p>${(CD.notes||[]).map(n=>`<div class="note${/^(Twitch: busca automática desligada|YouTube: \d)/.test(n)?"":" warn"}" style="margin:8px 0 0">${esc(n)}</div>`).join("")}<div class="vl">${CD.videos.slice(0,12).map(v=>`<div>${v.thumb?`<img src="${esc(v.thumb)}" alt="">`:""}<span>${esc(v.title)}</span><small class="mute">${esc(v.platform)}</small></div>`).join("")}</div>`:`<p class="mute">Ainda não houve busca.</p>`}</div>
    <div class="card2"><h3>Vídeos escolhidos à mão <button class="sb" data-add="manual">+ Adicionar link</button></h3><p class="mute" style="margin-top:0">Cole links do TikTok, YouTube, Twitch ou Kick. Eles aparecem primeiro.</p>
    ${(C.manual||[]).map((m,i)=>`<div class="g2" style="margin-bottom:8px">${F(`city.manual.${i}.url`,"Link do vídeo",{type:"url"})}<div class="fld"><label>Título (opcional)</label><div class="row2"><input type="text" data-p="city.manual.${i}.title" value="${esc(m.title)}" style="flex:1;font:15px Outfit;color:var(--ink);background:#0d0819;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px"><button class="sb del" data-del="city.manual.${i}" aria-label="Remover">✕</button></div></div></div>`).join("")}</div>`},
   publicar:()=>{const files=Object.keys(PEND);return`<h2>Publicar</h2><p class="mute">Envia as alterações para o site. Ele atualiza sozinho em 1 a 2 minutos.</p>
@@ -282,8 +282,13 @@ async function makeOg(){const W=1200,H=630,c=document.createElement("canvas");c.
   let url;try{url=c.toDataURL("image/jpeg",.86)}catch(e){toast("Não foi possível gerar a imagem.",true);return}
   addFile("assets/og.jpg",url);document.getElementById("ogi").src=url;toast("Imagem de divulgação gerada")}
 /* busca de vídeos (GitHub Actions) */
-async function dispatch(){try{await gh(`/repos/${OWNER}/${REPO}/actions/workflows/cidade.yml/dispatches`,{method:"POST",body:JSON.stringify({ref:BRANCH})});toast("Busca iniciada. Leva cerca de 1 minuto.");setTimeout(runStatus,4000)}
-  catch(e){toast(e.status===403||e.status===404?"Sem permissão de Actions na chave (ou o workflow ainda não existe).":e.message,true)}}
+async function dispatch(){const b=document.getElementById("srch");if(b)b.disabled=true;
+  try{await gh(`/repos/${OWNER}/${REPO}/actions/workflows/cidade.yml/dispatches`,{method:"POST",body:JSON.stringify({ref:BRANCH})})}
+  catch(e){/* chave sem permissão de Actions: dispara a busca gravando um arquivo de aviso */
+    try{let sha;try{sha=(await gh(`/repos/${OWNER}/${REPO}/contents/content/refresh.txt?ref=${BRANCH}`)).sha}catch(_){}
+      await gh(`/repos/${OWNER}/${REPO}/contents/content/refresh.txt`,{method:"PUT",body:JSON.stringify({message:"Buscar vídeos da cidade",content:b64u(new Date().toISOString()+"\n"),branch:BRANCH,sha})})}
+    catch(e2){toast("Não foi possível iniciar a busca: "+e2.message,true);if(b)b.disabled=false;return}}
+  toast("Busca iniciada. Leva cerca de 1 minuto.");setTimeout(runStatus,5000);setTimeout(()=>{if(b)b.disabled=false},60000)}
 async function runStatus(){const el=document.getElementById("runst");if(!el)return;
   try{const r=await gh(`/repos/${OWNER}/${REPO}/actions/workflows/cidade.yml/runs?per_page=1`);const w=r.workflow_runs&&r.workflow_runs[0];if(!w){el.innerHTML="";return}
     const st=w.status!=="completed"?"em andamento…":w.conclusion==="success"?"concluída":"falhou ("+w.conclusion+")";

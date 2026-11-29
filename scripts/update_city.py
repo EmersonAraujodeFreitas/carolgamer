@@ -91,6 +91,7 @@ def txt(o):
 
 def youtube_videos(channel_url, match, words):
     out = {}
+    seen = set()
     if not channel_url:
         return out
     base = channel_url.rstrip("/")
@@ -107,6 +108,7 @@ def youtube_videos(channel_url, match, words):
             ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
             for e in ET.fromstring(rss).findall("a:entry", ns):
                 vid = e.findtext("yt:videoId", "", ns)
+                seen.add(vid)
                 title = e.findtext("a:title", "", ns)
                 desc = e.findtext("media:group/media:description", "", ns)
                 if match(title + " " + desc):
@@ -123,11 +125,14 @@ def youtube_videos(channel_url, match, words):
         for key in ("videoRenderer", "gridVideoRenderer"):
             for r in walk(data, key):
                 vid = r.get("videoId")
+                if vid:
+                    seen.add(vid)
                 title = txt(r.get("title"))
                 snip = txt(r.get("descriptionSnippet")) + " " + " ".join(txt(s.get("snippetText")) for s in r.get("detailedMetadataSnippets", []) if isinstance(s, dict))
                 if vid and vid not in out and match(title + " " + snip):
                     out[vid] = {"platform": "youtube", "id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "title": title,
                                 "thumb": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "date": ""}
+    notes.append(f"YouTube: {len(seen)} vídeo(s) do canal analisados, {len(out)} com o nome da cidade.")
     return out
 
 
