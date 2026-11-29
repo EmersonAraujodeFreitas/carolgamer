@@ -184,7 +184,7 @@ function render(){const P=document.getElementById("pane");UID=0;
   const V={
   marca:()=>`<h2>Marca</h2><p class="mute">Nome, foto e logomarca que aparecem no site todo.</p>
    <div class="card2"><h3>Foto / logomarca</h3><div class="av"><img id="avp" src="${esc(src(D.brand.avatar))}" alt="">
-   <div><button class="btn" id="avb">${I.img} Trocar foto</button><p class="mute" style="font-size:13px;margin:8px 0 0">Também gera o ícone da aba do navegador e do celular. Use uma imagem quadrada.</p></div></div></div>
+   <div><div class="row2"><button class="btn" id="avb">${I.img} Trocar foto</button>${D.brand.avatar!=="assets/carol.webp"?`<button class="sb del" id="avr">Voltar à foto original</button>`:""}</div><p class="mute" style="font-size:13px;margin:8px 0 0">Também gera o ícone da aba do navegador e do celular. Use uma imagem quadrada.</p></div></div></div>
    <div class="card2"><h3>Identidade</h3><div class="g2">${F("brand.name","Nome")}${F("brand.handle","@ usuário")}${F("brand.role","Função")}</div></div>
    <div class="card2"><h3>Imagem de divulgação <small class="mute" style="font:400 13px Outfit">aparece quando o link é compartilhado</small></h3>
    <button class="btn" id="ogb">${I.img} Gerar nova imagem com os dados atuais</button><img class="ogc" id="ogi" src="${esc(src("assets/og.jpg"))}" alt="Prévia da imagem de divulgação"></div>`,
@@ -193,17 +193,17 @@ function render(){const P=document.getElementById("pane");UID=0;
    <div class="row2" style="margin-top:12px"><button class="sb" data-preset="0">Neon azul/rosa (padrão)</button><button class="sb" data-preset="1">Vermelho</button><button class="sb" data-preset="2">Verde Kick</button><button class="sb" data-preset="3">Dourado</button></div></div>
    <div class="card2"><h3>Letra da assinatura</h3>${F("theme.sigFont","Fonte",{type:"select",opts:FONTS})}<div class="sigprev sig" id="sigp" style="font-family:'${esc(D.theme.sigFont||"Allura")}'">${esc(D.brand.name)}</div></div>
    <div class="card2"><h3>Efeitos</h3>${F("theme.particles","Partículas no fundo",{type:"check"})}${F("theme.grid","Chão quadriculado neon",{type:"check"})}${F("theme.boot","Tela de carregamento na primeira visita",{type:"check"})}
-   <div class="row2" style="margin-top:10px"><button class="btn" id="bgb">${I.img} Trocar imagem de fundo</button><small class="mute">Fica quase transparente atrás do site.</small></div></div>`,
+   <div class="row2" style="margin-top:10px">${D.theme.bgImage?`<img src="${esc(src(D.theme.bgImage))}" style="width:120px;border-radius:8px" alt="">`:""}<button class="btn" id="bgb">${I.img} Trocar imagem de fundo</button>${D.theme.bgImage?`<button class="sb del" data-clear="theme.bgImage">Remover</button>`:""}<small class="mute">Fica quase transparente atrás do site.</small></div></div>`,
   textos:()=>{const t=k=>"texts."+k;return`<h2>Textos</h2><p class="mute">Tudo que está escrito nas páginas.</p>
    <div class="card2"><h3>Início</h3><div class="g2">${F(t("heroTag"),"Etiqueta do topo",{cls:"span2"})}${F(t("heroTitle"),"Título (antes do nome)")}${F(t("heroMainLabel"),"Texto do botão principal")}${F(t("heroMain"),"Botão principal leva para",{type:"select",opts:[["tiktok","TikTok"],["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"]]})}${F(t("heroLead"),"Texto de apresentação",{type:"area",cls:"span2"})}${F(t("wideTitle"),"Faixa grande: título")}${F(t("photosTitle"),"Título das fotos")}${F(t("wideText"),"Faixa grande: texto",{type:"area",cls:"span2"})}</div>
-   <div class="row2" style="margin-top:10px"><img src="${esc(src(D.texts.wideImage))}" style="width:120px;border-radius:8px" alt=""><button class="sb" data-img="texts.wideImage">Trocar foto da faixa</button></div></div>
+   <div class="row2" style="margin-top:10px"><img src="${esc(src(D.texts.wideImage))}" style="width:120px;border-radius:8px" alt=""><button class="sb" data-img="texts.wideImage">Trocar foto da faixa</button><button class="sb del" data-clear="texts.wideImage">Remover</button></div></div>
    <div class="card2"><h3>LivePix</h3><div class="g2">${F(t("pixTitle"),"Título")}${F(t("pixText"),"Texto",{type:"area"})}</div></div>
    <div class="card2"><h3>Canais e Setup</h3><div class="g2">${F(t("channelsTitle"),"Canais: título")}${F(t("channelsText"),"Canais: subtítulo")}${F(t("setupKicker"),"Setup: etiqueta")}${F(t("setupTitle"),"Setup: título")}</div></div>
    <div class="card2"><h3>Comunidade</h3><div class="g2">${F(t("communityKicker"),"Etiqueta")}${F(t("communityTitle"),"Título")}${F(t("communityText"),"Texto",{type:"area",cls:"span2"})}${F(t("communityInvite"),"Texto do convite",{cls:"span2"})}</div></div>
    <div class="card2"><h3>Sobre</h3><div class="g2">${F(t("aboutTitle"),"Título",{cls:"span2"})}${F(t("aboutText"),"Parágrafo 1",{type:"area",cls:"span2"})}${F(t("aboutText2"),"Parágrafo 2",{type:"area",cls:"span2"})}</div>
    <h3 style="margin-top:16px">Ficha (atributos) <button class="sb" data-add="about">+ Adicionar</button></h3>${(D.about||[]).map((a,i)=>`<div class="g3" style="margin-bottom:8px">${F(`about.${i}.0`,"Ícone",{type:"select",opts:UIICONS})}${F(`about.${i}.1`,"Nome")}<div class="fld"><label>Valor</label><div class="row2"><input type="text" data-p="about.${i}.2" value="${esc(a[2])}" style="flex:1;font:15px Outfit;color:var(--ink);background:#0d0819;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px"><button class="sb del" data-del="about.${i}" aria-label="Remover">✕</button></div></div></div>`).join("")}</div>
    <div class="card2"><h3>Parcerias</h3><div class="g2">${F(t("partnersTitle"),"Título")}${F(t("partnersText"),"Subtítulo")}${F(t("partnersIntro"),"Texto da escolha de missão",{type:"area",cls:"span2"})}</div>
-   <div class="row2" style="margin-top:10px"><img src="${esc(src(D.texts.partnersImage))}" style="width:120px;border-radius:8px" alt=""><button class="sb" data-img="texts.partnersImage">Trocar foto</button></div></div>`},
+   <div class="row2" style="margin-top:10px"><img src="${esc(src(D.texts.partnersImage))}" style="width:120px;border-radius:8px" alt=""><button class="sb" data-img="texts.partnersImage">Trocar foto</button><button class="sb del" data-clear="texts.partnersImage">Remover</button></div></div>`},
   links:()=>`<h2>Links</h2><p class="mute">Redes, contato e detecção automática de live. Deixe vazio para esconder.</p>
    <div class="card2"><h3>Plataformas</h3><div class="g2">${F("links.tiktok","TikTok",{type:"url"})}${F("links.twitch","Twitch",{type:"url"})}${F("links.kick","Kick",{type:"url"})}${F("links.youtube","YouTube",{type:"url"})}${F("links.discord","Discord da comunidade",{type:"url"})}${F("links.livepix","LivePix",{type:"url"})}</div></div>
    <div class="card2"><h3>Aviso automático de live</h3><div class="g2">${F("live.twitch","Usuário da Twitch",{help:"Só o nome, sem o link."})}${F("live.kick","Usuário da Kick")}</div></div>
@@ -220,7 +220,7 @@ function render(){const P=document.getElementById("pane");UID=0;
    <div class="g3">${F(`setup.items.${i}.t`,"Tipo")}${F(`setup.items.${i}.n`,"Nome / modelo")}${F(`setup.items.${i}.r`,"Raridade",{type:"select",opts:[["L","Lendário"],["E","Épico"],["R","Raro"]]})}${F(`setup.items.${i}.i`,"Ícone",{type:"select",opts:ICONS})}${F(`setup.items.${i}.s`,"Especificações",{type:"list",help:"Separe por vírgula",cls:"span2"})}${F(`setup.items.${i}.d`,"Descrição",{type:"area",cls:"span2"})}</div></div>`).join("")}`,
   cidade:()=>{const C=D.city,CD=CITYDATA;return`<h2>Cidade atual</h2><p class="mute">A cidade de RP em que a Carol está jogando. Aparece na aba Cidade e em destaque no Início.</p>
    <div class="card2"><h3>Apresentação</h3>${F("city.active","Mostrar a cidade no site",{type:"check"})}<div class="g2">${F("city.name","Nome da cidade",{ph:"Ex.: Cidade Alta RP"})}${F("city.discord","Convite do Discord da cidade",{type:"url",ph:"https://discord.gg/..."})}${F("city.description","Descrição (opcional)",{type:"area",cls:"span2",help:"Se ficar vazio, usa a descrição do servidor no Discord."})}${F("city.keywords","Outras palavras para achar os vídeos",{type:"list",cls:"span2",help:"O nome da cidade já é usado. Ex.: apelido, sigla. Separe por vírgula."})}</div>
-   <div class="row2" style="margin-top:10px">${C.cover?`<img src="${esc(src(C.cover))}" style="width:140px;border-radius:8px" alt="">`:""}<button class="sb" data-img="city.cover">${C.cover?"Trocar":"Escolher"} imagem de capa</button><small class="mute">Opcional: se o Discord tiver banner, ele é usado.</small></div></div>
+   <div class="row2" style="margin-top:10px">${C.cover?`<img src="${esc(src(C.cover))}" style="width:140px;border-radius:8px" alt="">`:""}<button class="sb" data-img="city.cover">${C.cover?"Trocar":"Escolher"} imagem de capa</button>${C.cover?`<button class="sb del" data-clear="city.cover">Remover capa</button>`:""}<small class="mute">Opcional: se o Discord tiver banner, ele é usado.</small></div></div>
    <div class="card2"><h3>Vídeos encontrados automaticamente <button class="btn" id="srch">Buscar vídeos agora</button></h3>
    <div class="note">A busca roda sozinha a cada 6 horas e sempre que você publica. Ela procura no YouTube (todo o canal) e na Twitch (se configurada) vídeos com o nome da cidade ou as palavras acima no título ou na descrição. O TikTok não permite busca automática: cole os links abaixo.</div>
    <div id="runst"></div>
@@ -234,7 +234,9 @@ function render(){const P=document.getElementById("pane");UID=0;
   };
   P.innerHTML=V[TAB]();bindFields(P);swatch();
   P.onclick=async e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.del){const [arr,i]=splitIdx(b.dataset.del);getP(arr).splice(i,1);markDirty();render()}
+    if(b.dataset.clear){const old=getP(b.dataset.clear);setP(b.dataset.clear,"");dropPending(old);render();toast("Imagem removida")}
+    else if(b.id==="avr"){dropPending(D.brand.avatar);dropPending(D.brand.avatarSm);D.brand.avatar="assets/carol.webp";D.brand.avatarSm="assets/carol-sm.webp";markDirty();render();document.getElementById("tav").src=D.brand.avatar;toast("Foto original restaurada")}
+    else if(b.dataset.del){const [arr,i]=splitIdx(b.dataset.del);const rm=getP(arr)[i];if(rm&&rm.src){dropPending(rm.src);dropPending(rm.thumb)}getP(arr).splice(i,1);markDirty();render()}
     else if(b.dataset.mv){const ks=b.dataset.mv.split(".");const d=+ks.pop(),i=+ks.pop(),a=getP(ks.join("."));const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];markDirty();render()}
     else if(b.dataset.rep){const r=await uploadPhoto();if(r){Object.assign(D.photos[+b.dataset.rep],r);render()}}
     else if(b.dataset.img){const f=await pickFile();if(!f)return;const im=await loadImg(f);const pth=`assets/uploads/img-${stamp()}.webp`;addFile(pth,draw(im,1600));setP(b.dataset.img,pth);render()}
@@ -253,6 +255,7 @@ function render(){const P=document.getElementById("pane");UID=0;
   };
   if(TAB==="cidade")runStatus();
 }
+function dropPending(p){if(p&&PEND[p]){delete PEND[p];delete PREVIEW[p]}}
 function splitIdx(p){const ks=p.split(".");const i=+ks.pop();return[ks.join("."),i]}
 /* foto principal + ícones */
 async function changeAvatar(){const f=await pickFile();if(!f)return;const im=await loadImg(f);const id=stamp();

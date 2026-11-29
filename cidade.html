@@ -27,8 +27,9 @@
 .hin{position:relative;z-index:1;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:end;width:100%}
 .gi{width:clamp(84px,11vw,128px);aspect-ratio:1;border-radius:28px;overflow:hidden;border:4px solid var(--cy);box-shadow:0 0 40px rgba(37,199,244,.5);background:#120a22;display:grid;place-items:center;font:400 40px "Russo One",sans-serif;color:var(--cy)}
 .gi img{width:100%;height:100%;object-fit:cover;display:block}
-.kick{display:inline-flex;align-items:center;gap:8px;font:700 14px "Chakra Petch",sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--cy)}
-.kick svg{width:20px;height:20px}
+.kick{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;font:700 15px "Chakra Petch",sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:rgba(7,4,14,.82);border:1px solid var(--cy);box-shadow:0 0 22px rgba(37,199,244,.35);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);text-shadow:0 1px 4px #000}
+.kick svg{width:20px;height:20px;color:var(--cy);filter:drop-shadow(0 0 6px var(--cy))}
+.kick .ld{width:9px;height:9px;border-radius:50%;background:#3ba55d;box-shadow:0 0 10px #3ba55d;animation:pulse 1.4s infinite}
 .hin h1{font-size:clamp(36px,6vw,72px);margin:6px 0 8px;text-shadow:0 6px 30px rgba(0,0,0,.7)}
 .hin p{margin:0 0 14px;color:#dcd4f5;font-size:17px;max-width:62ch}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -111,9 +112,9 @@ if(!C.active||!C.name){
   const ban=(G&&(G.banner||G.splash))||C.cover||((S.photos||[])[0]||{}).src||"";
   const desc=C.description||(G&&G.description)||"";
   const ini=C.name.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
-  app.innerHTML=`<section class="hero hud-f">${ban?`<img src="${esc(ban)}" alt="">`:""}
-  <div class="hin"><div class="gi">${G&&G.icon?`<img src="${esc(G.icon)}" alt="Ícone da cidade">`:esc(ini)}</div>
-  <div><span class="kick">${UI.pin} Jogando agora em</span><h1>${esc(C.name)}</h1>${desc?`<p>${esc(desc)}</p>`:""}
+  app.innerHTML=`<section class="hero hud-f">${ban?`<img src="${esc(ban)}" alt="" onerror="this.remove()">`:""}
+  <div class="hin"><div class="gi" data-ini="${esc(ini)}">${G&&G.icon?`<img src="${esc(G.icon)}" alt="" onerror="this.parentNode.textContent=this.parentNode.dataset.ini">`:esc(ini)}</div>
+  <div><span class="kick"><span class="ld"></span>${UI.pin}Jogando agora em</span><h1>${esc(C.name)}</h1>${desc?`<p>${esc(desc)}</p>`:""}
   <div class="chips" id="chips">${G&&G.online!=null?`<span class="chip"><i></i>${G.online.toLocaleString("pt-BR")} online</span>`:""}${G&&G.members!=null?`<span class="chip"><i class="m"></i>${G.members.toLocaleString("pt-BR")} membros</span>`:""}</div>
   <div class="row">${C.discord?`<a class="btn cy" href="${esc(C.discord)}" target="_blank" rel="noopener">${ICON.discord}Entrar no Discord da cidade</a>`:""}<a class="btn main" href="${esc(LINKS[(S.texts||{}).heroMain||"tiktok"]||LINKS.tiktok||"#")}" target="_blank" rel="noopener">${ICON[(S.texts||{}).heroMain||"tiktok"]||""}Assistir a Carol</a></div></div></div></section>
   <div class="vh"><div><h2>Vídeos na cidade</h2><p class="mute" style="margin:4px 0 0">Lives e cortes da ${esc(S.brand.name)} em ${esc(C.name)}.</p></div><div class="flt" id="flt"></div></div>

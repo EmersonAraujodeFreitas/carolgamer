@@ -103,7 +103,7 @@ main{overflow-x:clip}
       <div class="fan a" aria-hidden="true"><img class="photo" src="assets/img/civil-t.webp" data-src="photos.0.thumb" alt=""></div><div class="fan b" aria-hidden="true"><img class="photo" src="assets/img/cientifica-t.webp" data-src="photos.1.thumb" alt=""></div>
       <div class="card hud-f" id="card">
         <img src="assets/carol.webp" data-avatar alt="Avatar">
-        <div class="meta"><div><b class="sig" data-name>Carol Gamer</b><br><span data-handle>@carolgamerof</span></div><span class="lvl" id="lvl">PLAYER 1</span></div>
+        <div class="meta"><div><b class="sig" data-name>Carol Gamer</b><br><span data-handle>@carolgamerof</span></div><span class="lvl" id="lvl" hidden>AO VIVO</span></div>
         <div class="shine"></div>
       </div>
     </div>
@@ -153,8 +153,8 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
 {
 addEventListener("cg-live",e=>{const L=e.detail,on=L.twitch||L.kick;
   const tag=document.getElementById("tag"),lvl=document.getElementById("lvl");
-  if(on){tag.classList.add("on");tag.lastChild.textContent="Ao vivo agora na "+[L.twitch&&"Twitch",L.kick&&"Kick"].filter(Boolean).join(" e ");lvl.textContent="AO VIVO";lvl.classList.add("on")}
-  else{tag.classList.remove("on");tag.lastChild.textContent=(window.CG.S.texts||{}).heroTag||"";lvl.textContent="PLAYER 1";lvl.classList.remove("on")}
+  if(on){tag.classList.add("on");tag.lastChild.textContent="Ao vivo agora na "+[L.twitch&&"Twitch",L.kick&&"Kick"].filter(Boolean).join(" e ");lvl.hidden=false;lvl.classList.add("on")}
+  else{tag.classList.remove("on");tag.lastChild.textContent=(window.CG.S.texts||{}).heroTag||"";lvl.hidden=true;lvl.classList.remove("on")}
 });
 }
 </script>
