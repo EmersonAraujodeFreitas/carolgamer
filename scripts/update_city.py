@@ -189,6 +189,10 @@ def main():
     data = {"updated": None, "city": name, "guild": None, "videos": [], "notes": []}
     if city.get("active") and name:
         words = [name] + list(city.get("keywords") or [])
+        # variações do nome: "Vila Maria Roleplay" também procura "Vila Maria"
+        base = re.sub(r"\s*\b(role ?play|rp|city|cidade|oficial|server|servidor)\b\.?\s*$", "", name, flags=re.I).strip()
+        if base and base.lower() != name.lower() and len(base) >= 4:
+            words.append(base)
         match = matcher(words)
         data["guild"] = discord_guild(city.get("discord"))
         vids = {}
