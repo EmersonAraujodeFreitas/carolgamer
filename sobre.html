@@ -77,6 +77,7 @@
       <div class="ring"><img src="assets/carol.webp" data-avatar alt="Avatar"></div>
       <h3 class="sig" style="font-size:46px" data-name>Carol Gamer</h3>
       <p class="at" data-handle>@carolgamerof</p>
+      <div class="socs" id="ssoc" style="justify-content:center;margin:-6px 0 16px"></div>
       <div class="attr" id="attr"></div>
     </aside>
     <section class="bio">
@@ -109,6 +110,7 @@ const Q0=[
 ];
 {const {S,UI,esc}=window.CG;
 document.getElementById("attr").innerHTML=(S.about||[]).map(a=>`<div><span><i>${UI[a[0]]||UI.star}</i>${esc(a[1])}</span><b>${esc(a[2])}</b></div>`).join("");
+{const SO=window.CG.SOCIAL.filter(k=>window.CG.LINKS[k]);document.getElementById("ssoc").innerHTML=SO.map(k=>`<a href="${esc(window.CG.LINKS[k])}" target="_blank" rel="noopener" aria-label="${k}">${window.CG.ICON[k]}</a>`).join("");if(!SO.length)document.getElementById("ssoc").remove()}
 const pos=["40% 50%","50% 50%","50% 30%"];
 document.getElementById("pol").innerHTML=(S.photos||[]).slice(0,3).map((p,i)=>`<figure><img src="${esc(p.thumb||p.src)}" alt="${esc(p.t)}" loading="lazy"><figcaption>${esc(p.t)}</figcaption></figure>`).join("");}
 const LK=window.CG.LINKS;

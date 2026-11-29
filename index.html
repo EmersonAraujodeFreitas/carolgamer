@@ -96,6 +96,7 @@ main{overflow-x:clip}
         <a class="btn" data-link="discord" data-icon="discord" style="background:#5865f2;border:0">Discord</a>
         <a class="btn pix" data-link="livepix" data-icon="livepix">LivePix</a>
       </div>
+      <div class="socs" id="hsoc" style="margin-top:14px"></div>
       <a class="nowcity" id="nowcity" href="cidade.html" hidden><span data-ui="city"></span><span>Jogando agora em <b id="ncName"></b></span><span data-ui="arrow"></span></a>
       <p class="press"><span data-ui="pad"></span> PRESS START — use as teclas <kbd>1</kbd>–<kbd>7</kbd> para trocar de tela</p>
     </div>
@@ -137,6 +138,7 @@ document.getElementById("strip").innerHTML=it+it;
 /* mosaico de fotos */
 const P=(S.photos||[]).slice(0,4);
 document.getElementById("mosaic").innerHTML=P.map((p,i)=>`<div class="tile"><img class="photo" src="${esc(i?p.thumb||p.src:p.src)}" alt="${esc(p.t)}" loading="lazy"><span>${esc(p.t)}<small>${esc(p.d)}</small></span></div>`).join("")+`<a href="setup.html" style="display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--vio))"><span style="position:static;text-align:center"><span style="font-size:40px;display:block;margin-bottom:6px">${UI.chip}</span>Conheça o setup<small style="color:#e9e2ff">${esc(((S.setup||{}).items||[]).slice(0,2).map(x=>x.n).join(" · "))}</small></span></a>`;
+{const SO=window.CG.SOCIAL.filter(k=>LINKS[k]);const NMs={instagram:"Instagram",facebook:"Facebook",x:"X",threads:"Threads",whatsapp:"WhatsApp"};document.getElementById("hsoc").innerHTML=SO.map(k=>`<a href="${esc(LINKS[k])}" target="_blank" rel="noopener" aria-label="${NMs[k]}" title="${NMs[k]}">${ICON[k]}</a>`).join("");if(!SO.length)document.getElementById("hsoc").remove()}
 /* cidade atual */
 const C=S.city||{};if(C.active&&C.name){document.getElementById("ncName").textContent=C.name;document.getElementById("nowcity").hidden=false}
 const c=document.getElementById("card");

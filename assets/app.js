@@ -18,6 +18,11 @@ const ICON={
   tiktok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.2a2.8 2.8 0 1 1-2-2.7V9.1a6.1 6.1 0 1 0 5.3 6.1V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7Z"/></svg>',
   discord:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.8 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.4-13.7ZM8.7 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.1 1 2.1 2.3-.9 2.3-2.1 2.3Zm6.6 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.1 1 2.1 2.3-.9 2.3-2.1 2.3Z"/></svg>',
   livepix:'<svg class="ani" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M12 14.2s-3.6-2.2-3.6-4.6a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.4-3.6 4.6-3.6 4.6z" fill="currentColor" stroke="none"><animateTransform attributeName="transform" type="scale" values="1;1.18;1;1.1;1" additive="sum" dur="1.3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;-2.2 -1.8;0 0;-1.2 -1;0 0" additive="sum" dur="1.3s" repeatCount="indefinite"/></path></svg>',
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>',
+  threads:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 11.1c-.1 0-.2-.1-.3-.1-.2-3-1.8-4.7-4.6-4.7-1.7 0-3.1.7-3.9 2l1.5 1c.6-.9 1.6-1.1 2.4-1.1 1 0 1.7.3 2.1.9.3.4.5 1 .6 1.7-.8-.1-1.6-.2-2.5-.1-2.5.1-4.1 1.6-4 3.6.1 1 .6 1.9 1.4 2.4.7.5 1.7.7 2.7.6 1.3-.1 2.3-.6 3-1.5.5-.7.9-1.6 1-2.7.6.4 1.1.8 1.3 1.4.5 1 .5 2.7-.8 4-1.2 1.2-2.6 1.7-4.7 1.7-2.3 0-4.1-.8-5.2-2.2-1.1-1.4-1.6-3.3-1.7-5.8.1-2.5.6-4.4 1.7-5.8C7.7 5 9.5 4.3 11.8 4.3c2.4 0 4.2.7 5.4 2.2.6.7 1 1.6 1.3 2.6l1.8-.5c-.4-1.3-.9-2.4-1.7-3.3C17.1 3.3 14.8 2.4 11.8 2.4h0c-3 0-5.3.9-6.8 2.8C3.6 6.9 2.9 9.2 2.9 12c0 2.8.7 5.1 2.1 6.8 1.5 1.9 3.8 2.8 6.8 2.8h0c2.6 0 4.5-.7 6-2.2 2-2 2-4.6 1.3-6.1-.5-1-1.3-1.8-2.4-2.2zm-4.4 4.3c-1.1.1-2.2-.4-2.3-1.3 0-.7.5-1.5 2.1-1.6h.6c.6 0 1.2.1 1.7.2-.2 2.3-1.3 2.6-2.1 2.7z"/></svg>',
+  whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2 0 .9.4 1.8 1 2.6 1.1 1.6 2.5 2.8 4.2 3.5 1.1.4 1.9.5 2.6.4.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
   kick:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v5h2V5h2V3h6v6h-2v2h-2v2h2v2h2v6h-6v-2h-2v-3H9v5H3V3Z"/></svg>'
 };
 const PHOTOS=(S.photos||[]);
@@ -29,6 +34,7 @@ const UI={
   check:'<svg class="ui ui-check" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
 window.CG={LINKS,ICON,PHOTOS,UI,S,get};
+window.CG.SOCIAL=["instagram","facebook","x","threads","whatsapp"];
 const A=(d,extra="")=>`<svg class="ui ani" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${extra}>${d}</svg>`;
 const OP=(v,dur,b="0s")=>`<animate attributeName="opacity" values="${v}" dur="${dur}" begin="${b}" repeatCount="indefinite"/>`;
 Object.assign(UI,{
@@ -64,10 +70,10 @@ nav.innerHTML=`<a class="brand" href="index.html"><img src="${esc(BR.avatarSm||B
 <nav class="tabs" aria-label="Páginas">${pages.map(([h,t,i])=>`<a href="${h}" aria-label="${t}" title="${t}"${h===here?' aria-current="page"':''}>${UI[i]}<span>${t}</span></a>`).join("")}</nav>`;
 document.body.prepend(nav);
 const ft=document.createElement("footer");
-const NM={twitch:"Twitch",youtube:"YouTube",tiktok:"TikTok",kick:"Kick",discord:"Discord",livepix:"LivePix"};
+const NM={twitch:"Twitch",youtube:"YouTube",tiktok:"TikTok",kick:"Kick",discord:"Discord",livepix:"LivePix",instagram:"Instagram",facebook:"Facebook",x:"X",threads:"Threads",whatsapp:"WhatsApp"};
 const CR=S.credit||{};
 ft.innerHTML=`<span>© ${new Date().getFullYear()} <span class="sig sm">${esc(BR.name)}</span> — todos os direitos reservados.${CR.name?`<br>Site produzido por <a class="dlm" href="${esc(CR.url)}" target="_blank" rel="noopener">${esc(CR.name)}</a>`:""}</span>
-<span class="row">${Object.keys(LINKS).filter(k=>LINKS[k]).map(k=>`<a href="${esc(LINKS[k])}" target="_blank" rel="noopener">${NM[k]||k}</a>`).join(" · ")}</span>`;
+<span class="socs">${Object.keys(NM).filter(k=>LINKS[k]&&ICON[k]).map(k=>`<a href="${esc(LINKS[k])}" target="_blank" rel="noopener" aria-label="${NM[k]}" title="${NM[k]}">${ICON[k]}</a>`).join("")}</span>`;
 document.body.append(ft);
 const dc=document.createElement("a");dc.className="dc-fab";dc.href=LINKS.discord||"comunidade.html";dc.target="_blank";dc.rel="noopener";dc.innerHTML=ICON.discord+"<span>Jogar junto no Discord</span>";dc.setAttribute("aria-label","Entrar no Discord da comunidade");document.body.append(dc);
 /* esconde o botão do Discord quando o rodapé aparece, pra não cobrir os links */
