@@ -48,6 +48,10 @@ textarea{min-height:110px;resize:vertical}
 .out.show{display:block}
 .out pre{white-space:pre-wrap;font:14px/1.5 "Outfit",sans-serif;margin:0 0 12px;color:#d9d0f3}
 .err{color:var(--pink);font-size:14px;min-height:20px}
+.fallback{display:grid;gap:8px;margin:6px 0 14px;padding:14px;border:1px solid #ffb020;background:rgba(255,176,32,.08);color:#ffe2a8;font-size:14px}
+.fallback b{color:#fff;font:700 15px "Chakra Petch",sans-serif}
+.fallback .em{color:#fff;font-weight:600}
+.fallback .why{color:#b4a7d6;font-size:12px}
 @media(max-width:860px){.brief{grid-template-columns:1fr}}
 .hero-p{position:relative;border-radius:24px;overflow:hidden;margin-bottom:32px;min-height:220px;display:flex;align-items:end;border:1px solid var(--line)}
 .hero-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
@@ -112,7 +116,16 @@ $("form").addEventListener("submit",async e=>{
     $("okD").textContent="A Carol recebeu sua proposta por e-mail e vai responder em "+v("contato")+".";
     $("out").classList.add("show");$("form").querySelectorAll("input[type=text],input[type=email],textarea").forEach(i=>i.value="");
   }catch(err){
-    $("err").textContent="Não foi possível enviar agora. Tente de novo em instantes ou escreva para "+MAIL+".";
+    /* não perde a proposta: oferece enviar pelo e-mail da própria pessoa ou copiar o texto */
+    const corpo=`Tipo de proposta: ${tipo}\nNome: ${v("nome")}\nCidade/marca/loja: ${v("marca")||"-"}\nE-mail: ${v("contato")}\nWhatsApp/Discord: ${v("zap")||"-"}\n\n${v("msg")}`;
+    const mt="mailto:"+MAIL+"?subject="+encodeURIComponent("Proposta de parceria: "+tipo)+"&body="+encodeURIComponent(corpo);
+    $("err").innerHTML="";
+    const box=document.createElement("div");box.className="fallback";
+    box.innerHTML=`<b>O envio automático não funcionou agora.</b><span>Envie pelo seu e-mail com um clique — a mensagem já vai preenchida para <span class="em"></span>.</span><div class="row"><a class="btn main" id="fbm">Enviar pelo meu e-mail</a><button class="btn" type="button" id="fbc">Copiar mensagem</button></div><small class="why"></small>`;
+    box.querySelector(".em").textContent=MAIL;box.querySelector("#fbm").href=mt;
+    box.querySelector(".why").textContent=err&&err.message&&err.message!=="falha"?"Detalhe: "+err.message:"";
+    box.querySelector("#fbc").addEventListener("click",async ev=>{try{await navigator.clipboard.writeText(corpo);ev.target.textContent="Copiado!"}catch(_){ev.target.textContent="Selecione e copie"}});
+    $("err").append(box);
   }finally{btn.disabled=false;$("sendT").textContent="Enviar proposta"}
 });
 }
