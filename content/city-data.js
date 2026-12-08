@@ -1,5 +1,5 @@
 window.CITY_DATA={
- "updated": "2026-12-08T02:01:44+00:00",
+ "updated": "2026-12-08T18:29:43+00:00",
  "city": "Vila Maria Roleplay",
  "guild": {
   "name": "Vila Maria Roleplay",
@@ -7,8 +7,8 @@ window.CITY_DATA={
   "icon": "https://cdn.discordapp.com/icons/1366471852498747402/a_c0245f8a5fe927c53932e467d98ad2a6.gif?size=256",
   "banner": "https://cdn.discordapp.com/banners/1366471852498747402/f6a467d3a6f1fee46d83ee19a971ab14.png?size=1280",
   "splash": "https://cdn.discordapp.com/splashes/1366471852498747402/af62a4ed300befa945f35d721efc94a7.jpg?size=1280",
-  "online": 319,
-  "members": 1521
+  "online": 234,
+  "members": 1518
  },
  "videos": [],
  "notes": [
